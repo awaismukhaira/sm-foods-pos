@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b0e14" />
+  <title>SM Food's — Owner Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --surface2: #1b2232;
+      --line: #263044;
+      --text: #f5f1ea;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold2: #fbbf24;
+      --gold-soft: rgba(245, 158, 11, 0.13);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --bad: #f43f5e;
+      --bad-soft: rgba(244, 63, 94, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      font-family: var(--sans); min-height: 100vh; -webkit-font-smoothing: antialiased;
+    }
+    body {
+      background: radial-gradient(circle at 50% 0%, #1f1912 0%, var(--bg) 42%);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    .app { max-width: 720px; margin: 0 auto; min-height: 100vh; position: relative; }
+
+    /* Login Gate */
+    .gate {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 20px 16px;
+    }
+    .gate-card {
+      width: 100%; max-width: 420px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 22px; padding: 26px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+    .gate-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--gold2); background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35); padding: 4px 10px; border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .gate-card h1 {
+      margin: 0 0 6px; font-family: var(--serif); font-size: 1.75rem; line-height: 1.1; color: var(--text);
+    }
+    .gate-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+    label.lbl {
+      display: block; font-size: 0.74rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.05em; margin: 12px 0 5px;
+    }
+    .inp {
+      width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px 13px; color: var(--text); font-size: 0.92rem; outline: none;
+    }
+    .inp:focus { border-color: var(--gold); }
+    .inp-wrap { position: relative; }
+    .inp-wrap .inp { padding-right: 64px; }
+    .inp-eye {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      border: 0; background: var(--surface2); color: var(--muted);
+      padding: 6px 9px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    }
+    .chk-row {
+      display: flex; align-items: center; gap: 9px; margin-top: 12px;
+      font-size: 0.84rem; color: var(--muted); cursor: pointer;
+    }
+    .chk-row input { width: 17px; height: 17px; accent-color: var(--gold); }
+    .btn {
+      width: 100%; border: 0; border-radius: 13px; padding: 13px 16px;
+      font-weight: 800; font-size: 0.94rem; cursor: pointer; margin-top: 14px;
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #111318;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.ok { background: linear-gradient(135deg, #10b981, #059669); color: #042f2e; }
+    .btn.sec { background: transparent; border: 1px solid var(--line); color: var(--muted); font-weight: 700; }
+    .btn.bad { background: var(--bad-soft); border: 1px solid rgba(244, 63, 94, 0.4); color: #fecdd3; }
+    .err-box {
+      margin-top: 12px; padding: 10px 12px; border-radius: 11px; font-size: 0.84rem;
+      background: var(--bad-soft); border: 1px solid rgba(244, 63, 94, 0.42); color: #fecdd3;
+      display: none;
+    }
+    .err-box.show { display: block; }
+    .hint { margin-top: 12px; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+    .hint code { font-family: var(--mono); color: var(--gold2); font-size: 0.76rem; }
+
+    /* Header */
+    .hdr {
+      position: sticky; top: 0; z-index: 25;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; background: rgba(11, 14, 20, 0.92);
+      border-bottom: 1px solid var(--line); backdrop-filter: blur(12px);
+    }
+    .hdr-brand { min-width: 0; }
+    .hdr-brand h1 {
+      margin: 0; font-family: var(--serif); font-size: 1.2rem; color: var(--gold2);
+      line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hdr-brand .sub {
+      font-size: 0.74rem; color: var(--muted); margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hdr-actions { display: flex; align-items: center; gap: 7px; flex: none; }
+    .hdr-btn {
+      height: 36px; padding: 0 11px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--text); font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .hdr-btn:active { border-color: var(--gold); }
+    .spin { display: inline-block; animation: sp 0.8s linear infinite; }
+    @keyframes sp { to { transform: rotate(360deg); } }
+
+    /* Range Pills */
+    .ranges {
+      display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px 4px;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .ranges::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+      border-radius: 10px; padding: 7px 12px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .pill.on { background: var(--gold); border-color: var(--gold2); color: #111318; }
+
+    /* Content */
+    .content { padding: 10px 14px 104px; }
+    .toast {
+      position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%);
+      z-index: 90; background: #1e293b; border: 1px solid var(--gold); color: var(--text);
+      padding: 10px 16px; border-radius: 12px; font-size: 0.84rem; font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5); display: none; max-width: 90vw; text-align: center;
+    }
+    .toast.show { display: block; }
+
+    /* Cards & Grid */
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 10px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 13px;
+    }
+    .kpi.gold {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), var(--surface));
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .kpi.ok {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), var(--surface));
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .kpi.bad {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.13), var(--surface));
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+    .kpi.pink {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.18), var(--surface));
+      border-color: rgba(236, 72, 153, 0.42);
+    }
+    .hdr-actions { display: flex; align-items: center; gap: 6px; }
+    .hdr-btn.pos-btn {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.42);
+      color: #6ee7b7;
+    }
+    .btn.pos-load {
+      margin-top: 8px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+    }
+    .bar-fill.pink { background: linear-gradient(90deg, #db2777, #f472b6); }
+    .kpi .k-lbl { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .k-val { font-family: var(--mono); font-size: 1.24rem; font-weight: 700; margin-top: 5px; line-height: 1.15; }
+    .kpi .k-sub { font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
+    .kpi.span2 { grid-column: span 2; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 14px; margin-bottom: 10px;
+    }
+    .card-hd {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-hd h2 { margin: 0; font-size: 0.96rem; font-weight: 800; color: var(--text); }
+    .card-hd .meta { font-size: 0.74rem; color: var(--muted); font-family: var(--mono); }
+
+    /* Alerts strip */
+    .alert-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; margin-bottom: 7px; font-size: 0.83rem;
+      background: var(--bad-soft); border: 1px solid rgba(244, 63, 94, 0.35); color: #fecdd3;
+      cursor: pointer;
+    }
+    .alert-row.warn {
+      background: var(--gold-soft); border-color: rgba(245, 158, 11, 0.38); color: #fde68a;
+    }
+    .alert-row:last-child { margin-bottom: 0; }
+    .alert-row b { font-weight: 800; }
+
+    /* Bars */
+    .bar-row { margin-bottom: 10px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-top { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; margin-bottom: 4px; }
+    .bar-top .name { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-top .val { font-family: var(--mono); font-weight: 700; color: var(--gold2); white-space: nowrap; }
+    .bar-track { height: 8px; background: var(--bg); border-radius: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fbbf24); border-radius: 6px; }
+    .bar-fill.ok { background: linear-gradient(90deg, #059669, #34d399); }
+    .bar-fill.bad { background: linear-gradient(90deg, #e11d48, #fb7185); }
+    .bar-fill.blue { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+
+    /* List rows */
+    .row {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding: 11px 0; border-bottom: 1px solid var(--line);
+    }
+    .row:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .row:first-child { padding-top: 2px; }
+    .row.tap { cursor: pointer; }
+    .row-main { min-width: 0; flex: 1; }
+    .row-title { font-size: 0.89rem; font-weight: 700; color: var(--text); word-break: break-word; }
+    .row-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; line-height: 1.38; }
+    .row-right { text-align: right; flex: none; }
+    .row-amt { font-family: var(--mono); font-size: 0.9rem; font-weight: 700; color: var(--gold2); white-space: nowrap; }
+    .row-amt.ok { color: #6ee7b7; }
+    .row-amt.bad { color: #fda4af; }
+
+    .tag {
+      display: inline-block; font-size: 0.68rem; font-weight: 800; padding: 2px 7px;
+      border-radius: 6px; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.03em;
+      background: var(--surface2); color: var(--muted); border: 1px solid var(--line);
+    }
+    .tag.ok { background: var(--ok-soft); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .tag.warn { background: var(--gold-soft); color: var(--gold2); border-color: rgba(245, 158, 11, 0.35); }
+    .tag.bad { background: var(--bad-soft); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+    .tag.blue { background: var(--blue-soft); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+
+    /* Sub-tabs */
+    .subtabs { display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; scrollbar-width: none; }
+    .subtabs::-webkit-scrollbar { display: none; }
+    .search {
+      width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 10px 12px; font-size: 0.88rem; margin-bottom: 10px; outline: none;
+    }
+    .search:focus { border-color: var(--gold); }
+
+    /* Controls Switches */
+    .ctrl-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid var(--line);
+    }
+    .ctrl-row:last-child { border-bottom: 0; }
+    .ctrl-info b { display: block; font-size: 0.9rem; }
+    .ctrl-info span { font-size: 0.76rem; color: var(--muted); }
+    .switch {
+      position: relative; width: 48px; height: 28px; flex: none;
+      border-radius: 14px; border: 1px solid var(--line); background: var(--bg);
+      cursor: pointer; padding: 0; transition: background 0.15s;
+    }
+    .switch.on { background: var(--ok); border-color: #34d399; }
+    .switch::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+      border-radius: 50%; background: #fff; transition: transform 0.15s ease;
+    }
+    .switch.on::after { transform: translateX(20px); }
+
+    .weights-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+    .w-cell { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 6px; text-align: center; }
+    .w-cell .wp { font-family: var(--mono); font-size: 0.72rem; color: var(--gold2); font-weight: 700; }
+    .w-cell input {
+      width: 100%; border: 0; background: transparent; text-align: center;
+      font-family: var(--mono); font-size: 0.88rem; color: var(--text); padding: 3px 0; outline: none;
+    }
+    .w-cell .wo { font-size: 0.66rem; color: var(--muted); }
+
+    /* Bottom Navigation */
+    .bnav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: rgba(11, 14, 20, 0.96); border-top: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+    .bnav-inner {
+      max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px;
+    }
+    .bnav button {
+      border: 0; background: transparent; color: var(--muted); padding: 6px 2px;
+      border-radius: 10px; font-size: 0.68rem; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; position: relative;
+    }
+    .bnav button .ic { font-size: 1.15rem; line-height: 1; }
+    .bnav button.on { color: var(--gold2); background: var(--gold-soft); }
+    .badge-dot {
+      position: absolute; top: 3px; right: 16%; background: var(--bad); color: #fff;
+      font-size: 0.6rem; font-weight: 800; padding: 1px 5px; border-radius: 10px; font-family: var(--mono);
+    }
+
+    /* Detail Sheet */
+    .ov {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 60;
+      display: none; align-items: flex-end; justify-content: center; backdrop-filter: blur(3px);
+    }
+    .ov.show { display: flex; }
+    .sheet {
+      width: 100%; max-width: 600px; max-height: 88vh; overflow: auto;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 22px 22px 0 0; padding: 18px 16px 24px;
+    }
+    .sheet h3 { margin: 0 0 10px; font-family: var(--serif); font-size: 1.22rem; color: var(--gold2); }
+    .kv { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 0.85rem; }
+    .kv .k { color: var(--muted); }
+    .kv .v { font-weight: 700; text-align: right; word-break: break-word; }
+    .kv .v.mono { font-family: var(--mono); }
+
+    .empty { text-align: center; padding: 26px 14px; color: var(--muted); font-size: 0.86rem; }
+    .chart-wrap { width: 100%; overflow: hidden; }
+    .chart-legend { display: flex; gap: 14px; font-size: 0.74rem; color: var(--muted); margin-top: 6px; justify-content: center; }
+    .chart-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .sw-dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+    .call-link { color: var(--blue); text-decoration: none; font-weight: 700; font-size: 0.78rem; }
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+  <!-- Login Gate -->
+  <div class="gate" id="gate">
+    <div class="gate-card">
+      <div class="gate-badge">Owner Executive View</div>
+      <h1>SM Food's Dashboard</h1>
+      <p>Live business pulse, sales, profit, expenses, staff attendance, low-stock alerts, deleted-order audit, Plinko analytics &amp; remote controls — right on your phone.</p>
+
+      <label class="lbl" for="g-url">Google Apps Script Web App URL</label>
+      <input class="inp" id="g-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" value="https://script.google.com/macros/s/AKfycbwacSykQZGfdsxq0QTUadibqXvUr2J_pbmenFW9FCUetfEe5VbBlzfRnAHgHuyf-3P7/exec" />
+
+      <label class="lbl" for="g-key">Owner / POS API Key</label>
+      <div class="inp-wrap">
+        <input class="inp" id="g-key" type="password" autocomplete="off" placeholder="Paste key from showOnlineApiKey()" />
+        <button class="inp-eye" id="g-eye" type="button">Show</button>
+      </div>
+
+      <label class="chk-row">
+        <input id="g-rem" type="checkbox" checked />
+        <span>Remember connection on this phone</span>
+      </label>
+
+      <div class="err-box" id="g-err"></div>
+      <button class="btn" id="g-connect" type="button">Open Owner Dashboard</button>
+      <button class="btn pos-load" id="g-load-pos" type="button">📥 Load Data from POS</button>
+      <button class="btn pos-load" id="g-load-wifi" type="button" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:0;margin-top:8px;">📶 Load from Wi-Fi Server (No Internet)</button>
+
+      <div class="hint">
+        First time? In Google Apps Script, paste the updated <code>Code.gs</code>, run <code>showOnlineApiKey</code> to copy your key, and deploy as <b>New version</b>. Same Wi-Fi par hon to <b>Load from Wi-Fi Server</b> se internet ke bina live data dekhein.
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div id="dash" style="display:none">
+    <header class="hdr">
+      <div class="hdr-brand">
+        <h1 id="hdr-title">SM Food's</h1>
+        <div class="sub" id="hdr-sub">Owner Dashboard · Ready</div>
+      </div>
+      <div class="hdr-actions">
+        <button class="hdr-btn pos-btn" id="btn-load-pos" type="button" title="Fetch live data directly from POS & Sheets">📥 Load POS</button>
+        <button class="hdr-btn" id="btn-refresh" type="button"><span id="ref-ic">↻</span> Sync</button>
+      </div>
+    </header>
+
+    <div class="ranges" id="ranges"></div>
+    <main class="content" id="content"></main>
+
+    <nav class="bnav">
+      <div class="bnav-inner" id="bnav"></div>
+    </nav>
+  </div>
+
+  <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var LS_CFG = 'sm_owner_cfg_v1';
+  var SS_CFG = 'sm_owner_cfg_session_v1';
+
+  var state = {
+    url: '',
+    key: '',
+    range: 'today',
+    tab: 'pulse',          // pulse | orders | finance | sweets | team | more
+    ordersSub: 'all',      // all | online | deleted | cancelled
+    financeSub: 'expenses',// expenses | stock | salaries
+    moreSub: 'plinko',     // plinko | customers | audit | controls
+    search: '',
+    loading: false,
+    data: null,
+    lastSource: 'sheets',
+    lastError: ''
+  };
+
+  var RANGES = [
+    { id: 'today', label: 'Today' },
+    { id: 'yesterday', label: 'Yesterday' },
+    { id: '7d', label: 'Last 7 Days' },
+    { id: '30d', label: 'Last 30 Days' },
+    { id: 'month', label: 'This Month' }
+  ];
+
+  var TABS = [
+    { id: 'pulse', ic: '📊', label: 'Pulse' },
+    { id: 'orders', ic: '🧾', label: 'Orders' },
+    { id: 'finance', ic: '💰', label: 'Finance' },
+    { id: 'sweets', ic: '🍦', label: 'Sweets' },
+    { id: 'team', ic: '👥', label: 'Team' },
+    { id: 'more', ic: '⚙️', label: 'More' }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function h(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = String(text);
+    return el;
+  }
+  function rs(n) {
+    var num = Math.round(Number(n || 0));
+    var sign = num < 0 ? '−' : '';
+    return sign + 'Rs. ' + Math.abs(num).toLocaleString('en-US');
+  }
+  function fmtTime(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso).slice(0, 16);
+    return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast show';
+    clearTimeout(toast._tm);
+    toast._tm = setTimeout(function () { t.className = 'toast'; }, 2600);
+  }
+  function saveCfg(url, key, remember) {
+    var obj = JSON.stringify({ url: url, key: key });
+    try {
+      if (remember) { localStorage.setItem(LS_CFG, obj); sessionStorage.removeItem(SS_CFG); }
+      else { sessionStorage.setItem(SS_CFG, obj); localStorage.removeItem(LS_CFG); }
+    } catch (e) {}
+  }
+  function loadCfg() {
+    try {
+      var raw = sessionStorage.getItem(SS_CFG) || localStorage.getItem(LS_CFG);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function clearCfg() {
+    try { localStorage.removeItem(LS_CFG); sessionStorage.removeItem(SS_CFG); } catch (e) {}
+  }
+
+  // ── Login Gate Events ─────────────────────────────────────
+  $('g-eye').onclick = function () {
+    var inp = $('g-key');
+    var show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    $('g-eye').textContent = show ? 'Hide' : 'Show';
+  };
+  $('g-connect').onclick = function () {
+    var url = $('g-url').value.trim().replace(/\/+$/, '');
+    var key = $('g-key').value.trim();
+    var rem = $('g-rem').checked;
+    var err = $('g-err');
+    err.className = 'err-box';
+    if (!url || !/^https:\/\/script\.google\.com\//i.test(url)) {
+      err.textContent = 'Please paste a valid Google Apps Script Web App URL (ending with /exec).';
+      err.className = 'err-box show';
+      return;
+    }
+    state.url = url;
+    state.key = key;
+    $('g-connect').disabled = true;
+    $('g-connect').textContent = 'Connecting…';
+    fetchDashboard(true, function (ok, message) {
+      $('g-connect').disabled = false;
+      $('g-connect').textContent = 'Open Owner Dashboard';
+      if (ok) {
+        saveCfg(url, key, rem);
+        $('gate').style.display = 'none';
+        $('dash').style.display = 'block';
+        renderShell();
+        renderTab();
+      } else {
+        err.textContent = message || 'Could not connect. Check URL, API key, and Apps Script deployment.';
+        err.className = 'err-box show';
+      }
+    });
+  };
+
+  $('g-load-pos').onclick = function () {
+    var url = $('g-url').value.trim().replace(/\/+$/, '');
+    var key = $('g-key').value.trim();
+    if (url) state.url = url;
+    if (key) state.key = key;
+    var btn = $('g-load-pos');
+    var err = $('g-err');
+    err.className = 'err-box';
+    btn.disabled = true;
+    btn.textContent = 'Loading from POS…';
+    loadFromPOS(function (ok, msg) {
+      btn.disabled = false;
+      btn.textContent = '📥 Load Data from POS';
+      if (ok) {
+        $('gate').style.display = 'none';
+        $('dash').style.display = 'block';
+        renderShell();
+        renderTab();
+        toast(msg || 'Loaded live POS data');
+      } else {
+        err.textContent = msg || 'No live POS data found yet. Enter API key or open POS on this device.';
+        err.className = 'err-box show';
+      }
+    });
+  };
+
+  var lanToken = ''; // strictly in JS memory (never saved to localStorage)
+
+  function applyLanSummary(res) {
+    state.data = buildFromRawDataset(
+      res.orders || [], res.expenses || [], res.deletedOrders || [],
+      res.shifts || [], res.inventory || [], res.employees || [],
+      res.customers || [], res.sweetsOrders || [], res.sweetsExpenses || [],
+      'Live Wi-Fi Server (v' + (res.version || 0) + ')'
+    );
+    state.lastSource = 'lan';
+    $('gate').style.display = 'none';
+    $('dash').style.display = 'block';
+    renderShell();
+    renderTab();
+  }
+
+  function fetchLanSummary() {
+    return fetch('/api/lan/owner-summary', {
+      headers: { 'Authorization': 'Bearer ' + lanToken },
+      cache: 'no-store'
+    }).then(function (r) {
+      if (r.status === 401) { lanToken = ''; throw new Error('unauthorized'); }
+      return r.json();
+    }).then(function (res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'Failed loading Wi-Fi server data');
+      applyLanSummary(res);
+      return res;
+    });
+  }
+
+  function openOwnerLanPrompt(onErr) {
+    var old = document.getElementById('owLanModal');
+    if (old) old.remove();
+    var ov = document.createElement('div');
+    ov.id = 'owLanModal';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.68);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;';
+    ov.innerHTML =
+      '<div style="width:min(360px,94vw);background:#101c2d;color:#f1f5f9;border:1px solid rgba(148,163,184,.3);border-radius:16px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.5);font-family:inherit;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
+          '<b style="font-size:15px;">📶 Wi-Fi Server Password</b>' +
+          '<button type="button" id="owLanClose" style="background:transparent;border:0;color:#94a3b8;font-size:20px;cursor:pointer;">&times;</button>' +
+        '</div>' +
+        '<div style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">Apna Local Wi-Fi LAN Password enter karein (set in <code>/lan-connect.html</code>).</div>' +
+        '<div id="owLanErr" style="display:none;color:#f87171;background:rgba(239,68,68,.15);padding:7px 10px;border-radius:8px;font-size:12px;margin-bottom:8px;"></div>' +
+        '<input id="owLanPass" type="password" placeholder="LAN Password" autocomplete="off" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid rgba(148,163,184,.35);background:#0f172a;color:#fff;margin-bottom:12px;box-sizing:border-box;">' +
+        '<button type="button" id="owLanGo" style="width:100%;padding:10px;border-radius:9px;border:0;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;cursor:pointer;">Connect &amp; Load Data</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
+    $('owLanClose').onclick = function () { ov.remove(); };
+    var go = function () {
+      var pass = $('owLanPass').value;
+      var errEl = $('owLanErr'); errEl.style.display = 'none';
+      $('owLanGo').disabled = true; $('owLanGo').textContent = 'Connecting…';
+      fetch('/api/lan/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ passcode: pass, label: 'Owner Mobile', role: 'owner' })
+      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+        .then(function (resp) {
+          if (!resp.ok || !resp.data.ok) {
+            errEl.textContent = (resp.data && resp.data.error) || 'Wrong password';
+            errEl.style.display = 'block';
+            return;
+          }
+          lanToken = resp.data.token;
+          return fetchLanSummary().then(function (res) {
+            ov.remove();
+            toast('Loaded from Wi-Fi server (' + (res.orders || []).length + ' POS + ' + (res.sweetsOrders || []).length + ' Sweets)');
+          });
+        })
+        .catch(function () {
+          errEl.textContent = 'Could not reach Wi-Fi server.';
+          errEl.style.display = 'block';
+          if (onErr) onErr('Wi-Fi server unreachable');
+        })
+        .finally(function () {
+          if ($('owLanGo')) { $('owLanGo').disabled = false; $('owLanGo').textContent = 'Connect & Load Data'; }
+        });
+    };
+    $('owLanGo').onclick = go;
+    $('owLanPass').addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    setTimeout(function () { if ($('owLanPass')) $('owLanPass').focus(); }, 60);
+  }
+
+  $('g-load-wifi').onclick = function () {
+    if (lanToken) {
+      fetchLanSummary().then(function (res) {
+        toast('Loaded from Wi-Fi server (' + (res.orders || []).length + ' POS)');
+      }).catch(function () { openOwnerLanPrompt(); });
+    } else {
+      fetch('/api/lan/status', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (st) {
+          if (st && st.needsSetup) {
+            var err = $('g-err');
+            err.textContent = 'Pehle main PC par /lan-connect.html khol kar Wi-Fi LAN Password set karein.';
+            err.className = 'err-box show';
+            return;
+          }
+          openOwnerLanPrompt();
+        })
+        .catch(function () {
+          var err = $('g-err');
+          err.textContent = 'Local Wi-Fi server reachable nahi hai. Main PC par server.ts chal raha hai verify karein.';
+          err.className = 'err-box show';
+        });
+    }
+  };
+
+  $('btn-load-pos').onclick = function () {
+    if (state.loading) return;
+    if (state.lastSource === 'lan' && lanToken) {
+      fetchLanSummary().then(function (res) {
+        toast('Reloaded from Wi-Fi server (' + (res.orders || []).length + ' POS)');
+      }).catch(function () { openOwnerLanPrompt(); });
+      return;
+    }
+    loadFromPOS(function (ok, msg) {
+      if (ok) { renderShell(); renderTab(); toast(msg || 'Loaded live POS data'); }
+      else toast(msg || 'Could not load POS data');
+    });
+  };
+
+  $('btn-refresh').onclick = function () {
+    if (state.loading) return;
+    if (state.lastSource === 'lan') {
+      if (lanToken) {
+        fetchLanSummary().then(function () { toast('Synced from Wi-Fi server'); }).catch(function () { openOwnerLanPrompt(); });
+      } else {
+        openOwnerLanPrompt();
+      }
+      return;
+    }
+    if (state.lastSource === 'local' && (!state.url || !state.key)) {
+      loadFromPOS(function (ok, msg) {
+        if (ok) { renderShell(); renderTab(); toast(msg || 'Reloaded POS data'); }
+        else toast(msg || 'Sync failed');
+      });
+      return;
+    }
+    fetchDashboard(false, function (ok, msg) {
+      if (ok) { state.lastSource = 'sheets'; renderShell(); renderTab(); toast('Synced live data'); }
+      else toast(msg || 'Sync failed');
+    });
+  };
+  $('ov').onclick = function (e) { if (e.target === $('ov')) $('ov').className = 'ov'; };
+
+  // ── Network ───────────────────────────────────────────────
+  function fetchDashboard(silent, cb) {
+    state.loading = true;
+    $('ref-ic').className = 'spin';
+    var q = state.url
+      + '?action=ownerDashboard'
+      + '&range=' + encodeURIComponent(state.range)
+      + '&key=' + encodeURIComponent(state.key)
+      + '&_=' + Date.now();
+    fetch(q)
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        state.loading = false;
+        $('ref-ic').className = '';
+        if (!res || res.ok !== true) {
+          var code = (res && res.error) || '';
+          var msg = (res && res.message) || 'Failed to load dashboard.';
+          if (code === 'unauthorized') msg = 'Invalid or missing Owner API Key. Run showOnlineApiKey() in Apps Script to copy it.';
+          if (!res || (!res.summary && res.message && String(res.message).indexOf('Web App ready') >= 0)) {
+            msg = 'Please update Code.gs with the latest version and Deploy → Manage deployments → Edit → New version.';
+          }
+          if (cb) cb(false, msg);
+          else if (!silent) toast(msg);
+          return;
+        }
+        state.data = res;
+        state.lastSource = 'sheets';
+        state.lastError = '';
+        if (cb) cb(true, '');
+      })
+      .catch(function () {
+        state.loading = false;
+        $('ref-ic').className = '';
+        var msg = 'Network error. Check internet connection and Apps Script access ("Anyone").';
+        if (cb) cb(false, msg);
+        else if (!silent) toast(msg);
+      });
+  }
+
+  // ── Live POS Loader (Google Sheets + Local Device POS) ─────
+  function readLS(k, fb) {
+    try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? fb : v; }
+    catch (e) { return fb; }
+  }
+  function bDay(ts) {
+    var d = ts ? new Date(ts) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    if (d.getHours() < 4) d.setDate(d.getDate() - 1);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function shiftDay(dayStr, delta) {
+    var p = dayStr.split('-').map(Number);
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    d.setDate(d.getDate() + delta);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function rangeBounds(rng) {
+    var t = bDay();
+    if (rng === 'yesterday') { var y = shiftDay(t, -1); return { start: y, end: y }; }
+    if (rng === '7d') return { start: shiftDay(t, -6), end: t };
+    if (rng === '30d') return { start: shiftDay(t, -29), end: t };
+    if (rng === 'month') return { start: t.slice(0, 7) + '-01', end: t };
+    return { start: t, end: t };
+  }
+  function parseArr(v) {
+    if (Array.isArray(v)) return v;
+    try { var p = JSON.parse(String(v || '[]')); return Array.isArray(p) ? p : []; }
+    catch (e) { return []; }
+  }
+  function computeSweetsBlock(rawOrders, rawExpenses, start, end) {
+    var inR = function (d) { return d && d >= start && d <= end; };
+    var swSummary = { totalOrders: 0, grossSales: 0, totalPaid: 0, totalPending: 0, totalDiscount: 0, totalExpenses: 0, netAfterExpenses: 0, cashSales: 0, cardSales: 0, onlinePaySales: 0 };
+    var itemMap = {};
+    var periodOrders = [];
+    (rawOrders || []).forEach(function (so) {
+      var ts = so.timestamp || so.Timestamp || '';
+      var dt = bDay(ts);
+      if (!inR(dt)) return;
+      var st = String(so.status || so.Status || 'paid').toLowerCase();
+      var tot = Number(so.total != null ? so.total : so.Total) || 0;
+      var pd = Number(so.paid != null ? so.paid : (so.Paid != null ? so.Paid : (st === 'paid' ? tot : 0))) || 0;
+      var items = parseArr(so.items || so.Items);
+      if (st !== 'cancelled' && st !== 'canceled' && st !== 'deleted') {
+        swSummary.totalOrders += 1;
+        swSummary.grossSales += tot;
+        swSummary.totalPaid += pd;
+        swSummary.totalPending += Math.max(0, tot - pd);
+        swSummary.totalDiscount += Number(so.discount != null ? so.discount : so.Discount) || 0;
+        var pm = String(so.paymentMethod || so.PaymentMethod || 'Cash').toLowerCase();
+        var amt = pd > 0 ? pd : tot;
+        if (pm.indexOf('card') >= 0) swSummary.cardSales += amt;
+        else if (pm.indexOf('online') >= 0 || pm.indexOf('jazz') >= 0 || pm.indexOf('easy') >= 0 || pm.indexOf('bank') >= 0) swSummary.onlinePaySales += amt;
+        else swSummary.cashSales += amt;
+        items.forEach(function (it) {
+          var nm = String(it.name || '').trim();
+          if (!nm) return;
+          var key = it.size ? (nm + ' (' + it.size + ')') : nm;
+          var q = Math.max(1, Number(it.qty || 1));
+          if (!itemMap[key]) itemMap[key] = { name: key, qty: 0, revenue: 0 };
+          itemMap[key].qty += q;
+          itemMap[key].revenue += (Number(it.price) || 0) * q;
+        });
+      }
+      periodOrders.push({
+        id: String(so.id || so.ID || ''),
+        timestamp: ts,
+        date: dt,
+        customer: String(so.customer || so.Customer || 'Walk-in'),
+        phone: String(so.phone || so.Phone || ''),
+        orderType: String(so.orderType || so.OrderType || 'Take Away'),
+        total: tot,
+        paid: pd,
+        paymentMethod: String(so.paymentMethod || so.PaymentMethod || 'Cash'),
+        status: st,
+        notes: String(so.notes || so.Notes || ''),
+        itemsSummary: items.map(function (x) { return (x.qty || 1) + 'x ' + (x.name || 'Item') + (x.size ? ' (' + x.size + ')' : ''); }).join(', ')
+      });
+    });
+    periodOrders.sort(function (a, b) { return String(b.timestamp).localeCompare(String(a.timestamp)); });
+
+    var periodExpenses = [];
+    (rawExpenses || []).forEach(function (sx) {
+      var dt = String(sx.date || sx.Date || '').slice(0, 10);
+      if (!inR(dt)) return;
+      var amt = Number(sx.amount != null ? sx.amount : sx.Amount) || 0;
+      swSummary.totalExpenses += amt;
+      periodExpenses.push({
+        id: String(sx.id || sx.ID || ''),
+        date: dt,
+        time: String(sx.time || sx.Time || ''),
+        description: String(sx.desc || sx.Description || ''),
+        category: String(sx.category || sx.Category || 'Ingredients'),
+        amount: amt,
+        addedBy: String(sx.addedBy || sx.AddedBy || 'Sweets Cashier')
+      });
+    });
+    swSummary.netAfterExpenses = swSummary.grossSales - swSummary.totalExpenses;
+    var topItems = Object.keys(itemMap).map(function (k) { return itemMap[k]; }).sort(function (a, b) { return b.revenue - a.revenue; });
+    return { summary: swSummary, topItems: topItems.slice(0, 12), recentOrders: periodOrders.slice(0, 80), expenses: periodExpenses.slice(0, 80) };
+  }
+
+  function buildFromRawDataset(rawOrders, rawExpenses, rawDeleted, rawShifts, rawInventory, rawEmployees, rawCustomers, rawSwOrders, rawSwExpenses, label) {
+    var b = rangeBounds(state.range);
+    var inR = function (d) { return d && d >= b.start && d <= b.end; };
+    var summary = {
+      totalOrders: 0, grossSales: 0, totalPaid: 0, totalPending: 0, totalDiscount: 0, loyaltyDiscount: 0,
+      avgOrderValue: 0, totalExpenses: 0, netAfterExpenses: 0,
+      dineInCount: 0, dineInSales: 0, takeAwayCount: 0, takeAwaySales: 0, deliveryCount: 0, deliverySales: 0,
+      cashSales: 0, cardSales: 0, onlinePaySales: 0, cancelledCount: 0, cancelledAmount: 0,
+      deletedCount: 0, deletedAmount: 0, onlinePendingCount: 0
+    };
+    var itemMap = {};
+    var periodOrders = [];
+    var seriesMap = {};
+    var today = bDay();
+    for (var si = 6; si >= 0; si--) {
+      var sdk = shiftDay(today, -si);
+      seriesMap[sdk] = { date: sdk, label: sdk.slice(5), sales: 0, expenses: 0 };
+    }
+    (rawOrders || []).forEach(function (o) {
+      var ts = o.timestamp || o.Timestamp || '';
+      var dt = bDay(ts);
+      var tot = Number(o.total != null ? o.total : o.Total) || 0;
+      var pd = Number(o.paid != null ? o.paid : o.Paid) || 0;
+      var st = String(o.status || o.Status || 'paid').toLowerCase();
+      if (seriesMap[dt] && st !== 'cancelled' && st !== 'canceled' && st !== 'deleted') seriesMap[dt].sales += tot;
+      if (!inR(dt)) return;
+      if (st === 'cancelled' || st === 'canceled') { summary.cancelledCount += 1; summary.cancelledAmount += tot; }
+      else if (st !== 'deleted') {
+        summary.totalOrders += 1;
+        summary.grossSales += tot;
+        summary.totalPaid += pd || (st === 'paid' ? tot : 0);
+        summary.totalPending += Math.max(0, tot - (pd || (st === 'paid' ? tot : 0)));
+        summary.totalDiscount += Number(o.discount != null ? o.discount : o.Discount) || 0;
+        var tp = String(o.orderType || o.OrderType || o.type || 'Take Away').toLowerCase();
+        if (tp.indexOf('dine') >= 0) { summary.dineInCount += 1; summary.dineInSales += tot; }
+        else if (tp.indexOf('deliv') >= 0) { summary.deliveryCount += 1; summary.deliverySales += tot; }
+        else { summary.takeAwayCount += 1; summary.takeAwaySales += tot; }
+        var pm = String(o.paymentMethod || o.PaymentMethod || 'Cash').toLowerCase();
+        var amt = pd > 0 ? pd : tot;
+        if (pm.indexOf('card') >= 0) summary.cardSales += amt;
+        else if (pm.indexOf('online') >= 0 || pm.indexOf('jazz') >= 0 || pm.indexOf('easy') >= 0 || pm.indexOf('bank') >= 0) summary.onlinePaySales += amt;
+        else summary.cashSales += amt;
+        parseArr(o.items || o.Items).forEach(function (it) {
+          var nm = String(it.name || '').trim();
+          if (!nm) return;
+          var q = Math.max(1, Number(it.qty || it.quantity || 1));
+          if (!itemMap[nm]) itemMap[nm] = { name: nm, qty: 0, revenue: 0 };
+          itemMap[nm].qty += q;
+          itemMap[nm].revenue += (Number(it.price) || 0) * q;
+        });
+      }
+      periodOrders.push({
+        id: String(o.id || o.ID || ''),
+        timestamp: ts,
+        date: dt,
+        customer: String(o.customer || o.Customer || 'Walk-in'),
+        phone: String(o.phone || o.Phone || ''),
+        orderType: String(o.orderType || o.OrderType || o.type || 'Take Away'),
+        total: tot,
+        paid: pd,
+        paymentMethod: String(o.paymentMethod || o.PaymentMethod || 'Cash'),
+        status: st,
+        itemsSummary: parseArr(o.items || o.Items).map(function (x) { return (x.qty || 1) + 'x ' + (x.name || 'Item'); }).join(', ')
+      });
+    });
+    periodOrders.sort(function (a, b2) { return String(b2.timestamp).localeCompare(String(a.timestamp)); });
+    summary.avgOrderValue = summary.totalOrders > 0 ? Math.round(summary.grossSales / summary.totalOrders) : 0;
+
+    var periodExpenses = [];
+    (rawExpenses || []).forEach(function (ex) {
+      var dt = String(ex.date || ex.Date || '').slice(0, 10);
+      var amt = Number(ex.amount != null ? ex.amount : ex.Amount) || 0;
+      if (seriesMap[dt]) seriesMap[dt].expenses += amt;
+      if (!inR(dt)) return;
+      summary.totalExpenses += amt;
+      periodExpenses.push({
+        id: String(ex.id || ex.ID || ''), date: dt, time: String(ex.time || ex.Time || ''),
+        description: String(ex.desc || ex.Description || ''), category: String(ex.category || ex.Category || 'Other'), amount: amt
+      });
+    });
+    summary.netAfterExpenses = summary.grossSales - summary.totalExpenses;
+
+    var deletedOrders = (rawDeleted || []).map(function (d) {
+      var dt = bDay(d.deletedAt || d.DeletedAt || d.timestamp || d.Timestamp);
+      var amt = Number(d.total != null ? d.total : d.Total) || 0;
+      if (inR(dt)) { summary.deletedCount += 1; summary.deletedAmount += amt; }
+      return { id: String(d.id || d.ID || ''), deletedAt: d.deletedAt || d.DeletedAt || '', total: amt, reason: d.reason || d.Reason || '', actor: d.deletedBy || d.DeletedBy || '' };
+    });
+
+    var inv = (rawInventory || []).map(function (it) {
+      var q = Number(it.qty != null ? it.qty : it.Quantity) || 0;
+      var min = Number(it.minQty != null ? it.minQty : it.MinStock) || 0;
+      return { name: String(it.name || it.Name || 'Item'), qty: q, unit: String(it.unit || it.Unit || ''), minQty: min, low: min > 0 ? q <= min : q <= 5 };
+    });
+    var lowStockCount = inv.filter(function (x) { return x.low; }).length;
+
+    return {
+      ok: true,
+      restaurant: "SM Food's",
+      spreadsheetName: label || 'Live POS',
+      generatedAt: new Date().toISOString(),
+      onlineSettings: { OrdersOpen: 'Yes' },
+      summary: summary,
+      dailySeries: Object.keys(seriesMap).map(function (k) { return seriesMap[k]; }),
+      topItems: Object.keys(itemMap).map(function (k) { return itemMap[k]; }).sort(function (a, b2) { return b2.revenue - a.revenue; }),
+      recentOrders: periodOrders.slice(0, 80),
+      deletedOrders: deletedOrders.slice(0, 50),
+      onlineOrders: [],
+      expenses: periodExpenses.slice(0, 80),
+      inventory: inv,
+      lowStockCount: lowStockCount,
+      employees: (rawEmployees || []).map(function (e) { return { name: e.name || e.Name || '', role: e.role || e.Role || '', phone: e.phone || e.Phone || '', salary: Number(e.salary || e.Salary || 0) }; }),
+      attendanceSummary: { present: 0, absent: 0, late: 0 },
+      salaries: [], monthSalariesTotal: 0, advances: [], unpaidAdvancesTotal: 0,
+      customers: (rawCustomers || []).slice(0, 80),
+      plinko: { todaySpins: 0, redeemedCount: 0, slots: [15,13,10,8,5,3,5,8,10,13,15], weights: [1,2,5,10,20,24,20,10,5,2,1] },
+      shifts: (rawShifts || []).slice(0, 10).map(function (sh) {
+        return { number: sh.number || sh.Number || '', startTime: sh.startTime || sh.StartTime || '', endTime: sh.endTime || sh.EndTime || '', status: sh.status || sh.Status || 'closed', totalSales: Number(sh.totalSales || sh.TotalSales || 0), totalOrders: Number(sh.totalOrders || sh.TotalOrders || 0) };
+      }),
+      auditLog: [],
+      sweets: computeSweetsBlock(rawSwOrders, rawSwExpenses, b.start, b.end)
+    };
+  }
+
+  function buildLocalPOSSnapshot() {
+    var ord = readLS('sm_orders', []);
+    var exp = readLS('sm_expenses', []);
+    var del = readLS('sm_deleted_orders', []);
+    var sh = readLS('sm_shifts', []);
+    var inv = readLS('sm_inventory', []);
+    var emp = readLS('sm_employees', []);
+    var cust = readLS('sm_customers', []);
+    var swOrd = readLS('sm_sweets_orders_v1', []);
+    var swExp = readLS('sm_sweets_expenses_v1', []);
+    var hasAny = (Array.isArray(ord) && ord.length) || (Array.isArray(swOrd) && swOrd.length) || (Array.isArray(exp) && exp.length) || (Array.isArray(swExp) && swExp.length);
+    if (!hasAny) return null;
+    return {
+      posCount: Array.isArray(ord) ? ord.length : 0,
+      swCount: Array.isArray(swOrd) ? swOrd.length : 0,
+      data: buildFromRawDataset(ord, exp, del, sh, inv, emp, cust, swOrd, swExp, 'Live POS (This Device)')
+    };
+  }
+
+  function loadFromPOS(cb) {
+    state.loading = true;
+    $('ref-ic').className = 'spin';
+
+    var localSnap = buildLocalPOSSnapshot();
+    var sheetUrl = state.url || localStorage.getItem('sm_gs_url') || 'https://script.google.com/macros/s/AKfycbwacSykQZGfdsxq0QTUadibqXvUr2J_pbmenFW9FCUetfEe5VbBlzfRnAHgHuyf-3P7/exec';
+    var apiKey = state.key || localStorage.getItem('sm_pos_api_key') || '';
+
+    var finishLocal = function (note) {
+      state.loading = false;
+      $('ref-ic').className = '';
+      if (localSnap) {
+        state.data = localSnap.data;
+        state.lastSource = 'local';
+        if (cb) cb(true, (note ? note + ' · ' : '') + 'Loaded ' + localSnap.posCount + ' POS + ' + localSnap.swCount + ' Sweets orders from POS');
+      } else {
+        if (cb) cb(false, note || 'No POS data found on this device. Enter your API key to fetch from Google Sheets.');
+      }
+    };
+
+    if (!sheetUrl) { finishLocal(''); return; }
+
+    var q1 = sheetUrl + '?action=ownerDashboard&range=' + encodeURIComponent(state.range) + '&key=' + encodeURIComponent(apiKey) + '&_=' + Date.now();
+    fetch(q1, { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res && res.ok === true && res.summary) {
+          state.loading = false;
+          $('ref-ic').className = '';
+          // If Sheets has no Sweets block yet (older Code.gs) or empty Sweets, fill from local if available
+          if ((!res.sweets || (!res.sweets.recentOrders.length && localSnap && localSnap.swCount > 0)) && localSnap) {
+            res.sweets = localSnap.data.sweets;
+          }
+          state.data = res;
+          state.lastSource = 'sheets';
+          var pc = res.summary.totalOrders || 0;
+          var sc = (res.sweets && res.sweets.summary && res.sweets.summary.totalOrders) || 0;
+          if (cb) cb(true, 'Loaded from live POS Sheets (' + pc + ' POS + ' + sc + ' Sweets)');
+          return;
+        }
+        // Fallback: try getAll + sweetsGetAll (useful if ownerDashboard isn't deployed yet)
+        return Promise.all([
+          fetch(sheetUrl + '?action=getAll&key=' + encodeURIComponent(apiKey) + '&_=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; }),
+          fetch(sheetUrl + '?action=sweetsGetAll&key=' + encodeURIComponent(apiKey) + '&_=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; })
+        ]).then(function (pair) {
+          var ga = pair[0];
+          var sw = pair[1];
+          var d = (ga && ga.ok !== false) ? (ga.data || ga) : null;
+          if (d && (Array.isArray(d.Orders) || Array.isArray(d.Expenses))) {
+            var swOrd = (sw && (sw.orders || sw.SweetsOrders)) || (localSnap ? readLS('sm_sweets_orders_v1', []) : []);
+            var swExp = (sw && (sw.expenses || sw.SweetsExpenses)) || (localSnap ? readLS('sm_sweets_expenses_v1', []) : []);
+            var built = buildFromRawDataset(d.Orders || [], d.Expenses || [], d.DeletedOrders || [], d.Shifts || [], d.Inventory || [], d.Employees || [], d.Customers || [], swOrd, swExp, 'Live POS Sheets');
+            state.loading = false;
+            $('ref-ic').className = '';
+            state.data = built;
+            state.lastSource = 'sheets';
+            if (cb) cb(true, 'Loaded ' + (d.Orders ? d.Orders.length : 0) + ' POS + ' + (swOrd ? swOrd.length : 0) + ' Sweets orders');
+          } else {
+            finishLocal(ga && ga.error === 'unauthorized' ? 'Key skipped' : '');
+          }
+        });
+      })
+      .catch(function () {
+        finishLocal('Offline');
+      });
+  }
+
+  function updateSettings(settingsObj, cb) {
+    fetch(state.url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'ownerSettingUpdate',
+        apiKey: state.key,
+        settings: settingsObj
+      })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res && res.ok) {
+          if (state.data) state.data.onlineSettings = res.onlineSettings || state.data.onlineSettings;
+          toast('Setting saved live!');
+          if (cb) cb(true, res);
+        } else {
+          toast((res && res.message) || 'Could not update setting.');
+          if (cb) cb(false, res);
+        }
+      })
+      .catch(function () {
+        toast('Network error while saving setting.');
+        if (cb) cb(false, null);
+      });
+  }
+
+  // ── Shell (Header + Ranges + Bottom Nav) ──────────────────
+  function renderShell() {
+    var d = state.data;
+    if (d) {
+      $('hdr-title').textContent = d.restaurant || "SM Food's";
+      var gen = new Date(d.generatedAt || Date.now());
+      var ts = isNaN(gen.getTime()) ? '' : gen.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      $('hdr-sub').textContent = (d.spreadsheetName || 'Google Sheet') + ' · Synced ' + ts;
+    }
+
+    var rw = $('ranges');
+    rw.textContent = '';
+    RANGES.forEach(function (r) {
+      var b = h('button', 'pill' + (state.range === r.id ? ' on' : ''), r.label);
+      b.type = 'button';
+      b.onclick = function () {
+        if (state.range === r.id) return;
+        state.range = r.id;
+        renderShell();
+        if (state.lastSource === 'local') {
+          loadFromPOS(function (ok) { if (ok) { renderShell(); renderTab(); } });
+          return;
+        }
+        fetchDashboard(false, function (ok, msg) {
+          if (ok) { renderShell(); renderTab(); }
+          else toast(msg);
+        });
+      };
+      rw.appendChild(b);
+    });
+
+    var pending = d && d.summary ? Number(d.summary.onlinePendingCount || 0) : 0;
+    var lowStock = d ? Number(d.lowStockCount || 0) : 0;
+
+    var bn = $('bnav');
+    bn.textContent = '';
+    TABS.forEach(function (t) {
+      var b = h('button', state.tab === t.id ? 'on' : '', '');
+      b.type = 'button';
+      b.appendChild(h('span', 'ic', t.ic));
+      b.appendChild(h('span', '', t.label));
+      if (t.id === 'orders' && pending > 0) b.appendChild(h('span', 'badge-dot', String(pending)));
+      if (t.id === 'finance' && lowStock > 0) b.appendChild(h('span', 'badge-dot', String(lowStock)));
+      b.onclick = function () {
+        state.tab = t.id;
+        state.search = '';
+        renderShell();
+        renderTab();
+        window.scrollTo(0, 0);
+      };
+      bn.appendChild(b);
+    });
+  }
+
+  function renderTab() {
+    var root = $('content');
+    root.textContent = '';
+    if (!state.data) { root.appendChild(h('div', 'empty', 'Loading owner data…')); return; }
+    if (state.tab === 'pulse') drawPulse(root);
+    else if (state.tab === 'orders') drawOrders(root);
+    else if (state.tab === 'finance') drawFinance(root);
+    else if (state.tab === 'sweets') drawSweets(root);
+    else if (state.tab === 'team') drawTeam(root);
+    else drawMore(root);
+  }
+
+  // ── Helper UI Builders ────────────────────────────────────
+  function kpi(lbl, val, sub, cls) {
+    var box = h('div', 'kpi' + (cls ? ' ' + cls : ''));
+    box.appendChild(h('div', 'k-lbl', lbl));
+    box.appendChild(h('div', 'k-val', val));
+    if (sub) box.appendChild(h('div', 'k-sub', sub));
+    return box;
+  }
+  function card(title, meta) {
+    var c = h('div', 'card');
+    if (title) {
+      var hd = h('div', 'card-hd');
+      hd.appendChild(h('h2', '', title));
+      if (meta) hd.appendChild(h('span', 'meta', meta));
+      c.appendChild(hd);
+    }
+    return c;
+  }
+  function barRow(name, valText, pct, cls) {
+    var r = h('div', 'bar-row');
+    var top = h('div', 'bar-top');
+    top.appendChild(h('span', 'name', name));
+    top.appendChild(h('span', 'val', valText));
+    r.appendChild(top);
+    var tr = h('div', 'bar-track');
+    var f = h('div', 'bar-fill' + (cls ? ' ' + cls : ''));
+    f.style.width = Math.max(2, Math.min(100, pct)) + '%';
+    tr.appendChild(f);
+    r.appendChild(tr);
+    return r;
+  }
+  function openDetail(title, pairs) {
+    var sh = $('sheet');
+    sh.textContent = '';
+    sh.appendChild(h('h3', '', title));
+    pairs.forEach(function (p) {
+      var kv = h('div', 'kv');
+      kv.appendChild(h('span', 'k', p[0]));
+      kv.appendChild(h('span', 'v' + (p[2] ? ' mono' : ''), p[1] || '—'));
+      sh.appendChild(kv);
+    });
+    var close = h('button', 'btn sec', 'Close');
+    close.type = 'button';
+    close.onclick = function () { $('ov').className = 'ov'; };
+    sh.appendChild(close);
+    $('ov').className = 'ov show';
+  }
+
+  // ── TAB 1: PULSE (Executive Overview) ─────────────────────
+  function drawPulse(root) {
+    var d = state.data;
+    var s = d.summary;
+
+    // Actionable Owner Alerts
+    var alerts = [];
+    if (s.onlinePendingCount > 0) alerts.push({ warn: true, text: s.onlinePendingCount + ' Online Order' + (s.onlinePendingCount > 1 ? 's' : '') + ' awaiting confirmation', go: function () { state.tab = 'orders'; state.ordersSub = 'online'; renderShell(); renderTab(); } });
+    if (d.lowStockCount > 0) alerts.push({ warn: false, text: d.lowStockCount + ' Inventory item' + (d.lowStockCount > 1 ? 's' : '') + ' running low / out of stock', go: function () { state.tab = 'finance'; state.financeSub = 'stock'; renderShell(); renderTab(); } });
+    if (s.deletedCount > 0) alerts.push({ warn: false, text: s.deletedCount + ' Deleted order' + (s.deletedCount > 1 ? 's' : '') + ' (' + rs(s.deletedAmount) + ') — tap to audit', go: function () { state.tab = 'orders'; state.ordersSub = 'deleted'; renderShell(); renderTab(); } });
+    if (d.attendanceSummary && d.attendanceSummary.absent > 0) alerts.push({ warn: true, text: d.attendanceSummary.absent + ' Staff marked absent today', go: function () { state.tab = 'team'; renderShell(); renderTab(); } });
+
+    if (alerts.length) {
+      var ac = card('Owner Alerts', alerts.length + ' active');
+      alerts.forEach(function (a) {
+        var ar = h('div', 'alert-row' + (a.warn ? ' warn' : ''));
+        ar.appendChild(h('b', '', a.text));
+        ar.appendChild(h('span', '', 'View →'));
+        ar.onclick = a.go;
+        ac.appendChild(ar);
+      });
+      root.appendChild(ac);
+    }
+
+    // Core Financial KPIs
+    var g1 = h('div', 'grid2');
+    g1.appendChild(kpi('Gross Sales', rs(s.grossSales), s.totalOrders + ' orders · AOV ' + rs(s.avgOrderValue), 'gold'));
+    g1.appendChild(kpi('Net (Sales − Exp)', rs(s.netAfterExpenses), 'Expenses: ' + rs(s.totalExpenses), s.netAfterExpenses >= 0 ? 'ok' : 'bad'));
+    g1.appendChild(kpi('Collected (Paid)', rs(s.totalPaid), 'Pending: ' + rs(s.totalPending)));
+    g1.appendChild(kpi('Discounts Given', rs(s.totalDiscount + s.loyaltyDiscount), 'Cancelled: ' + s.cancelledCount + ' (' + rs(s.cancelledAmount) + ')'));
+    root.appendChild(g1);
+
+    // 7-Day Sales vs Expenses Chart (pure SVG)
+    var cc = card('7-Day Sales vs Expenses', 'Last 7 days');
+    cc.appendChild(buildSevenDayChart(d.dailySeries || []));
+    var leg = h('div', 'chart-legend');
+    var l1 = h('span', ''); var sw1 = h('i', 'sw-dot'); sw1.style.background = '#f59e0b'; l1.appendChild(sw1); l1.appendChild(document.createTextNode('Sales'));
+    var l2 = h('span', ''); var sw2 = h('i', 'sw-dot'); sw2.style.background = '#f43f5e'; l2.appendChild(sw2); l2.appendChild(document.createTextNode('Expenses'));
+    leg.appendChild(l1); leg.appendChild(l2);
+    cc.appendChild(leg);
+    root.appendChild(cc);
+
+    // Order Type & Payment Breakdown
+    var totalType = Math.max(1, s.dineInSales + s.takeAwaySales + s.deliverySales);
+    var oc = card('Order Channels', s.totalOrders + ' orders');
+    oc.appendChild(barRow('Dine In (' + s.dineInCount + ')', rs(s.dineInSales), (s.dineInSales / totalType) * 100, ''));
+    oc.appendChild(barRow('Delivery (' + s.deliveryCount + ')', rs(s.deliverySales), (s.deliverySales / totalType) * 100, 'blue'));
+    oc.appendChild(barRow('Take Away (' + s.takeAwayCount + ')', rs(s.takeAwaySales), (s.takeAwaySales / totalType) * 100, 'ok'));
+    root.appendChild(oc);
+
+    var totalPay = Math.max(1, s.cashSales + s.cardSales + s.onlinePaySales);
+    var pc = card('Payment Split', 'Collected basis');
+    pc.appendChild(barRow('Cash', rs(s.cashSales), (s.cashSales / totalPay) * 100, 'ok'));
+    pc.appendChild(barRow('Card', rs(s.cardSales), (s.cardSales / totalPay) * 100, 'blue'));
+    pc.appendChild(barRow('Online / Transfer', rs(s.onlinePaySales), (s.onlinePaySales / totalPay) * 100, ''));
+    root.appendChild(pc);
+
+    // Quick Pulse Strip: Plinko & Store Status
+    var os = d.onlineSettings || {};
+    var g2 = h('div', 'grid2');
+    g2.appendChild(kpi('Online Store', String(os.OrdersOpen || 'Yes').toLowerCase() === 'no' ? 'CLOSED' : 'OPEN', 'Tap More → Controls', String(os.OrdersOpen || 'Yes').toLowerCase() === 'no' ? 'bad' : 'ok'));
+    g2.appendChild(kpi('Plinko Drops', String((d.plinko && d.plinko.todaySpins) || 0) + ' today', (d.plinko && d.plinko.redeemedCount ? d.plinko.redeemedCount + ' redeemed in period' : 'No redemptions yet')));
+    root.appendChild(g2);
+
+    // Separate Business Card: Cream Chaat & Sweets
+    var swd = (d.sweets && d.sweets.summary) ? d.sweets.summary : null;
+    if (swd) {
+      var swCard = card('🍦 Cream Chaat & Sweets', 'Separate Hisab →');
+      swCard.style.borderColor = 'rgba(236,72,153,0.42)';
+      swCard.style.cursor = 'pointer';
+      swCard.onclick = function () { state.tab = 'sweets'; renderShell(); renderTab(); window.scrollTo(0, 0); };
+      var swg = h('div', 'grid2');
+      swg.appendChild(kpi('Sweets Sales', rs(swd.grossSales), (swd.totalOrders || 0) + ' orders', 'pink'));
+      swg.appendChild(kpi('Sweets Net', rs(swd.netAfterExpenses), 'Exp: ' + rs(swd.totalExpenses), (swd.netAfterExpenses || 0) >= 0 ? 'ok' : 'bad'));
+      swCard.appendChild(swg);
+      root.appendChild(swCard);
+    }
+
+    // Top Selling Items
+    var tc = card('Top Selling Items', 'By revenue');
+    if (!d.topItems || !d.topItems.length) {
+      tc.appendChild(h('div', 'empty', 'No sales items recorded for this period.'));
+    } else {
+      var maxRev = Math.max(1, d.topItems[0].revenue);
+      d.topItems.slice(0, 8).forEach(function (it) {
+        tc.appendChild(barRow(it.qty + '× ' + it.name, rs(it.revenue), (it.revenue / maxRev) * 100, ''));
+      });
+    }
+    root.appendChild(tc);
+
+    // Recent Shifts
+    if (d.shifts && d.shifts.length) {
+      var sc = card('Recent Shifts', d.shifts.length + ' shown');
+      d.shifts.slice(0, 5).forEach(function (sh) {
+        var r = h('div', 'row');
+        var m = h('div', 'row-main');
+        m.appendChild(h('div', 'row-title', 'Shift #' + (sh.number || '—')));
+        m.appendChild(h('div', 'row-sub', fmtTime(sh.startTime) + (sh.endTime ? ' → ' + fmtTime(sh.endTime) : ' · Active')));
+        m.appendChild(h('span', 'tag ' + (String(sh.status).toLowerCase() === 'open' ? 'ok' : ''), sh.status || 'Closed'));
+        var rt = h('div', 'row-right');
+        rt.appendChild(h('div', 'row-amt', rs(sh.totalSales)));
+        rt.appendChild(h('div', 'row-sub', sh.totalOrders + ' orders'));
+        r.appendChild(m); r.appendChild(rt);
+        sc.appendChild(r);
+      });
+      root.appendChild(sc);
+    }
+  }
+
+  // ── TAB: SWEETS (Separate Cream Chaat & Sweets Hisab) ─────
+  function drawSweets(root) {
+    var sw = (state.data && state.data.sweets) || {
+      summary: { totalOrders: 0, grossSales: 0, totalPaid: 0, totalPending: 0, totalDiscount: 0, totalExpenses: 0, netAfterExpenses: 0, cashSales: 0, cardSales: 0, onlinePaySales: 0 },
+      topItems: [], recentOrders: [], expenses: []
+    };
+    var s = sw.summary || {};
+
+    var banner = card('🍦 Cream Chaat & Sweets', 'Separate Business');
+    banner.style.borderColor = 'rgba(236,72,153,0.45)';
+    banner.appendChild(h('div', 'row-sub', 'Ye hisab bilkul alag hai — SM Food\'s Fast Food totals mein mix nahi hota.'));
+    root.appendChild(banner);
+
+    var g1 = h('div', 'grid2');
+    g1.appendChild(kpi('Sweets Sales', rs(s.grossSales), (s.totalOrders || 0) + ' orders · Disc ' + rs(s.totalDiscount), 'pink'));
+    g1.appendChild(kpi('Net Profit', rs(s.netAfterExpenses), 'Exp: ' + rs(s.totalExpenses), (s.netAfterExpenses || 0) >= 0 ? 'ok' : 'bad'));
+    g1.appendChild(kpi('Collected (Paid)', rs(s.totalPaid), 'Pending: ' + rs(s.totalPending)));
+    g1.appendChild(kpi('Cash / Card / Online', rs(s.cashSales), 'Card ' + rs(s.cardSales) + ' · Online ' + rs(s.onlinePaySales)));
+    root.appendChild(g1);
+
+    var totalPay = Math.max(1, (s.cashSales || 0) + (s.cardSales || 0) + (s.onlinePaySales || 0));
+    var pc = card('Payment Split', 'Sweets only');
+    pc.appendChild(barRow('Cash', rs(s.cashSales), ((s.cashSales || 0) / totalPay) * 100, 'ok'));
+    pc.appendChild(barRow('Card', rs(s.cardSales), ((s.cardSales || 0) / totalPay) * 100, 'blue'));
+    pc.appendChild(barRow('Online / Transfer', rs(s.onlinePaySales), ((s.onlinePaySales || 0) / totalPay) * 100, 'pink'));
+    root.appendChild(pc);
+
+    var tc = card('Top Selling Sweets & Cream Chaat', 'By revenue');
+    if (!sw.topItems || !sw.topItems.length) {
+      tc.appendChild(h('div', 'empty', 'No Sweets sales recorded for this period.'));
+    } else {
+      var maxRev = Math.max(1, sw.topItems[0].revenue);
+      sw.topItems.slice(0, 10).forEach(function (it) {
+        tc.appendChild(barRow(it.qty + '× ' + it.name, rs(it.revenue), (it.revenue / maxRev) * 100, 'pink'));
+      });
+    }
+    root.appendChild(tc);
+
+    var oc = card('Recent Sweets Orders', (sw.recentOrders ? sw.recentOrders.length : 0) + ' orders');
+    if (!sw.recentOrders || !sw.recentOrders.length) {
+      oc.appendChild(h('div', 'empty', 'No Sweets orders in this period.'));
+    } else {
+      sw.recentOrders.slice(0, 40).forEach(function (o) {
+        var r = h('div', 'row tap');
+        var m = h('div', 'row-main');
+        m.appendChild(h('div', 'row-title', (o.id || 'Order') + ' · ' + (o.customer || 'Walk-in')));
+        m.appendChild(h('div', 'row-sub', o.itemsSummary || fmtTime(o.timestamp)));
+        m.appendChild(h('span', 'tag ' + (String(o.status).toLowerCase() === 'paid' ? 'ok' : 'warn'), (o.paymentMethod || 'Cash') + ' · ' + (o.status || 'paid')));
+        var rt = h('div', 'row-right');
+        rt.appendChild(h('div', 'row-amt', rs(o.total)));
+        rt.appendChild(h('div', 'row-sub', fmtTime(o.timestamp)));
+        r.appendChild(m); r.appendChild(rt);
+        r.onclick = function () {
+          openDetail('Sweets Order ' + (o.id || ''), [
+            ['Date / Time', fmtTime(o.timestamp)],
+            ['Customer', o.customer || 'Walk-in'],
+            ['Phone', o.phone || '—'],
+            ['Type', o.orderType || 'Take Away'],
+            ['Items', o.itemsSummary || '—'],
+            ['Payment', o.paymentMethod || 'Cash'],
+            ['Status', o.status || 'paid'],
+            ['Total', rs(o.total), true],
+            ['Paid', rs(o.paid), true]
+          ]);
+        };
+        oc.appendChild(r);
+      });
+    }
+    root.appendChild(oc);
+
+    var ec = card('Sweets Expenses', (sw.expenses ? sw.expenses.length : 0) + ' entries');
+    if (!sw.expenses || !sw.expenses.length) {
+      ec.appendChild(h('div', 'empty', 'No Sweets expenses in this period.'));
+    } else {
+      sw.expenses.slice(0, 40).forEach(function (ex) {
+        var r = h('div', 'row');
+        var m = h('div', 'row-main');
+        m.appendChild(h('div', 'row-title', ex.description || ex.category || 'Expense'));
+        m.appendChild(h('div', 'row-sub', (ex.date || '') + ' · ' + (ex.category || 'Other')));
+        var rt = h('div', 'row-right');
+        rt.appendChild(h('div', 'row-amt bad', '−' + rs(ex.amount)));
+        r.appendChild(m); r.appendChild(rt);
+        ec.appendChild(r);
+      });
+    }
+    root.appendChild(ec);
+  }
+
+  function buildSevenDayChart(series) {
+    var wrap = h('div', 'chart-wrap');
+    var W = 360, H = 152, padL = 6, padR = 6, padT = 18, padB = 26;
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', '100%');
+    svg.style.display = 'block';
+
+    var maxVal = 100;
+    series.forEach(function (pt) {
+      if (pt.sales > maxVal) maxVal = pt.sales;
+      if (pt.expenses > maxVal) maxVal = pt.expenses;
+    });
+    var usableW = W - padL - padR;
+    var usableH = H - padT - padB;
+    var slotW = series.length ? usableW / series.length : usableW;
+
+    // Baseline
+    var base = document.createElementNS(ns, 'line');
+    base.setAttribute('x1', padL); base.setAttribute('x2', W - padR);
+    base.setAttribute('y1', H - padB); base.setAttribute('y2', H - padB);
+    base.setAttribute('stroke', '#263044'); base.setAttribute('stroke-width', '1');
+    svg.appendChild(base);
+
+    series.forEach(function (pt, idx) {
+      var cx = padL + idx * slotW + slotW / 2;
+      var bw = Math.min(16, slotW * 0.3);
+      var sH = (pt.sales / maxVal) * usableH;
+      var eH = (pt.expenses / maxVal) * usableH;
+
+      var r1 = document.createElementNS(ns, 'rect');
+      r1.setAttribute('x', cx - bw - 1);
+      r1.setAttribute('y', H - padB - Math.max(2, sH));
+      r1.setAttribute('width', bw);
+      r1.setAttribute('height', Math.max(2, sH));
+      r1.setAttribute('rx', '3');
+      r1.setAttribute('fill', pt.sales > 0 ? '#f59e0b' : '#263044');
+      svg.appendChild(r1);
+
+      var r2 = document.createElementNS(ns, 'rect');
+      r2.setAttribute('x', cx + 1);
+      r2.setAttribute('y', H - padB - Math.max(2, eH));
+      r2.setAttribute('width', bw);
+      r2.setAttribute('height', Math.max(2, eH));
+      r2.setAttribute('rx', '3');
+      r2.setAttribute('fill', pt.expenses > 0 ? '#f43f5e' : '#1b2232');
+      svg.appendChild(r2);
+
+      var lbl = document.createElementNS(ns, 'text');
+      lbl.setAttribute('x', cx); lbl.setAttribute('y', H - 8);
+      lbl.setAttribute('fill', '#94a3b8'); lbl.setAttribute('font-size', '9.5');
+      lbl.setAttribute('font-family', 'JetBrains Mono, monospace');
+      lbl.setAttribute('text-anchor', 'middle');
+      lbl.textContent = pt.label;
+      svg.appendChild(lbl);
+    });
+    wrap.appendChild(svg);
+    return wrap;
+  }
+
+  // ── TAB 2: ORDERS (Read-Only + Audit) ─────────────────────
+  function drawOrders(root) {
+    var d = state.data;
+    var sub = h('div', 'subtabs');
+    [
+      { id: 'all', label: 'All (' + (d.recentOrders || []).length + ')' },
+      { id: 'online', label: 'Online (' + (d.onlineOrders || []).length + ')' },
+      { id: 'deleted', label: 'Deleted Audit (' + (d.deletedOrders || []).length + ')' },
+      { id: 'cancelled', label: 'Cancelled' }
+    ].forEach(function (s) {
+      var b = h('button', 'pill' + (state.ordersSub === s.id ? ' on' : ''), s.label);
+      b.type = 'button';
+      b.onclick = function () { state.ordersSub = s.id; renderTab(); };
+      sub.appendChild(b);
+    });
+    root.appendChild(sub);
+
+    var sr = h('input', 'search');
+    sr.type = 'search'; sr.placeholder = 'Search Order ID, customer, phone, table…'; sr.value = state.search;
+    sr.oninput = function () { state.search = sr.value.toLowerCase(); drawOrderList(listBox); };
+    root.appendChild(sr);
+
+    var listBox = h('div', '');
+    root.appendChild(listBox);
+    drawOrderList(listBox);
+  }
+
+  function drawOrderList(box) {
+    box.textContent = '';
+    var d = state.data;
+    var q = state.search;
+    var c = card('', '');
+
+    if (state.ordersSub === 'deleted') {
+      var dels = (d.deletedOrders || []).filter(function (x) {
+        return !q || (x.orderId + ' ' + x.customer + ' ' + x.deletedBy + ' ' + x.reason).toLowerCase().indexOf(q) >= 0;
+      });
+      if (!dels.length) { c.appendChild(h('div', 'empty', 'No deleted orders found.')); box.appendChild(c); return; }
+      dels.forEach(function (x) {
+        var r = h('div', 'row tap');
+        var m = h('div', 'row-main');
+        m.appendChild(h('div', 'row-title', (x.orderId || 'Order') + ' · ' + (x.customer || 'Walk-in')));
+        m.appendChild(h('div', 'row-sub', 'By ' + (x.deletedBy || '—') + ' (' + (x.role || '—') + ') · ' + fmtTime(x.deletedAt)));
+        if (x.reason) m.appendChild(h('div', 'row-sub', 'Reason: ' + x.reason));
+        m.appendChild(h('span', 'tag bad', 'DELETED'));
+        var rt = h('div', 'row-right');
+        rt.appendChild(h('div', 'row-amt bad', rs(x.total)));
+        r.appendChild(m); r.appendChild(rt);
+        r.onclick = function () {
+          openDetail('Deleted Order ' + x.orderId, [
+            ['Order ID', x.orderId, true],
+            ['Customer', x.customer],
+            ['Order Type', x.orderType],
+            ['Original Status', x.originalStatus],
+            ['Total', rs(x.total), true],
+            ['Paid', rs(x.paid), true],
+            ['Deleted By', x.deletedBy + ' (' + x.role + ')'],
+            ['Deleted At', fmtTime(x.deletedAt)],
+            ['Reason', x.reason]
+          ]);
+        };
+        c.appendChild(r);
+      });
+      box.appendChild(c);
+      return;
+    }
+
+    if (state.ordersSub === 'online') {
+      var ons = (d.onlineOrders || []).filter(function (x) {
+        return !q || (x.id + ' ' + x.customer + ' ' + x.phone + ' ' + x.table + ' ' + x.claimCode).toLowerCase().indexOf(q) >= 0;
+      });
+      if (!ons.length) { c.appendChild(h('div', 'empty', 'No online / QR orders found.')); box.appendChild(c); return; }
+      ons.forEach(function (x) {
+        var r = h('div', 'row tap');
+        var m = h('div', 'row-main');
+        m.appendChild(h('div', 'row-title', x.id + ' · ' + (x.table ? ('Table ' + x.table) : (x.customer || 'Customer'))));
+        m.appendChild(h('div', 'row-sub', x.type + (x.phone ? ' · ' + x.phone : '') + ' · ' + fmtTime(x.date)));
+        if (x.discountAmount > 0) m.appendChild(h('span', 'tag ok', 'Plinko ' + x.discountPercent + '% · ' + x.claimCode));
+        var stCls = x.status === 'Pending' ? 'warn' : (x.status === 'Confirmed' ? 'ok' : 'bad');
+        m.appendChild(h('span', 'tag ' + stCls, x.status));
+        var rt = h('div', 'row-right');
+        rt.appendChild(h('div', 'row-amt', rs(x.total)));
+        r.appendChild(m); r.appendChild(rt);
+        r.onclick = function () {
+          var itemsTxt = (x.items || []).map(function (i) { return i.qty + '× ' + i.name + (i.size ? ' (' + i.size + ')' : ''); }).join(', ');
+          openDetail('Online Order ' + x.id, [
+            ['Status', x.status],
+            ['Type', x.type + (x.table ? ' (Table ' + x.table + ')' : '')],
+            ['Customer', x.customer],
+            ['Phone', x.phone, true],
+            ['Address', x.address],
+            ['Items', itemsTxt],
+            ['Subtotal', rs(x.subtotal), true],
+            ['Plinko Discount', x.discountAmount > 0 ? (x.discountPercent + '% (−' + rs(x.discountAmount) + ') ' + x.claimCode) : 'None'],
+            ['Delivery Charge', rs(x.deliveryCharge), true],
+            ['Total', rs(x.total), true],
+            ['Notes', x.notes],
+            ['Date', fmtTime(x.date)]
+          ]);
+        };
+        c.appendChild(r);
+      });
+      box.appendChild(c);
+      return;
+    }
+
+    var list = (d.recentOrders || []).filter(function (x) {
+      var stLow = String(x.status || '').toLowerCase();
+      var isC = (stLow === 'cancelled' || stLow === 'canceled' || stLow === 'refunded');
+      if (state.ordersSub === 'cancelled' && !isC) return false;
+      return !q || (x.id + ' ' + x.customer + ' ' + x.phone + ' ' + x.tableId + ' ' + x.itemsSummary).toLowerCase().indexOf(q) >= 0;
+    });
+    if (!list.length) { c.appendChild(h('div', 'empty', 'No matching orders in this period.')); box.appendChild(c); return; }
+    list.forEach(function (x) {
+      var r = h('div', 'row tap');
+      var m = h('div', 'row-main');
+      m.appendChild(h('div', 'row-title', (x.id || 'Order') + ' · ' + (x.customer || 'Walk-in')));
+      m.appendChild(h('div', 'row-sub', (x.orderType || '—') + (x.tableId ? ' · Table ' + x.tableId : '') + ' · ' + fmtTime(x.timestamp)));
+      var stLow = String(x.status || '').toLowerCase();
+      var tCls = (stLow === 'completed' || stLow === 'paid') ? 'ok' : ((stLow === 'cancelled' || stLow === 'refunded') ? 'bad' : 'warn');
+      m.appendChild(h('span', 'tag ' + tCls, x.status || 'pending'));
+      var rt = h('div', 'row-right');
+      rt.appendChild(h('div', 'row-amt' + (tCls === 'bad' ? ' bad' : ''), rs(x.total)));
+      if (x.paymentMethod) rt.appendChild(h('div', 'row-sub', x.paymentMethod));
+      r.appendChild(m); r.appendChild(rt);
+      r.onclick = function () {
+        openDetail('Order ' + x.id, [
+          ['Status', x.status],
+          ['Type', x.orderType + (x.tableId ? ' · Table ' + x.tableId : '')],
+          ['Customer', x.customer],
+          ['Phone', x.phone, true],
+          ['Items', x.itemsSummary],
+          ['Subtotal', rs(x.subtotal), true],
+          ['Discount', rs(x.discount), true],
+          ['Loyalty Disc', rs(x.loyaltyDiscount), true],
+          ['Delivery Fee', rs(x.deliveryCharge), true],
+          ['Total', rs(x.total), true],
+          ['Paid', rs(x.paid), true],
+          ['Payment', x.paymentMethod],
+          ['Created By', x.createdBy],
+          ['Notes', x.notes],
+          ['VIP Card', x.vipCard]
+        ]);
+      };
+      c.appendChild(r);
+    });
+    box.appendChild(c);
+  }
+
+  // ── TAB 3: FINANCE (Profit, Expenses, Inventory) ──────────
+  function drawFinance(root) {
+    var d = state.data;
+    var s = d.summary;
+
+    var g = h('div', 'grid2');
+    g.appendChild(kpi('Total Expenses', rs(s.totalExpenses), (d.expenses || []).length + ' entries', 'bad'));
+    g.appendChild(kpi('Salaries (Period)', rs(s.totalSalaries), 'This month: ' + rs(d.monthSalariesTotal)));
+    g.appendChild(kpi('Net Profit (After All)', rs(s.netAfterSalaries), 'Sales − Expenses − Salaries', (s.netAfterSalaries >= 0 ? 'ok' : 'bad') + ' span2'));
+    root.appendChild(g);
+
+    var sub = h('div', 'subtabs');
+    [
+      { id: 'expenses', label: 'Expenses (' + (d.expenses || []).length + ')' },
+      { id: 'stock', label: 'Stock (' + (d.lowStockCount || 0) + ' low)' },
+      { id: 'salaries', label: 'Salaries & Advances' }
+    ].forEach(function (t) {
+      var b = h('button', 'pill' + (state.financeSub === t.id ? ' on' : ''), t.label);
+      b.type = 'button';
+      b.onclick = function () { state.financeSub = t.id; renderTab(); };
+      sub.appendChild(b);
+    });
+    root.appendChild(sub);
+
+    if (state.financeSub === 'expenses') {
+      if (d.expenseByCategory && d.expenseByCategory.length) {
+        var cc = card('By Category', rs(s.totalExpenses));
+        var mx = Math.max(1, d.expenseByCategory[0].amount);
+        d.expenseByCategory.forEach(function (cat) {
+          cc.appendChild(barRow(cat.category + ' (' + cat.count + ')', rs(cat.amount), (cat.amount / mx) * 100, 'bad'));
+        });
+        root.appendChild(cc);
+      }
+      var ec = card('Expense Log', '');
+      if (!d.expenses || !d.expenses.length) { ec.appendChild(h('div', 'empty', 'No expenses in this period.')); }
+      else {
+        d.expenses.forEach(function (ex) {
+          var r = h('div', 'row');
+          var m = h('div', 'row-main');
+          m.appendChild(h('div', 'row-title', ex.description || ex.category));
+          m.appendChild(h('div', 'row-sub', ex.category + ' · ' + ex.date + (ex.time ? ' ' + ex.time : '')));
+          var rt = h('div', 'row-right');
+          rt.appendChild(h('div', 'row-amt bad', rs(ex.amount)));
+          r.appendChild(m); r.appendChild(rt);
+          ec.appendChild(r);
+        });
+      }
+      root.appendChild(ec);
+      return;
+    }
+
+    if (state.financeSub === 'stock') {
+      var sr = h('input', 'search');
+      sr.type = 'search'; sr.placeholder = 'Search inventory item…'; sr.value = state.search;
+      sr.oninput = function () { state.search = sr.value.toLowerCase(); drawStockList(sb); };
+      root.appendChild(sr);
+      var sb = h('div', '');
+      root.appendChild(sb);
+      drawStockList(sb);
+      return;
+    }
+
+    // Salaries & Advances
+    var sc = card('Paid Salaries', 'Month: ' + rs(d.monthSalariesTotal));
+    if (!d.salaries || !d.salaries.length) sc.appendChild(h('div', 'empty', 'No salary records yet.'));
+    else {
+      d.salaries.forEach(function (sal) {
+        var r = h('div', 'row');
+        var m = h('div', 'row-main');
+        m.appendChild(h('div', 'row-title', sal.empName + (sal.role ? ' · ' + sal.role : '')));
+        m.appendChild(h('div', 'row-sub', sal.month + ' · Base ' + rs(sal.base) + (sal.advance ? ' · Adv −' + rs(sal.advance) : '') + (sal.bonus ? ' · Bonus +' + rs(sal.bonus) : '')));
+        var rt = h('div', 'row-right');
+        rt.appendChild(h('div', 'row-amt', rs(sal.net)));
+        r.appendChild(m); r.appendChild(rt);
+        sc.appendChild(r);
+      });
+    }
+    root.appendChild(sc);
+
+    var avc = card('Staff Advances', 'Unpaid: ' + rs(d.unpaidAdvancesTotal));
+    if (!d.advances || !d.advances.length) avc.appendChild(h('div', 'empty', 'No advance records yet.'));
+    else {
+      d.advances.forEach(function (av) {
+        var r = h('div', 'row');
+        var m = h('div', 'row-main');
+        m.appendChild(h('div', 'row-title', av.reason || ('Emp ' + av.empId)));
+        m.appendChild(h('div', 'row-sub', av.date + ' · Emp ' + av.empId));
+        m.appendChild(h('span', 'tag ' + (av.deducted ? 'ok' : 'warn'), av.deducted ? 'Deducted' : 'Pending'));
+        var rt = h('div', 'row-right');
+        rt.appendChild(h('div', 'row-amt', rs(av.amount)));
+        r.appendChild(m); r.appendChild(rt);
+        avc.appendChild(r);
+      });
+    }
+    root.appendChild(avc);
+  }
+
+  function drawStockList(box) {
+    box.textContent = '';
+    var q = state.search;
+    var items = (state.data.inventory || []).filter(function (iv) {
+      return !q || iv.name.toLowerCase().indexOf(q) >= 0;
+    });
+    var c = card('Inventory Status', items.length + ' items');
+    if (!items.length) { c.appendChild(h('div', 'empty', 'No inventory items found.')); box.appendChild(c); return; }
+    items.forEach(function (iv) {
+      var r = h('div', 'row');
+      var m = h('div', 'row-main');
+      m.appendChild(h('div', 'row-title', iv.name));
+      m.appendChild(h('div', 'row-sub', 'Min alert: ' + iv.min + ' ' + iv.unit + (iv.lastAdded ? ' · Last: ' + iv.lastAdded.slice(0, 10) : '')));
+      m.appendChild(h('span', 'tag ' + (iv.isLow ? 'bad' : 'ok'), iv.isLow ? 'LOW STOCK' : 'OK'));
+      var rt = h('div', 'row-right');
+      rt.appendChild(h('div', 'row-amt ' + (iv.isLow ? 'bad' : 'ok'), iv.stock + ' ' + iv.unit));
+      r.appendChild(m); r.appendChild(rt);
+      c.appendChild(r);
+    });
+    box.appendChild(c);
+  }
+
+  // ── TAB 4: TEAM (Staff & Attendance) ──────────────────────
+  function drawTeam(root) {
+    var d = state.data;
+    var att = d.attendanceSummary || { present: 0, absent: 0, leave: 0, unmarked: 0, total: 0 };
+
+    var g = h('div', 'grid2');
+    g.appendChild(kpi('Present Today', String(att.present) + ' / ' + att.total, 'Leave: ' + att.leave, 'ok'));
+    g.appendChild(kpi('Absent Today', String(att.absent), 'Unmarked: ' + att.unmarked, att.absent > 0 ? 'bad' : ''));
+    root.appendChild(g);
+
+    var ec = card('Team Roster', (d.employees || []).length + ' staff');
+    if (!d.employees || !d.employees.length) {
+      ec.appendChild(h('div', 'empty', 'No employees synced yet.'));
+    } else {
+      d.employees.forEach(function (em) {
+        var r = h('div', 'row');
+        var m = h('div', 'row-main');
+        m.appendChild(h('div', 'row-title', em.name + (em.role ? ' · ' + em.role : '')));
+        var sub = h('div', 'row-sub');
+        sub.appendChild(document.createTextNode('Salary: ' + rs(em.salary)));
+        if (em.phone) {
+          sub.appendChild(document.createTextNode(' · '));
+          var a = h('a', 'call-link', 'Call ' + em.phone);
+          a.href = 'tel:' + em.phone.replace(/[^0-9+]/g, '');
+          sub.appendChild(a);
+        }
+        m.appendChild(sub);
+        var aLow = String(em.todayAttendance || '').toLowerCase();
+        var tCls = (aLow === 'present' || aLow === 'p') ? 'ok' : ((aLow === 'absent' || aLow === 'a') ? 'bad' : 'warn');
+        m.appendChild(h('span', 'tag ' + tCls, em.todayAttendance || 'Unmarked'));
+        var rt = h('div', 'row-right');
+        rt.appendChild(h('span', 'tag', em.status || 'Active'));
+        r.appendChild(m); r.appendChild(rt);
+        ec.appendChild(r);
+      });
+    }
+    root.appendChild(ec);
+  }
+
+  // ── TAB 5: MORE (Plinko, Customers, Audit, Controls) ──────
+  function drawMore(root) {
+    var sub = h('div', 'subtabs');
+    [
+      { id: 'plinko', label: '🎲 Plinko' },
+      { id: 'customers', label: '⭐ Customers' },
+      { id: 'audit', label: '🛡️ Audit' },
+      { id: 'controls', label: '🔧 Controls' }
+    ].forEach(function (t) {
+      var b = h('button', 'pill' + (state.moreSub === t.id ? ' on' : ''), t.label);
+      b.type = 'button';
+      b.onclick = function () { state.moreSub = t.id; renderTab(); };
+      sub.appendChild(b);
+    });
+    root.appendChild(sub);
+
+    var d = state.data;
+    if (state.moreSub === 'plinko') {
+      var pl = d.plinko || { slots: [15,13,10,8,5,3,5,8,10,13,15], slotCounts: [], recentSpins: [] };
+      var g = h('div', 'grid2');
+      g.appendChild(kpi('Drops (Period)', String(pl.periodSpins || 0), 'Today: ' + (pl.todaySpins || 0), 'gold'));
+      g.appendChild(kpi('Redeemed', String(pl.redeemedCount || 0), 'Unused: ' + (pl.unusedCount || 0), 'ok'));
+      root.appendChild(g);
+
+      var hc = card('Slot Distribution', 'Hits in period');
+      var maxHit = Math.max(1, Math.max.apply(null, pl.slotCounts || [1]));
+      (pl.slots || []).forEach(function (pct, idx) {
+        var hits = (pl.slotCounts && pl.slotCounts[idx]) || 0;
+        hc.appendChild(barRow('Slot ' + (idx + 1) + ' (' + pct + '% OFF)', hits + ' drops', (hits / maxHit) * 100, pct >= 13 ? '' : 'blue'));
+      });
+      root.appendChild(hc);
+
+      var lc = card('Recent Drops', (pl.recentSpins || []).length + ' shown');
+      if (!pl.recentSpins || !pl.recentSpins.length) lc.appendChild(h('div', 'empty', 'No Plinko drops recorded yet.'));
+      else {
+        pl.recentSpins.forEach(function (sp) {
+          var r = h('div', 'row');
+          var m = h('div', 'row-main');
+          m.appendChild(h('div', 'row-title', (sp.name || 'Guest') + ' · ' + sp.phone));
+          m.appendChild(h('div', 'row-sub', sp.spinDate + ' · Code: ' + sp.claimCode + (sp.orderId ? ' · Order ' + sp.orderId : '')));
+          m.appendChild(h('span', 'tag ' + (sp.isRedeemed ? 'ok' : 'warn'), sp.isRedeemed ? 'REDEEMED' : 'UNUSED'));
+          var rt = h('div', 'row-right');
+          rt.appendChild(h('div', 'row-amt', sp.discountPercent + '% OFF'));
+          r.appendChild(m); r.appendChild(rt);
+          lc.appendChild(r);
+        });
+      }
+      root.appendChild(lc);
+      return;
+    }
+
+    if (state.moreSub === 'customers') {
+      var cc = card('Top Customers & Loyalty', 'By total spend');
+      if (!d.customers || !d.customers.length) cc.appendChild(h('div', 'empty', 'No customers synced yet.'));
+      else {
+        d.customers.forEach(function (cu, idx) {
+          var r = h('div', 'row');
+          var m = h('div', 'row-main');
+          m.appendChild(h('div', 'row-title', '#' + (idx + 1) + ' ' + (cu.name || 'Customer')));
+          m.appendChild(h('div', 'row-sub', (cu.phone || '—') + ' · ' + cu.visits + ' visits · ' + cu.points + ' pts'));
+          m.appendChild(h('span', 'tag warn', cu.tier || 'Standard'));
+          var rt = h('div', 'row-right');
+          rt.appendChild(h('div', 'row-amt', rs(cu.totalSpent)));
+          r.appendChild(m); r.appendChild(rt);
+          cc.appendChild(r);
+        });
+      }
+      root.appendChild(cc);
+      return;
+    }
+
+    if (state.moreSub === 'audit') {
+      var ac = card('Security & Audit Log', 'Latest 50 events');
+      if (!d.auditLog || !d.auditLog.length) ac.appendChild(h('div', 'empty', 'No audit log entries recorded yet.'));
+      else {
+        d.auditLog.forEach(function (al) {
+          var r = h('div', 'row');
+          var m = h('div', 'row-main');
+          m.appendChild(h('div', 'row-title', (al.action || 'EVENT') + (al.orderId ? ' · ' + al.orderId : '')));
+          m.appendChild(h('div', 'row-sub', (al.actor || '—') + ' (' + (al.role || '—') + ') · ' + fmtTime(al.at)));
+          if (al.reason) m.appendChild(h('div', 'row-sub', 'Reason: ' + al.reason));
+          ac.appendChild(r);
+        });
+      }
+      root.appendChild(ac);
+      return;
+    }
+
+    // Remote Owner Controls
+    var os = d.onlineSettings || {};
+    var ctrl = card('Live Store Controls', 'Updates Google Sheet');
+
+    function makeToggle(key, title, desc) {
+      var isOn = String(os[key] || 'Yes').trim().toLowerCase() !== 'no';
+      var row = h('div', 'ctrl-row');
+      var info = h('div', 'ctrl-info');
+      info.appendChild(h('b', '', title));
+      info.appendChild(h('span', '', desc));
+      var sw = h('button', 'switch' + (isOn ? ' on' : ''), '');
+      sw.type = 'button';
+      sw.setAttribute('aria-label', title);
+      sw.onclick = function () {
+        var next = !isOn;
+        sw.disabled = true;
+        var patch = {}; patch[key] = next ? 'Yes' : 'No';
+        updateSettings(patch, function (ok) {
+          sw.disabled = false;
+          if (ok) renderTab();
+        });
+      };
+      row.appendChild(info); row.appendChild(sw);
+      ctrl.appendChild(row);
+    }
+
+    makeToggle('OrdersOpen', 'Online Ordering Open', 'Turn OFF to pause Blogger & QR orders.');
+    makeToggle('DineInEnabled', 'Table QR Dine-In', 'Allow customers to order from table QR codes.');
+    makeToggle('PlinkoEnabled', 'Daily Plinko Discount Game', 'Pause/resume daily ball drop promotions.');
+    makeToggle('ShowDeals', 'Show Deals Category', 'Display Deals tab on the customer menu.');
+    root.appendChild(ctrl);
+
+    var fc = card('Delivery & Closed Notice', '');
+    fc.appendChild(h('label', 'lbl', 'Delivery Fee (Rs.)'));
+    var feeIn = h('input', 'inp'); feeIn.type = 'number'; feeIn.min = '0'; feeIn.value = os.DeliveryFee || '0';
+    fc.appendChild(feeIn);
+
+    fc.appendChild(h('label', 'lbl', 'Minimum Order (Rs.)'));
+    var minIn = h('input', 'inp'); minIn.type = 'number'; minIn.min = '0'; minIn.value = os.MinOrder || '0';
+    fc.appendChild(minIn);
+
+    fc.appendChild(h('label', 'lbl', 'Closed Message'));
+    var msgIn = h('textarea', 'inp'); msgIn.rows = 2; msgIn.value = os.ClosedMessage || '';
+    fc.appendChild(msgIn);
+
+    var saveF = h('button', 'btn ok', 'Save Store Settings');
+    saveF.type = 'button';
+    saveF.onclick = function () {
+      saveF.disabled = true;
+      updateSettings({
+        DeliveryFee: feeIn.value,
+        MinOrder: minIn.value,
+        ClosedMessage: msgIn.value
+      }, function () { saveF.disabled = false; });
+    };
+    fc.appendChild(saveF);
+    root.appendChild(fc);
+
+    // Plinko Slot Weights Editor
+    var plObj = d.plinko || { slots: [15,13,10,8,5,3,5,8,10,13,15], weights: [1,2,5,10,20,24,20,10,5,2,1] };
+    var wVals = (plObj.weights || []).slice();
+    var wc = card('Plinko Odds / Weights', '11 slots');
+    var wg = h('div', 'weights-grid');
+    var oddsEls = [];
+    function recalcOdds() {
+      var sum = wVals.reduce(function (a, b) { return a + (Number(b) || 0); }, 0);
+      oddsEls.forEach(function (oe, i) {
+        var pct = sum > 0 ? ((Number(wVals[i]) || 0) / sum) * 100 : 0;
+        oe.textContent = pct.toFixed(1) + '%';
+      });
+    }
+    (plObj.slots || []).forEach(function (spct, i) {
+      var cell = h('div', 'w-cell');
+      cell.appendChild(h('div', 'wp', spct + '%'));
+      var wi = h('input'); wi.type = 'number'; wi.min = '0'; wi.step = '0.5'; wi.value = String(wVals[i] || 0);
+      wi.oninput = function () { wVals[i] = Math.max(0, parseFloat(wi.value) || 0); recalcOdds(); };
+      cell.appendChild(wi);
+      var oe = h('div', 'wo', '');
+      oddsEls.push(oe);
+      cell.appendChild(oe);
+      wg.appendChild(cell);
+    });
+    recalcOdds();
+    wc.appendChild(wg);
+
+    var saveW = h('button', 'btn', 'Save Plinko Odds');
+    saveW.type = 'button';
+    saveW.onclick = function () {
+      saveW.disabled = true;
+      updateSettings({ PlinkoWeights: wVals.join(',') }, function (ok) {
+        saveW.disabled = false;
+        if (ok && state.data && state.data.plinko) state.data.plinko.weights = wVals.slice();
+      });
+    };
+    wc.appendChild(saveW);
+    root.appendChild(wc);
+
+    // Connection / Logout
+    var acc = card('Connection', d.timezone || '');
+    acc.appendChild(h('div', 'row-sub', 'Sheet: ' + (d.spreadsheetName || '—')));
+    var out = h('button', 'btn bad', 'Disconnect / Change Key');
+    out.type = 'button';
+    out.onclick = function () {
+      clearCfg();
+      state.data = null;
+      state.key = '';
+      $('g-key').value = '';
+      $('dash').style.display = 'none';
+      $('gate').style.display = 'flex';
+    };
+    acc.appendChild(out);
+    root.appendChild(acc);
+  }
+
+  // ── Boot ──────────────────────────────────────────────────
+  var saved = loadCfg();
+  if (saved && saved.url) {
+    state.url = saved.url;
+    state.key = saved.key || '';
+    $('g-url').value = state.url;
+    $('g-key').value = state.key;
+    $('g-connect').disabled = true;
+    $('g-connect').textContent = 'Reconnecting…';
+    fetchDashboard(true, function (ok) {
+      $('g-connect').disabled = false;
+      $('g-connect').textContent = 'Open Owner Dashboard';
+      if (ok) {
+        $('gate').style.display = 'none';
+        $('dash').style.display = 'block';
+        renderShell();
+        renderTab();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

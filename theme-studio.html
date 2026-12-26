@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SM Food's — Theme Studio &amp; Picker</title>
+  <meta name="description" content="Compare, customize, and export color palettes, typography, and corner styles for SM Food's QR ordering, Plinko game, and dashboards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;700&family=Oswald:wght@500;600;700&family=Outfit:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ================================================================
+       SM FOOD'S — THEME STUDIO & EDITOR
+       How to use:
+       1. Open this file in your browser (/theme-studio.html) OR edit
+          THEME_PRESETS right inside the <script> section below.
+       2. Pick one of the 6 curated restaurant themes or tweak colors,
+          fonts, and corner radius live.
+       3. Click "Copy Theme Choice" and paste it in chat to apply
+          your chosen theme across the whole app.
+       ================================================================ */
+
+    :root {
+      /* Studio shell (neutral light workspace so dark & light food themes both pop accurately) */
+      --studio-bg: #f4f4f1;
+      --studio-surface: #ffffff;
+      --studio-surface-2: #f8f8f6;
+      --studio-border: #e4e3de;
+      --studio-text: #151412;
+      --studio-muted: #5c5a55;
+      --studio-ink: #151412;
+      --studio-ink-fg: #ffffff;
+
+      /* Active preview theme tokens (updated live by JS) */
+      --t-bg: #0f1218;
+      --t-surface: #171c25;
+      --t-surface-2: #1f2633;
+      --t-border: #2b3446;
+      --t-text: #f8f4ed;
+      --t-muted: #a6b0c3;
+      --t-accent: #e0a83f;
+      --t-accent-ink: #15110a;
+      --t-accent-2: #34d399;
+      --t-radius: 12px;
+      --t-radius-sm: 8px;
+      --t-radius-btn: 8px;
+      --t-font-display: "Fraunces", Georgia, serif;
+      --t-font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--studio-bg);
+      color: var(--studio-text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Top Bar (3 zones, single line) ───────────────────────── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 14px 28px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--studio-border);
+    }
+
+    .brand {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--studio-text);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--studio-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .nav a:hover {
+      color: var(--studio-text);
+      border-bottom-color: var(--studio-text);
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      border-radius: 8px;
+      background: var(--studio-ink);
+      color: var(--studio-ink-fg);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--studio-border);
+      border-radius: 8px;
+      background: var(--studio-surface);
+      color: var(--studio-text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--studio-surface-2);
+      border-color: #c9c7bf;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    /* ── Main Container ───────────────────────────────────────── */
+    .shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 36px 28px 80px;
+    }
+
+    .intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .intro h1 {
+      margin: 0 0 8px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(28px, 3.2vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      max-width: 680px;
+    }
+
+    .intro p {
+      margin: 0;
+      max-width: 620px;
+      color: var(--studio-muted);
+      font-size: 15px;
+    }
+
+    .intro-meta {
+      font-size: 13px;
+      color: var(--studio-muted);
+      white-space: nowrap;
+    }
+
+    /* ── Section Headings ─────────────────────────────────────── */
+    .section {
+      margin-top: 40px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--studio-muted);
+    }
+
+    /* ── Preset Grid ──────────────────────────────────────────── */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .preset-card {
+      text-align: left;
+      appearance: none;
+      width: 100%;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--studio-surface);
+      border: 1px solid var(--studio-border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .preset-card:hover {
+      transform: translateY(-2px);
+      border-color: #b7b4aa;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .preset-card.active {
+      border-color: var(--studio-ink);
+      box-shadow: 0 0 0 1px var(--studio-ink);
+    }
+
+    .swatch-strip {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1fr 1fr 0.7fr;
+      height: 52px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .preset-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .preset-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--studio-text);
+    }
+
+    .preset-state {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--studio-muted);
+      white-space: nowrap;
+    }
+
+    .preset-card.active .preset-state {
+      color: var(--studio-ink);
+    }
+
+    .preset-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--studio-muted);
+      line-height: 1.45;
+    }
+
+    .preset-meta {
+      font-size: 12px;
+      color: var(--studio-muted);
+      margin-top: auto;
+    }
+
+    /* ── Workbench Split (Editor Left + Live Preview Right) ───── */
+    .workbench {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .editor-panel {
+      background: var(--studio-surface);
+      border: 1px solid var(--studio-border);
+      border-radius: 12px;
+      padding: 20px;
+      position: sticky;
+      top: 76px;
+    }
+
+    .editor-group {
+      padding-top: 16px;
+      margin-top: 16px;
+      border-top: 1px solid var(--studio-border);
+    }
+
+    .editor-group:first-child {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: 0;
+    }
+
+    .editor-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--studio-text);
+    }
+
+    .color-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: 1fr 34px 90px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-row label {
+      font-size: 13px;
+      color: var(--studio-muted);
+    }
+
+    .color-picker {
+      width: 34px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid var(--studio-border);
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .color-picker::-webkit-color-swatch-wrapper {
+      padding: 2px;
+    }
+
+    .color-picker::-webkit-color-swatch {
+      border: 0;
+      border-radius: 4px;
+    }
+
+    .hex-input {
+      width: 100%;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 8px;
+      border: 1px solid var(--studio-border);
+      border-radius: 6px;
+      background: var(--studio-surface-2);
+      color: var(--studio-text);
+    }
+
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .control-field:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-field label {
+      font-size: 13px;
+      color: var(--studio-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .control-field select,
+    .control-field input[type="text"] {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 9px 10px;
+      border: 1px solid var(--studio-border);
+      border-radius: 8px;
+      background: var(--studio-surface);
+      color: var(--studio-text);
+    }
+
+    .radius-seg {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 8px;
+      background: var(--studio-bg);
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--studio-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .seg-btn.active {
+      background: var(--studio-surface);
+      color: var(--studio-text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .contrast-list {
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .contrast-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--studio-muted);
+    }
+
+    .contrast-pass {
+      font-weight: 700;
+      color: #166534;
+    }
+
+    .contrast-warn {
+      font-weight: 700;
+      color: #b45309;
+    }
+
+    .editor-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .editor-actions button {
+      flex: 1;
+    }
+
+    /* ── Live Preview Column ──────────────────────────────────── */
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 8px;
+      background: #e9e8e3;
+    }
+
+    .segmented .seg-btn {
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    .preview-shell {
+      border-radius: 14px;
+      border: 1px solid var(--studio-border);
+      background: var(--t-bg);
+      color: var(--t-text);
+      font-family: var(--t-font-body);
+      overflow: hidden;
+      transition: background 180ms ease, color 180ms ease, max-width 220ms ease;
+      margin: 0 auto;
+    }
+
+    .preview-shell.mobile-mode {
+      max-width: 400px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+      border-radius: 26px;
+    }
+
+    .pv-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--t-border);
+      background: var(--t-bg);
+    }
+
+    .pv-brand {
+      font-family: var(--t-font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: var(--t-text);
+    }
+
+    .pv-header-meta {
+      font-size: 13px;
+      color: var(--t-muted);
+      white-space: nowrap;
+    }
+
+    .pv-cta {
+      appearance: none;
+      border: 0;
+      background: var(--t-accent);
+      color: var(--t-accent-ink);
+      font-family: var(--t-font-body);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: var(--t-radius-btn);
+      cursor: pointer;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: transform 150ms ease, opacity 150ms ease;
+    }
+
+    .pv-cta:hover {
+      opacity: 0.92;
+    }
+
+    .pv-cta:active {
+      transform: scale(0.98);
+    }
+
+    .pv-body {
+      padding: 24px;
+    }
+
+    .pv-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 24px;
+      align-items: stretch;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--t-border);
+    }
+
+    .mobile-mode .pv-hero {
+      grid-template-columns: 1fr;
+    }
+
+    .pv-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--t-accent);
+      margin-bottom: 8px;
+    }
+
+    .pv-hero h3 {
+      margin: 0 0 10px;
+      font-family: var(--t-font-display);
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      color: var(--t-text);
+    }
+
+    .pv-hero p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--t-muted);
+      max-width: 440px;
+    }
+
+    .pv-hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pv-btn-ghost {
+      appearance: none;
+      border: 1px solid var(--t-border);
+      background: transparent;
+      color: var(--t-text);
+      font-family: var(--t-font-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--t-radius-btn);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pv-hero-media {
+      position: relative;
+      border-radius: var(--t-radius);
+      overflow: hidden;
+      min-height: 200px;
+      background: var(--t-surface);
+      border: 1px solid var(--t-border);
+    }
+
+    .pv-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pv-hero-scrim {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 16px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0));
+      color: #ffffff;
+    }
+
+    .pv-hero-scrim strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .pv-hero-scrim span {
+      font-size: 12px;
+      opacity: 0.88;
+    }
+
+    /* Menu tabs + cards */
+    .pv-cat-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0 16px;
+      flex-wrap: wrap;
+    }
+
+    .pv-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pv-tab {
+      appearance: none;
+      border: 1px solid var(--t-border);
+      background: transparent;
+      color: var(--t-muted);
+      font-family: var(--t-font-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--t-radius-btn);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pv-tab.active {
+      background: var(--t-surface-2);
+      color: var(--t-text);
+      border-color: var(--t-accent);
+    }
+
+    .pv-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .mobile-mode .pv-menu-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pv-card {
+      background: var(--t-surface);
+      border: 1px solid var(--t-border);
+      border-radius: var(--t-radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 150ms ease;
+    }
+
+    .pv-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .pv-card-img {
+      aspect-ratio: 4 / 3;
+      background: var(--t-surface-2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pv-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pv-img-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--t-font-display);
+      font-size: 20px;
+      color: var(--t-muted);
+      background: var(--t-surface-2);
+    }
+
+    .pv-card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .pv-card-cat {
+      font-size: 12px;
+      color: var(--t-muted);
+    }
+
+    .pv-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--t-text);
+    }
+
+    .pv-card-desc {
+      font-size: 13px;
+      color: var(--t-muted);
+      margin: 0 0 8px;
+      line-height: 1.4;
+    }
+
+    .pv-card-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--t-border);
+    }
+
+    .pv-price {
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--t-text);
+    }
+
+    .pv-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pv-qty button {
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--t-radius-sm);
+      border: 1px solid var(--t-border);
+      background: var(--t-surface-2);
+      color: var(--t-text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pv-qty span {
+      min-width: 18px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pv-cart-bar {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      background: var(--t-surface);
+      border: 1px solid var(--t-border);
+      border-radius: var(--t-radius);
+      flex-wrap: wrap;
+    }
+
+    .pv-cart-summary {
+      font-size: 13px;
+      color: var(--t-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pv-cart-summary strong {
+      color: var(--t-text);
+      font-size: 16px;
+      margin-right: 6px;
+    }
+
+    .pv-discount-text {
+      color: var(--t-accent-2);
+      font-weight: 600;
+    }
+
+    /* Plinko preview */
+    .pv-plinko-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) 280px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .mobile-mode .pv-plinko-wrap {
+      grid-template-columns: 1fr;
+    }
+
+    .plinko-canvas-box {
+      background: var(--t-surface);
+      border: 1px solid var(--t-border);
+      border-radius: var(--t-radius);
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    #plinkoCanvas {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+      border-radius: var(--t-radius-sm);
+    }
+
+    .plinko-side h3 {
+      margin: 0 0 8px;
+      font-family: var(--t-font-display);
+      font-size: 28px;
+      line-height: 1.15;
+    }
+
+    .plinko-side p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--t-muted);
+    }
+
+    .plinko-result {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: var(--t-radius-sm);
+      background: var(--t-surface);
+      border: 1px solid var(--t-border);
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .plinko-result strong {
+      color: var(--t-accent);
+      font-size: 18px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Dashboard / Owner preview */
+    .pv-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .mobile-mode .pv-kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pv-kpi {
+      background: var(--t-surface);
+      border: 1px solid var(--t-border);
+      border-radius: var(--t-radius);
+      padding: 16px;
+    }
+
+    .pv-kpi-label {
+      font-size: 12px;
+      color: var(--t-muted);
+      margin-bottom: 6px;
+    }
+
+    .pv-kpi-val {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--t-text);
+      margin-bottom: 2px;
+    }
+
+    .pv-kpi-note {
+      font-size: 12px;
+      color: var(--t-accent-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pv-dash-split {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+    }
+
+    .mobile-mode .pv-dash-split {
+      grid-template-columns: 1fr;
+    }
+
+    .pv-panel {
+      background: var(--t-surface);
+      border: 1px solid var(--t-border);
+      border-radius: var(--t-radius);
+      padding: 18px;
+    }
+
+    .pv-panel h4 {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .pv-order-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--t-border);
+      font-size: 13px;
+    }
+
+    .pv-order-row:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .pv-order-main {
+      font-weight: 600;
+      color: var(--t-text);
+    }
+
+    .pv-order-sub {
+      font-size: 12px;
+      color: var(--t-muted);
+    }
+
+    .pv-order-amt {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pv-status-text {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--t-accent);
+    }
+
+    .pv-status-done {
+      color: var(--t-accent-2);
+    }
+
+    /* ── Export Section ───────────────────────────────────────── */
+    .export-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .code-card {
+      background: var(--studio-surface);
+      border: 1px solid var(--studio-border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .code-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .code-card-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: 14px;
+      border-radius: 8px;
+      background: #171717;
+      color: #f3f4f6;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      max-height: 300px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 60;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: #151412;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ── Responsive ───────────────────────────────────────────── */
+    @media (max-width: 1080px) {
+      .workbench {
+        grid-template-columns: 1fr;
+      }
+      .editor-panel {
+        position: static;
+      }
+      .presets-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        padding: 12px 16px;
+        gap: 12px;
+      }
+      .nav {
+        display: none;
+      }
+      .shell {
+        padding: 24px 16px 64px;
+      }
+      .presets-grid,
+      .export-grid,
+      .pv-menu-grid,
+      .pv-dash-split {
+        grid-template-columns: 1fr;
+      }
+      .pv-header {
+        padding: 14px 16px;
+      }
+      .pv-body {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#presets">SM Food's</a>
+    <nav class="nav" aria-label="Theme studio sections">
+      <a href="#presets">Presets</a>
+      <a href="#workbench">Customize</a>
+      <a href="#workbench" id="navPreviewLink">Live Preview</a>
+      <a href="#export">Export</a>
+    </nav>
+    <button type="button" class="btn-primary" id="btnCopyTop">Copy Theme Code</button>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <h1>Choose the next look for SM Food's</h1>
+        <p>
+          Compare 6 restaurant themes side by side, edit every color and font live, and preview how your QR menu, Plinko game, and Owner Dashboard look before applying it.
+        </p>
+      </div>
+      <div class="intro-meta" id="activeSummaryMeta">Active: Obsidian &amp; Gold · Dark · 12px radius</div>
+    </div>
+
+    <!-- Step 1: Curated Presets -->
+    <section class="section" id="presets">
+      <div class="section-head">
+        <h2>1. Pick a starting theme</h2>
+        <span class="section-sub">Click any preset to load it into the editor and live preview</span>
+      </div>
+      <div class="presets-grid" id="presetsGrid"></div>
+    </section>
+
+    <!-- Step 2: Live Editor + Preview -->
+    <section class="section" id="workbench">
+      <div class="section-head">
+        <h2>2. Edit colors, fonts &amp; corner style</h2>
+        <span class="section-sub">Changes save automatically in this browser</span>
+      </div>
+
+      <div class="workbench">
+        <aside class="editor-panel" aria-label="Theme editor controls">
+          <div class="editor-group">
+            <div class="editor-label">
+              <span>Theme name</span>
+            </div>
+            <div class="control-field">
+              <input type="text" id="themeNameInput" maxlength="40" aria-label="Theme name" />
+            </div>
+          </div>
+
+          <div class="editor-group">
+            <div class="editor-label">
+              <span>Colors</span>
+              <span class="section-sub">Edit hex or swatch</span>
+            </div>
+            <div class="color-list" id="colorControls"></div>
+          </div>
+
+          <div class="editor-group">
+            <div class="editor-label"><span>Typography &amp; shape</span></div>
+            <div class="control-field">
+              <label for="fontSelect">Font pairing</label>
+              <select id="fontSelect"></select>
+            </div>
+            <div class="control-field">
+              <label>Corner radius <span id="radiusReadout">12px</span></label>
+              <div class="radius-seg" id="radiusSeg"></div>
+            </div>
+          </div>
+
+          <div class="editor-group">
+            <div class="editor-label"><span>Readability check</span></div>
+            <div class="contrast-list" id="contrastList"></div>
+          </div>
+
+          <div class="editor-group editor-actions">
+            <button type="button" class="btn-secondary" id="btnResetPreset">Reset Preset</button>
+            <button type="button" class="btn-primary" id="btnCopySide">Copy JSON</button>
+          </div>
+        </aside>
+
+        <div>
+          <div class="preview-toolbar">
+            <div class="segmented" role="tablist" aria-label="Preview screen">
+              <button type="button" class="seg-btn active" role="tab" data-view="menu">QR Menu</button>
+              <button type="button" class="seg-btn" role="tab" data-view="plinko">Plinko Game</button>
+              <button type="button" class="seg-btn" role="tab" data-view="dashboard">Owner Dashboard</button>
+            </div>
+
+            <div class="segmented" role="group" aria-label="Viewport size">
+              <button type="button" class="seg-btn active" data-viewport="desktop">Desktop</button>
+              <button type="button" class="seg-btn" data-viewport="mobile">Mobile 390px</button>
+            </div>
+          </div>
+
+          <div class="preview-shell" id="previewShell">
+            <!-- Shared preview top bar -->
+            <div class="pv-header">
+              <div class="pv-brand">SM Food's</div>
+              <div class="pv-header-meta" id="pvHeaderMeta">Table 5 · Daily discount ready</div>
+              <button type="button" class="pv-cta" id="pvHeaderBtn">Cart · 0</button>
+            </div>
+
+            <!-- View A: QR Customer Menu -->
+            <div class="pv-body" id="viewMenu">
+              <div class="pv-hero">
+                <div>
+                  <div class="pv-kicker">Freshly fired · Table ordering</div>
+                  <h3>Bold flavors, served hot to your table</h3>
+                  <p>Browse our signature pizzas, smash burgers, and grilled wraps. Drop the daily Plinko ball once a day for up to 15% off your order.</p>
+                  <div class="pv-hero-actions">
+                    <button type="button" class="pv-cta" id="btnJumpPlinko">Play Daily Plinko</button>
+                    <button type="button" class="pv-btn-ghost" id="btnApplySampleDiscount">Apply 10% Demo</button>
+                  </div>
+                </div>
+                <div class="pv-hero-media">
+                  <img src="/menu-images/pizza.jpg" alt="Signature loaded pizza" referrerpolicy="no-referrer" />
+                  <div class="pv-hero-scrim">
+                    <strong>Crown Crust Pizza</strong>
+                    <span>Large · Rs. 1,650</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pv-cat-bar">
+                <div class="pv-tabs" id="pvMenuTabs"></div>
+                <div class="pv-header-meta">Menu sample · Live cart math</div>
+              </div>
+
+              <div class="pv-menu-grid" id="pvMenuGrid"></div>
+
+              <div class="pv-cart-bar">
+                <div class="pv-cart-summary" id="pvCartSummary"></div>
+                <button type="button" class="pv-cta" id="btnClearCart">Clear Demo Cart</button>
+              </div>
+            </div>
+
+            <!-- View B: Plinko Game -->
+            <div class="pv-body hidden" id="viewPlinko">
+              <div class="pv-plinko-wrap">
+                <div class="plinko-canvas-box">
+                  <canvas id="plinkoCanvas" width="440" height="390"></canvas>
+                </div>
+                <div class="plinko-side">
+                  <div class="pv-kicker">Once-per-day game</div>
+                  <h3>Drop the ball &amp; win up to 15% off</h3>
+                  <p>Test how pegs, slot labels, accent buttons, and win highlights look in this theme.</p>
+                  <button type="button" class="pv-cta" id="btnDropBall">Drop Ball</button>
+                  <div class="plinko-result" id="plinkoResult">
+                    <strong>Ready to drop</strong>
+                    <span>Click "Drop Ball" to preview the animation in the selected palette.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- View C: Owner Dashboard -->
+            <div class="pv-body hidden" id="viewDashboard">
+              <div class="pv-kpi-grid">
+                <div class="pv-kpi">
+                  <div class="pv-kpi-label">Today's Sales</div>
+                  <div class="pv-kpi-val">Rs. 48,250</div>
+                  <div class="pv-kpi-note">+14% vs yesterday</div>
+                </div>
+                <div class="pv-kpi">
+                  <div class="pv-kpi-label">Orders</div>
+                  <div class="pv-kpi-val">42</div>
+                  <div class="pv-kpi-note">9 online · 33 dine-in</div>
+                </div>
+                <div class="pv-kpi">
+                  <div class="pv-kpi-label">Shift Expenses</div>
+                  <div class="pv-kpi-val">Rs. 6,400</div>
+                  <div class="pv-kpi-note">Net Rs. 41,850</div>
+                </div>
+                <div class="pv-kpi">
+                  <div class="pv-kpi-label">Plinko Discounts</div>
+                  <div class="pv-kpi-val">Rs. 2,180</div>
+                  <div class="pv-kpi-note">18 drops today</div>
+                </div>
+              </div>
+
+              <div class="pv-dash-split">
+                <div class="pv-panel">
+                  <h4>7-day Sales vs Expenses</h4>
+                  <svg id="dashChart" viewBox="0 0 420 190" width="100%" height="190" aria-label="7-day sales and expenses chart"></svg>
+                </div>
+                <div class="pv-panel">
+                  <h4>Recent Orders</h4>
+                  <div class="pv-order-row">
+                    <div>
+                      <div class="pv-order-main">Table 5 · Ali Raza</div>
+                      <div class="pv-order-sub">Crown Crust, 2× Wings · Plinko 10%</div>
+                    </div>
+                    <div class="pv-order-amt">
+                      Rs. 2,295
+                      <span class="pv-status-text">Preparing</span>
+                    </div>
+                  </div>
+                  <div class="pv-order-row">
+                    <div>
+                      <div class="pv-order-main">Online · Sara Khan</div>
+                      <div class="pv-order-sub">Smash Burger Deal · Delivery</div>
+                    </div>
+                    <div class="pv-order-amt">
+                      Rs. 1,450
+                      <span class="pv-status-text pv-status-done">Delivered</span>
+                    </div>
+                  </div>
+                  <div class="pv-order-row">
+                    <div>
+                      <div class="pv-order-main">Table 2 · Hamza</div>
+                      <div class="pv-order-sub">Alfredo Pasta, Cold Drinks</div>
+                    </div>
+                    <div class="pv-order-amt">
+                      Rs. 1,380
+                      <span class="pv-status-text pv-status-done">Paid</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Export & Share -->
+    <section class="section" id="export">
+      <div class="section-head">
+        <h2>3. Copy or download your final theme</h2>
+        <span class="section-sub">Paste the JSON in chat when you decide — I will apply it to the app, Blogger theme, and Owner Dashboard</span>
+      </div>
+      <div class="export-grid">
+        <div class="code-card">
+          <div class="code-card-head">
+            <h3>CSS Variables</h3>
+            <button type="button" class="btn-secondary" id="btnCopyCss">Copy CSS</button>
+          </div>
+          <pre class="code-pre" id="cssOutput"></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-card-head">
+            <h3>Theme Config JSON</h3>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-secondary" id="btnDownloadJson">Download</button>
+              <button type="button" class="btn-primary" id="btnCopyJson">Copy JSON</button>
+            </div>
+          </div>
+          <pre class="code-pre" id="jsonOutput"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ================================================================
+       EDIT PRESETS RIGHT HERE IF YOU WANT TO CHANGE COLORS IN CODE
+       ================================================================ */
+    const THEME_PRESETS = [
+      {
+        id: 'obsidian-gold',
+        name: 'Obsidian & Gold',
+        tag: 'Current',
+        description: 'Warm charcoal backdrop with gold accents. Premium evening lounge feel.',
+        fontId: 'fraunces-jakarta',
+        radius: 12,
+        colors: {
+          bg: '#0f1218',
+          surface: '#171c25',
+          surface2: '#1f2633',
+          border: '#2b3446',
+          text: '#f8f4ed',
+          muted: '#a6b0c3',
+          accent: '#e0a83f',
+          accentInk: '#15110a',
+          accent2: '#34d399',
+        },
+      },
+      {
+        id: 'ember-crimson',
+        name: 'Ember & Crimson',
+        tag: 'Grill & Burgers',
+        description: 'Deep smoked charcoal with chili crimson and warm amber highlights. Strong fast-food energy.',
+        fontId: 'oswald-dm',
+        radius: 8,
+        colors: {
+          bg: '#131010',
+          surface: '#1d1717',
+          surface2: '#282020',
+          border: '#3b2f2f',
+          text: '#faf5f2',
+          muted: '#c2b3ae',
+          accent: '#dc2626',
+          accentInk: '#ffffff',
+          accent2: '#f59e0b',
+        },
+      },
+      {
+        id: 'crisp-bistro',
+        name: 'Crisp Bistro',
+        tag: 'Light Luxury',
+        description: 'Warm chalk white canvas, espresso ink, and roasted sienna CTAs. Fresh daytime family dining.',
+        fontId: 'playfair-jakarta',
+        radius: 12,
+        colors: {
+          bg: '#faf9f6',
+          surface: '#ffffff',
+          surface2: '#f2efe9',
+          border: '#e5e0d8',
+          text: '#171412',
+          muted: '#5f5851',
+          accent: '#c2410c',
+          accentInk: '#ffffff',
+          accent2: '#15803d',
+        },
+      },
+      {
+        id: 'street-diner',
+        name: 'Street Diner',
+        tag: 'Bright & Fast',
+        description: 'Ultra-clean porcelain background with bold tomato red buttons. Highest readability in sunlight.',
+        fontId: 'bricolage-manrope',
+        radius: 6,
+        colors: {
+          bg: '#f7f7f5',
+          surface: '#ffffff',
+          surface2: '#efefef',
+          border: '#deded9',
+          text: '#0f0f0f',
+          muted: '#555550',
+          accent: '#d92d20',
+          accentInk: '#ffffff',
+          accent2: '#0f766e',
+        },
+      },
+      {
+        id: 'royal-emerald',
+        name: 'Royal Emerald',
+        tag: 'BBQ & Desi',
+        description: 'Heritage dark forest green paired with antique brass. Rich Pakistani hospitality signature look.',
+        fontId: 'cormorant-jakarta',
+        radius: 10,
+        colors: {
+          bg: '#0c1a15',
+          surface: '#12261f',
+          surface2: '#193329',
+          border: '#27473b',
+          text: '#f3efe6',
+          muted: '#a4b8af',
+          accent: '#d4a24c',
+          accentInk: '#101610',
+          accent2: '#6ee7b7',
+        },
+      },
+      {
+        id: 'espresso-copper',
+        name: 'Espresso & Copper',
+        tag: 'Late-Night Pizza',
+        description: 'Dark roast background with brushed copper accents. Cozy brick-oven pizza and wrap vibe.',
+        fontId: 'outfit-dm',
+        radius: 14,
+        colors: {
+          bg: '#171311',
+          surface: '#221c19',
+          surface2: '#2e2521',
+          border: '#42352f',
+          text: '#f6efe8',
+          muted: '#bcaea2',
+          accent: '#d97736',
+          accentInk: '#150f0a',
+          accent2: '#4ade80',
+        },
+      },
+    ];
+
+    const FONT_PAIRINGS = [
+      {
+        id: 'fraunces-jakarta',
+        label: 'Fraunces + Plus Jakarta Sans',
+        display: '"Fraunces", Georgia, serif',
+        body: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+      },
+      {
+        id: 'oswald-dm',
+        label: 'Oswald + DM Sans',
+        display: '"Oswald", Impact, sans-serif',
+        body: '"DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+      },
+      {
+        id: 'playfair-jakarta',
+        label: 'Playfair Display + Plus Jakarta Sans',
+        display: '"Playfair Display", Georgia, serif',
+        body: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+      },
+      {
+        id: 'bricolage-manrope',
+        label: 'Bricolage Grotesque + Manrope',
+        display: '"Bricolage Grotesque", sans-serif',
+        body: '"Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+      },
+      {
+        id: 'cormorant-jakarta',
+        label: 'Cormorant Garamond + Plus Jakarta Sans',
+        display: '"Cormorant Garamond", Georgia, serif',
+        body: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+      },
+      {
+        id: 'outfit-dm',
+        label: 'Outfit + DM Sans',
+        display: '"Outfit", sans-serif',
+        body: '"DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+      },
+    ];
+
+    const COLOR_FIELDS = [
+      { key: 'bg', label: 'Background' },
+      { key: 'surface', label: 'Card surface' },
+      { key: 'surface2', label: 'Subtle surface' },
+      { key: 'border', label: 'Border line' },
+      { key: 'text', label: 'Primary text' },
+      { key: 'muted', label: 'Muted text' },
+      { key: 'accent', label: 'Brand accent' },
+      { key: 'accentInk', label: 'Accent button text' },
+      { key: 'accent2', label: 'Success / highlight' },
+    ];
+
+    const RADIUS_OPTIONS = [0, 6, 12, 18];
+
+    const SAMPLE_MENU = [
+      { id: 'p1', category: 'Pizza', name: 'Crown Crust Pizza', desc: 'Smoky chicken tikka, stuffed cheese edge, signature sauce.', price: 1650, img: '/menu-images/pizza.jpg' },
+      { id: 'b1', category: 'Burgers', name: 'Double Smash Burger', desc: 'Crispy seared patties, melted cheddar, toasted brioche bun.', price: 890, img: '/menu-images/burger.jpg' },
+      { id: 'w1', category: 'Wraps', name: 'Grilled Zinger Wrap', desc: 'Garlic mayo, crunchy fillet, crisp lettuce in warm tortilla.', price: 620, img: '/menu-images/wrap_roll.jpg' },
+      { id: 'pa1', category: 'Pasta', name: 'Creamy Alfredo Pasta', desc: 'Fettuccine tossed with herb chicken, cream, and parmesan.', price: 1120, img: '/menu-images/pasta.jpg' },
+      { id: 's1', category: 'Sides', name: 'Loaded Wings & Fries', desc: '6 glazed wings with seasoned fries and house dip.', price: 780, img: '/menu-images/wings_fries.jpg' },
+      { id: 'd1', category: 'Drinks', name: 'Choco Shake & Dessert', desc: 'Thick chilled shake paired with warm fudge slice.', price: 690, img: '/menu-images/drinks_dessert.jpg' },
+    ];
+
+    const CHART_DATA = [
+      { day: 'Mon', sales: 36, exp: 7 },
+      { day: 'Tue', sales: 41, exp: 9 },
+      { day: 'Wed', sales: 39, exp: 6 },
+      { day: 'Thu', sales: 46, exp: 8 },
+      { day: 'Fri', sales: 61, exp: 12 },
+      { day: 'Sat', sales: 68, exp: 14 },
+      { day: 'Sun', sales: 48, exp: 6 },
+    ];
+
+    const STORAGE_KEY = 'sm_foods_theme_studio_v1';
+    const PLINKO_SLOTS = [15, 13, 10, 8, 5, 3, 5, 8, 10, 13, 15];
+
+    let state = {
+      presetId: THEME_PRESETS[0].id,
+      name: THEME_PRESETS[0].name,
+      fontId: THEME_PRESETS[0].fontId,
+      radius: THEME_PRESETS[0].radius,
+      colors: { ...THEME_PRESETS[0].colors },
+      view: 'menu',
+      viewport: 'desktop',
+      menuCat: 'All',
+      cart: { p1: 1, b1: 1 },
+      demoDiscount: 10,
+    };
+
+    /* ── Helpers ──────────────────────────────────────────────── */
+    function el(tag, attrs, children) {
+      const node = document.createElement(tag);
+      if (attrs) {
+        Object.keys(attrs).forEach((k) => {
+          if (k === 'className') node.className = attrs[k];
+          else if (k === 'text') node.textContent = attrs[k];
+          else if (k.startsWith('on') && typeof attrs[k] === 'function') {
+            node.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+          } else {
+            node.setAttribute(k, attrs[k]);
+          }
+        });
+      }
+      if (Array.isArray(children)) {
+        children.forEach((c) => {
+          if (c == null) return;
+          node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+        });
+      }
+      return node;
+    }
+
+    function isValidHex(v) {
+      return /^#[0-9a-fA-F]{6}$/.test(String(v || '').trim());
+    }
+
+    function hexToRgb(hex) {
+      const h = hex.replace('#', '');
+      return [
+        parseInt(h.slice(0, 2), 16),
+        parseInt(h.slice(2, 4), 16),
+        parseInt(h.slice(4, 6), 16),
+      ];
+    }
+
+    function luminance(hex) {
+      if (!isValidHex(hex)) return 0;
+      const [r, g, b] = hexToRgb(hex).map((v) => {
+        const s = v / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+
+    function contrastRatio(hex1, hex2) {
+      const l1 = luminance(hex1);
+      const l2 = luminance(hex2);
+      const bright = Math.max(l1, l2);
+      const dark = Math.min(l1, l2);
+      return (bright + 0.05) / (dark + 0.05);
+    }
+
+    function getThemeMode() {
+      return luminance(state.colors.bg) > 0.45 ? 'Light' : 'Dark';
+    }
+
+    function getFontPairing(id) {
+      return FONT_PAIRINGS.find((f) => f.id === id) || FONT_PAIRINGS[0];
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(label + ' copied'),
+          () => fallbackCopy(text, label)
+        );
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label + ' copied');
+      } catch {
+        showToast('Select and copy manually');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          presetId: state.presetId,
+          name: state.name,
+          fontId: state.fontId,
+          radius: state.radius,
+          colors: state.colors,
+        }));
+      } catch { /* ignore storage errors */ }
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.colors && isValidHex(parsed.colors.bg)) {
+          state.presetId = parsed.presetId || state.presetId;
+          state.name = String(parsed.name || state.name).slice(0, 40);
+          state.fontId = getFontPairing(parsed.fontId).id;
+          state.radius = RADIUS_OPTIONS.includes(parsed.radius) ? parsed.radius : 12;
+          COLOR_FIELDS.forEach(({ key }) => {
+            if (isValidHex(parsed.colors[key])) state.colors[key] = parsed.colors[key];
+          });
+        }
+      } catch { /* ignore corrupt draft */ }
+    }
+
+    /* ── Apply Active Theme Tokens to Preview ─────────────────── */
+    function applyTheme() {
+      const root = document.documentElement.style;
+      const c = state.colors;
+      const font = getFontPairing(state.fontId);
+      const r = state.radius;
+
+      root.setProperty('--t-bg', c.bg);
+      root.setProperty('--t-surface', c.surface);
+      root.setProperty('--t-surface-2', c.surface2);
+      root.setProperty('--t-border', c.border);
+      root.setProperty('--t-text', c.text);
+      root.setProperty('--t-muted', c.muted);
+      root.setProperty('--t-accent', c.accent);
+      root.setProperty('--t-accent-ink', c.accentInk);
+      root.setProperty('--t-accent-2', c.accent2);
+      root.setProperty('--t-radius', r + 'px');
+      root.setProperty('--t-radius-sm', Math.max(0, r - 4) + 'px');
+      root.setProperty('--t-radius-btn', Math.max(0, Math.min(r, 10)) + 'px');
+      root.setProperty('--t-font-display', font.display);
+      root.setProperty('--t-font-body', font.body);
+
+      const mode = getThemeMode();
+      document.getElementById('activeSummaryMeta').textContent =
+        'Active: ' + state.name + ' · ' + mode + ' · ' + r + 'px radius';
+      document.getElementById('radiusReadout').textContent = r + 'px';
+
+      renderContrastChecks();
+      renderOutputs();
+      renderDashChart();
+      drawPlinkoFrame(plinkoState.ball);
+      saveDraft();
+    }
+
+    /* ── Render Presets ───────────────────────────────────────── */
+    function renderPresets() {
+      const grid = document.getElementById('presetsGrid');
+      grid.textContent = '';
+
+      THEME_PRESETS.forEach((p) => {
+        const isActive = state.presetId === p.id;
+        const mode = luminance(p.colors.bg) > 0.45 ? 'Light' : 'Dark';
+        const fontLabel = getFontPairing(p.fontId).label;
+
+        const strip = el('div', { className: 'swatch-strip' }, [
+          el('div', { style: 'background:' + p.colors.bg }),
+          el('div', { style: 'background:' + p.colors.surface }),
+          el('div', { style: 'background:' + p.colors.text }),
+          el('div', { style: 'background:' + p.colors.accent }),
+          el('div', { style: 'background:' + p.colors.accent2 }),
+        ]);
+
+        const card = el('button', {
+          type: 'button',
+          className: 'preset-card' + (isActive ? ' active' : ''),
+          onClick: () => selectPreset(p.id),
+        }, [
+          strip,
+          el('div', { className: 'preset-title-row' }, [
+            el('span', { className: 'preset-name', text: p.name }),
+            el('span', { className: 'preset-state', text: isActive ? 'Selected' : p.tag }),
+          ]),
+          el('p', { className: 'preset-desc', text: p.description }),
+          el('div', { className: 'preset-meta', text: mode + ' · ' + p.radius + 'px · ' + fontLabel }),
+        ]);
+
+        grid.appendChild(card);
+      });
+    }
+
+    function selectPreset(id) {
+      const preset = THEME_PRESETS.find((p) => p.id === id);
+      if (!preset) return;
+      state.presetId = preset.id;
+      state.name = preset.name;
+      state.fontId = preset.fontId;
+      state.radius = preset.radius;
+      state.colors = { ...preset.colors };
+
+      syncEditorInputs();
+      renderPresets();
+      applyTheme();
+      showToast('Loaded ' + preset.name);
+    }
+
+    /* ── Render Editor Controls ───────────────────────────────── */
+    function buildEditorControls() {
+      const colorList = document.getElementById('colorControls');
+      colorList.textContent = '';
+
+      COLOR_FIELDS.forEach(({ key, label }) => {
+        const picker = el('input', {
+          type: 'color',
+          className: 'color-picker',
+          id: 'pick_' + key,
+          'aria-label': label + ' color picker',
+        });
+        const hex = el('input', {
+          type: 'text',
+          className: 'hex-input',
+          id: 'hex_' + key,
+          maxlength: '7',
+          'aria-label': label + ' hex code',
+        });
+
+        picker.addEventListener('input', () => {
+          state.colors[key] = picker.value;
+          hex.value = picker.value;
+          applyTheme();
+        });
+
+        hex.addEventListener('input', () => {
+          const val = hex.value.trim();
+          if (isValidHex(val)) {
+            state.colors[key] = val.toLowerCase();
+            picker.value = val.toLowerCase();
+            applyTheme();
+          }
+        });
+
+        colorList.appendChild(el('div', { className: 'color-row' }, [
+          el('label', { for: 'hex_' + key, text: label }),
+          picker,
+          hex,
+        ]));
+      });
+
+      const fontSelect = document.getElementById('fontSelect');
+      fontSelect.textContent = '';
+      FONT_PAIRINGS.forEach((f) => {
+        fontSelect.appendChild(el('option', { value: f.id, text: f.label }));
+      });
+      fontSelect.addEventListener('change', () => {
+        state.fontId = fontSelect.value;
+        applyTheme();
+      });
+
+      const radiusSeg = document.getElementById('radiusSeg');
+      radiusSeg.textContent = '';
+      RADIUS_OPTIONS.forEach((r) => {
+        const btn = el('button', {
+          type: 'button',
+          className: 'seg-btn',
+          'data-radius': String(r),
+          text: r + 'px',
+          onClick: () => {
+            state.radius = r;
+            syncEditorInputs();
+            applyTheme();
+          },
+        });
+        radiusSeg.appendChild(btn);
+      });
+
+      const nameInput = document.getElementById('themeNameInput');
+      nameInput.addEventListener('input', () => {
+        state.name = nameInput.value || 'Custom Theme';
+        applyTheme();
+      });
+    }
+
+    function syncEditorInputs() {
+      document.getElementById('themeNameInput').value = state.name;
+      COLOR_FIELDS.forEach(({ key }) => {
+        document.getElementById('pick_' + key).value = state.colors[key];
+        document.getElementById('hex_' + key).value = state.colors[key];
+      });
+      document.getElementById('fontSelect').value = state.fontId;
+      document.querySelectorAll('#radiusSeg .seg-btn').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.radius) === state.radius);
+      });
+    }
+
+    function renderContrastChecks() {
+      const c = state.colors;
+      const checks = [
+        { label: 'Body text on background', ratio: contrastRatio(c.text, c.bg) },
+        { label: 'Muted text on card', ratio: contrastRatio(c.muted, c.surface) },
+        { label: 'Button text on accent', ratio: contrastRatio(c.accentInk, c.accent) },
+      ];
+      const list = document.getElementById('contrastList');
+      list.textContent = '';
+
+      checks.forEach((ch) => {
+        const ok = ch.ratio >= 4.5;
+        list.appendChild(el('div', { className: 'contrast-item' }, [
+          el('span', { text: ch.label }),
+          el('span', {
+            className: ok ? 'contrast-pass' : 'contrast-warn',
+            text: ch.ratio.toFixed(1) + ':1 ' + (ok ? 'Pass' : 'Low'),
+          }),
+        ]));
+      });
+    }
+
+    /* ── Render Preview Menu & Cart ───────────────────────────── */
+    function renderMenuPreview() {
+      const cats = ['All', 'Pizza', 'Burgers', 'Wraps', 'Pasta', 'Sides', 'Drinks'];
+      const tabs = document.getElementById('pvMenuTabs');
+      tabs.textContent = '';
+      cats.forEach((cat) => {
+        tabs.appendChild(el('button', {
+          type: 'button',
+          className: 'pv-tab' + (state.menuCat === cat ? ' active' : ''),
+          text: cat,
+          onClick: () => {
+            state.menuCat = cat;
+            renderMenuPreview();
+          },
+        }));
+      });
+
+      const grid = document.getElementById('pvMenuGrid');
+      grid.textContent = '';
+      const filtered = state.menuCat === 'All'
+        ? SAMPLE_MENU.slice(0, 3)
+        : SAMPLE_MENU.filter((i) => i.category === state.menuCat);
+
+      filtered.forEach((item) => {
+        const qty = state.cart[item.id] || 0;
+        const imgBox = el('div', { className: 'pv-card-img' });
+        const img = el('img', { src: item.img, alt: item.name, referrerpolicy: 'no-referrer' });
+        img.addEventListener('error', () => {
+          imgBox.textContent = '';
+          imgBox.appendChild(el('div', { className: 'pv-img-fallback', text: item.category }));
+        });
+        imgBox.appendChild(img);
+
+        const card = el('article', { className: 'pv-card' }, [
+          imgBox,
+          el('div', { className: 'pv-card-body' }, [
+            el('div', { className: 'pv-card-cat', text: item.category }),
+            el('div', { className: 'pv-card-title', text: item.name }),
+            el('p', { className: 'pv-card-desc', text: item.desc }),
+            el('div', { className: 'pv-card-foot' }, [
+              el('span', { className: 'pv-price', text: 'Rs. ' + item.price.toLocaleString() }),
+              el('div', { className: 'pv-qty' }, [
+                el('button', {
+                  type: 'button',
+                  text: '−',
+                  'aria-label': 'Remove one ' + item.name,
+                  onClick: () => {
+                    if (qty > 0) state.cart[item.id] = qty - 1;
+                    renderMenuPreview();
+                  },
+                }),
+                el('span', { text: String(qty) }),
+                el('button', {
+                  type: 'button',
+                  text: '+',
+                  'aria-label': 'Add one ' + item.name,
+                  onClick: () => {
+                    state.cart[item.id] = qty + 1;
+                    renderMenuPreview();
+                  },
+                }),
+              ]),
+            ]),
+          ]),
+        ]);
+        grid.appendChild(card);
+      });
+
+      let count = 0;
+      let subtotal = 0;
+      SAMPLE_MENU.forEach((item) => {
+        const q = state.cart[item.id] || 0;
+        count += q;
+        subtotal += q * item.price;
+      });
+      const discountAmt = Math.round(subtotal * state.demoDiscount / 100);
+      const total = subtotal - discountAmt;
+
+      document.getElementById('pvHeaderBtn').textContent = 'Cart · ' + count;
+      const summary = document.getElementById('pvCartSummary');
+      summary.textContent = '';
+      summary.appendChild(el('strong', { text: 'Rs. ' + total.toLocaleString() }));
+      summary.appendChild(document.createTextNode('Subtotal Rs. ' + subtotal.toLocaleString() + ' · '));
+      if (state.demoDiscount > 0 && subtotal > 0) {
+        summary.appendChild(el('span', {
+          className: 'pv-discount-text',
+          text: 'Plinko -' + state.demoDiscount + '% (-Rs. ' + discountAmt.toLocaleString() + ')',
+        }));
+      } else {
+        summary.appendChild(document.createTextNode('No discount applied'));
+      }
+    }
+
+    /* ── Render Owner Dashboard SVG Chart ─────────────────────── */
+    function renderDashChart() {
+      const svg = document.getElementById('dashChart');
+      if (!svg) return;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      const ns = 'http://www.w3.org/2000/svg';
+      const mk = (tag, attrs) => {
+        const n = document.createElementNS(ns, tag);
+        Object.keys(attrs).forEach((k) => n.setAttribute(k, attrs[k]));
+        return n;
+      };
+      const c = state.colors;
+      const maxVal = 72;
+      const baseLine = 156;
+      const chartH = 128;
+
+      for (let i = 0; i <= 2; i++) {
+        const y = baseLine - (chartH * i) / 2;
+        svg.appendChild(mk('line', {
+          x1: 20, x2: 404, y1: y, y2: y,
+          stroke: c.border, 'stroke-width': 1, 'stroke-dasharray': i === 0 ? '0' : '3 3',
+        }));
+      }
+
+      const step = 376 / CHART_DATA.length;
+      CHART_DATA.forEach((d, idx) => {
+        const x = 28 + idx * step;
+        const sh = (d.sales / maxVal) * chartH;
+        const eh = (d.exp / maxVal) * chartH;
+
+        svg.appendChild(mk('rect', {
+          x: x, y: baseLine - sh, width: 18, height: sh,
+          rx: 4, fill: c.accent,
+        }));
+        svg.appendChild(mk('rect', {
+          x: x + 22, y: baseLine - eh, width: 12, height: eh,
+          rx: 4, fill: c.accent2, opacity: 0.9,
+        }));
+        const label = mk('text', {
+          x: x + 17, y: 176, 'text-anchor': 'middle',
+          fill: c.muted, 'font-size': 11, 'font-family': 'inherit',
+        });
+        label.textContent = d.day;
+        svg.appendChild(label);
+      });
+    }
+
+    /* ── Interactive Plinko Theme Preview ─────────────────────── */
+    const plinkoState = {
+      running: false,
+      ball: null,
+      wonIndex: -1,
+      raf: 0,
+    };
+
+    function getPlinkoPegs() {
+      const pegs = [];
+      const rows = 8;
+      const startY = 58;
+      const rowGap = 32;
+      const colGap = 34;
+      for (let r = 0; r < rows; r++) {
+        const cols = r + 3;
+        const rowWidth = (cols - 1) * colGap;
+        const startX = 220 - rowWidth / 2;
+        for (let c = 0; c < cols; c++) {
+          pegs.push({ x: startX + c * colGap, y: startY + r * rowGap });
+        }
+      }
+      return pegs;
+    }
+
+    function drawPlinkoFrame(ball) {
+      const canvas = document.getElementById('plinkoCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      const c = state.colors;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle guide ring at top drop zone
+      ctx.beginPath();
+      ctx.arc(220, 24, 10, 0, Math.PI * 2);
+      ctx.strokeStyle = c.accent;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Pegs
+      const pegs = getPlinkoPegs();
+      pegs.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = c.text;
+        ctx.globalAlpha = 0.85;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+
+      // Discount slots along bottom
+      const slotCount = PLINKO_SLOTS.length;
+      const pad = 16;
+      const slotW = (w - pad * 2) / slotCount;
+      const slotY = h - 54;
+      PLINKO_SLOTS.forEach((pct, i) => {
+        const x = pad + i * slotW + 2;
+        const isHigh = pct >= 13;
+        const isWon = i === plinkoState.wonIndex;
+        ctx.fillStyle = isWon ? c.accent : isHigh ? c.surface2 : c.surface;
+        ctx.strokeStyle = isWon || isHigh ? c.accent : c.border;
+        ctx.lineWidth = isWon ? 2 : 1;
+
+        ctx.beginPath();
+        ctx.roundRect(x, slotY, slotW - 4, 38, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = isWon ? c.accentInk : isHigh ? c.accent : c.text;
+        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(pct + '%', x + (slotW - 4) / 2, slotY + 19);
+      });
+
+      // Ball
+      if (ball) {
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, 9, 0, Math.PI * 2);
+        ctx.fillStyle = c.accent;
+        ctx.fill();
+        ctx.strokeStyle = c.accentInk;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    }
+
+    function dropPreviewBall() {
+      if (plinkoState.running) return;
+      plinkoState.running = true;
+      plinkoState.wonIndex = -1;
+
+      const targetIdx = Math.floor(Math.random() * PLINKO_SLOTS.length);
+      const pad = 16;
+      const slotW = (440 - pad * 2) / PLINKO_SLOTS.length;
+      const targetX = pad + targetIdx * slotW + slotW / 2;
+
+      const points = [{ x: 220 + (Math.random() * 14 - 7), y: 24 }];
+      let curX = points[0].x;
+      for (let r = 0; r < 8; r++) {
+        const y = 58 + r * 32 + 12;
+        const progress = (r + 1) / 8;
+        const pull = (targetX - curX) * (0.28 + progress * 0.25);
+        const jitter = (Math.random() - 0.5) * 26 * (1 - progress * 0.5);
+        curX = Math.max(36, Math.min(404, curX + pull + jitter));
+        points.push({ x: curX, y });
+      }
+      points.push({ x: targetX, y: 342 });
+
+      const start = performance.now();
+      const totalMs = 1550;
+
+      function step(now) {
+        const t = Math.min(1, (now - start) / totalMs);
+        const segTotal = points.length - 1;
+        const f = t * segTotal;
+        const idx = Math.min(segTotal - 1, Math.floor(f));
+        const localT = f - idx;
+        const eased = localT < 0.5 ? 2 * localT * localT : 1 - Math.pow(-2 * localT + 2, 2) / 2;
+        const a = points[idx];
+        const b = points[idx + 1];
+        const ball = {
+          x: a.x + (b.x - a.x) * eased,
+          y: a.y + (b.y - a.y) * localT - Math.sin(localT * Math.PI) * 7,
+        };
+        plinkoState.ball = ball;
+        drawPlinkoFrame(ball);
+
+        if (t < 1) {
+          plinkoState.raf = requestAnimationFrame(step);
+        } else {
+          plinkoState.running = false;
+          plinkoState.wonIndex = targetIdx;
+          const pct = PLINKO_SLOTS[targetIdx];
+          state.demoDiscount = pct;
+          drawPlinkoFrame(ball);
+          renderMenuPreview();
+
+          const res = document.getElementById('plinkoResult');
+          res.textContent = '';
+          res.appendChild(el('strong', { text: 'Won ' + pct + '% off!' }));
+          res.appendChild(el('span', { text: 'Also applied to the QR Menu demo cart.' }));
+        }
+      }
+
+      cancelAnimationFrame(plinkoState.raf);
+      plinkoState.raf = requestAnimationFrame(step);
+    }
+
+    /* ── Export Outputs ───────────────────────────────────────── */
+    function buildCssString() {
+      const c = state.colors;
+      const font = getFontPairing(state.fontId);
+      return [
+        '/* SM Food\'s Theme: ' + state.name + ' (' + getThemeMode() + ') */',
+        ':root {',
+        '  --bg: ' + c.bg + ';',
+        '  --surface: ' + c.surface + ';',
+        '  --surface-2: ' + c.surface2 + ';',
+        '  --border: ' + c.border + ';',
+        '  --text: ' + c.text + ';',
+        '  --muted: ' + c.muted + ';',
+        '  --accent: ' + c.accent + ';',
+        '  --accent-ink: ' + c.accentInk + ';',
+        '  --accent-2: ' + c.accent2 + ';',
+        '  --radius: ' + state.radius + 'px;',
+        '  --font-display: ' + font.display + ';',
+        '  --font-body: ' + font.body + ';',
+        '}',
+      ].join('\n');
+    }
+
+    function buildJsonString() {
+      const font = getFontPairing(state.fontId);
+      return JSON.stringify({
+        name: state.name,
+        mode: getThemeMode(),
+        fontPairing: font.label,
+        radiusPx: state.radius,
+        colors: state.colors,
+      }, null, 2);
+    }
+
+    function renderOutputs() {
+      document.getElementById('cssOutput').textContent = buildCssString();
+      document.getElementById('jsonOutput').textContent = buildJsonString();
+    }
+
+    /* ── Switch View & Viewport ───────────────────────────────── */
+    function setView(view) {
+      state.view = view;
+      document.getElementById('viewMenu').classList.toggle('hidden', view !== 'menu');
+      document.getElementById('viewPlinko').classList.toggle('hidden', view !== 'plinko');
+      document.getElementById('viewDashboard').classList.toggle('hidden', view !== 'dashboard');
+
+      document.querySelectorAll('[data-view]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.view === view);
+      });
+
+      const meta = document.getElementById('pvHeaderMeta');
+      const btn = document.getElementById('pvHeaderBtn');
+      if (view === 'menu') {
+        meta.textContent = 'Table 5 · Daily discount ready';
+        renderMenuPreview();
+      } else if (view === 'plinko') {
+        meta.textContent = 'Daily Bonus · 1 drop per day';
+        btn.textContent = 'Back to Menu';
+        drawPlinkoFrame(plinkoState.ball);
+      } else {
+        meta.textContent = 'Owner Pulse · Today';
+        btn.textContent = 'Refresh';
+        renderDashChart();
+      }
+    }
+
+    function setViewport(vp) {
+      state.viewport = vp;
+      document.getElementById('previewShell').classList.toggle('mobile-mode', vp === 'mobile');
+      document.querySelectorAll('[data-viewport]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.viewport === vp);
+      });
+    }
+
+    /* ── Bind Events ──────────────────────────────────────────── */
+    function init() {
+      loadDraft();
+      buildEditorControls();
+      syncEditorInputs();
+      renderPresets();
+      renderMenuPreview();
+      applyTheme();
+
+      document.querySelectorAll('[data-view]').forEach((b) => {
+        b.addEventListener('click', () => setView(b.dataset.view));
+      });
+      document.querySelectorAll('[data-viewport]').forEach((b) => {
+        b.addEventListener('click', () => setViewport(b.dataset.viewport));
+      });
+
+      document.getElementById('pvHeaderBtn').addEventListener('click', () => {
+        if (state.view === 'plinko') setView('menu');
+        else if (state.view === 'dashboard') showToast('Preview refreshed');
+        else showToast('Cart total updated below');
+      });
+
+      document.getElementById('btnJumpPlinko').addEventListener('click', () => setView('plinko'));
+      document.getElementById('btnApplySampleDiscount').addEventListener('click', () => {
+        state.demoDiscount = state.demoDiscount === 10 ? 0 : 10;
+        renderMenuPreview();
+        showToast(state.demoDiscount ? '10% demo discount applied' : 'Discount cleared');
+      });
+      document.getElementById('btnClearCart').addEventListener('click', () => {
+        state.cart = {};
+        renderMenuPreview();
+      });
+      document.getElementById('btnDropBall').addEventListener('click', dropPreviewBall);
+
+      document.getElementById('btnResetPreset').addEventListener('click', () => {
+        selectPreset(state.presetId);
+      });
+      document.getElementById('btnCopyTop').addEventListener('click', () => copyText(buildJsonString(), 'Theme JSON'));
+      document.getElementById('btnCopySide').addEventListener('click', () => copyText(buildJsonString(), 'Theme JSON'));
+      document.getElementById('btnCopyJson').addEventListener('click', () => copyText(buildJsonString(), 'Theme JSON'));
+      document.getElementById('btnCopyCss').addEventListener('click', () => copyText(buildCssString(), 'CSS variables'));
+
+      document.getElementById('btnDownloadJson').addEventListener('click', () => {
+        const blob = new Blob([buildJsonString()], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'sm-foods-theme.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded sm-foods-theme.json');
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>

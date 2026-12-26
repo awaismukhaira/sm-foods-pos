@@ -1,0 +1,799 @@
+/* ============================================================
+   SM FOOD'S POS — iOS 26 LIQUID GLASS (LIGHT & DARK) THEME
+   Loaded after styles.css in admin.html, cashier.html, staff.html
+   Switch via html[data-sm-theme="light" | "dark"]
+   Tint via html[data-sm-tint="aqua" | "gold" | "emerald" | "crimson"]
+   ============================================================ */
+
+/* ── 1. Base Liquid Glass Variables ─────────────────────────── */
+:root,
+html[data-sm-theme="light"] {
+  --sm-blur: 14px;
+  --sm-sat: 145%;
+
+  /* Atmospheric water backdrop */
+  --bg: #dce8f3;
+  --sm-orb-1: rgba(56, 189, 248, 0.48);
+  --sm-orb-2: rgba(167, 243, 208, 0.42);
+  --sm-orb-3: rgba(251, 191, 36, 0.30);
+  --sm-orb-4: rgba(129, 140, 248, 0.34);
+
+  /* Frosted Light Glass surfaces */
+  --surface: rgba(255, 255, 255, 0.54);
+  --sm-glass-strong: rgba(255, 255, 255, 0.72);
+  --soft: rgba(255, 255, 255, 0.36);
+  --sm-glass-border: rgba(255, 255, 255, 0.76);
+  --border: rgba(15, 23, 42, 0.10);
+  --border-dark: rgba(15, 23, 42, 0.16);
+  --sm-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.24);
+  --sm-glass-shadow: 0 16px 36px -14px rgba(15, 35, 62, 0.18), 0 2px 6px rgba(15, 35, 62, 0.04);
+
+  /* Sliding water-droplet lens */
+  --sm-lens-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.66) 100%);
+  --sm-lens-border: rgba(255, 255, 255, 0.90);
+  --sm-lens-shadow: 0 6px 18px -5px rgba(15, 35, 62, 0.22), inset 0 1.5px 0 #ffffff, inset 0 -1px 1px rgba(14, 165, 233, 0.18);
+
+  /* Typography */
+  --text: #0d1b2a;
+  --text-soft: #2c4157;
+  --muted: #4f647a;
+  --muted-light: #6e8297;
+
+  /* Semantic state tokens */
+  --success: #059669;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --success-ink: #065f46;
+  --danger: #dc2626;
+  --danger-soft: rgba(239, 68, 68, 0.15);
+  --danger-ink: #991b1b;
+  --warning: #d97706;
+  --warning-soft: rgba(245, 158, 11, 0.18);
+  --warning-ink: #92400e;
+  --info: #0284c7;
+  --info-soft: rgba(14, 165, 233, 0.16);
+  --info-ink: #075985;
+  --purple: #7c3aed;
+  --purple-soft: rgba(139, 92, 246, 0.16);
+  --purple-ink: #5b21b6;
+
+  --sm-input-bg: rgba(255, 255, 255, 0.62);
+  --sm-scroll-thumb: rgba(15, 23, 42, 0.18);
+  --sm-hover-bg: rgba(255, 255, 255, 0.52);
+
+  /* Default Tint (Aqua Glass) */
+  --accent: #0284c7;
+  --accent-dark: #0369a1;
+  --accent-soft: rgba(2, 132, 199, 0.14);
+  --accent-glow: rgba(2, 132, 199, 0.34);
+  --accent-ink: #ffffff;
+}
+
+html[data-sm-theme="dark"] {
+  --bg: #071320;
+  --sm-orb-1: rgba(14, 165, 233, 0.40);
+  --sm-orb-2: rgba(16, 185, 129, 0.24);
+  --sm-orb-3: rgba(217, 119, 6, 0.22);
+  --sm-orb-4: rgba(99, 102, 241, 0.30);
+
+  /* Frosted Dark Glass surfaces */
+  --surface: rgba(15, 28, 46, 0.54);
+  --sm-glass-strong: rgba(19, 34, 54, 0.76);
+  --soft: rgba(255, 255, 255, 0.08);
+  --sm-glass-border: rgba(255, 255, 255, 0.20);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-dark: rgba(255, 255, 255, 0.22);
+  --sm-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  --sm-glass-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.58), 0 2px 8px rgba(0, 0, 0, 0.28);
+
+  /* Sliding water-droplet lens (Dark) */
+  --sm-lens-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.10) 100%);
+  --sm-lens-border: rgba(255, 255, 255, 0.34);
+  --sm-lens-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.48), inset 0 1.5px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 1px rgba(56, 189, 248, 0.22);
+
+  /* Typography */
+  --text: #f2f7fc;
+  --text-soft: #d3e0ee;
+  --muted: #98aec6;
+  --muted-light: #7c93ac;
+
+  /* Semantic state tokens (high-contrast dark tints) */
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.20);
+  --success-ink: #6ee7b7;
+  --danger: #f43f5e;
+  --danger-soft: rgba(244, 63, 94, 0.20);
+  --danger-ink: #fda4af;
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.20);
+  --warning-ink: #fcd34d;
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.20);
+  --info-ink: #7dd3fc;
+  --purple: #a78bfa;
+  --purple-soft: rgba(167, 139, 250, 0.22);
+  --purple-ink: #ddd6fe;
+
+  --sm-input-bg: rgba(7, 19, 32, 0.56);
+  --sm-scroll-thumb: rgba(255, 255, 255, 0.20);
+  --sm-hover-bg: rgba(255, 255, 255, 0.12);
+}
+
+/* ── 2. Accent Tints ────────────────────────────────────────── */
+html[data-sm-tint="aqua"] {
+  --accent: #0284c7; --accent-dark: #0369a1;
+  --accent-soft: rgba(2, 132, 199, 0.16); --accent-glow: rgba(2, 132, 199, 0.36); --accent-ink: #ffffff;
+}
+html[data-sm-tint="gold"] {
+  --accent: #c88918; --accent-dark: #a66f0e;
+  --accent-soft: rgba(200, 137, 24, 0.18); --accent-glow: rgba(200, 137, 24, 0.38); --accent-ink: #ffffff;
+}
+html[data-sm-tint="emerald"] {
+  --accent: #059669; --accent-dark: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.16); --accent-glow: rgba(5, 150, 105, 0.36); --accent-ink: #ffffff;
+}
+html[data-sm-tint="crimson"] {
+  --accent: #dc2626; --accent-dark: #b91c1c;
+  --accent-soft: rgba(220, 38, 38, 0.16); --accent-glow: rgba(220, 38, 38, 0.36); --accent-ink: #ffffff;
+}
+
+/* ── 3. Ambient Water Wallpaper (Static GPU-Free Gradients) ─── */
+.sm-water-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 52% at 6% 4%, var(--sm-orb-1) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 46% at 95% 14%, var(--sm-orb-2) 0%, transparent 64%),
+    radial-gradient(ellipse 55% 48% at 24% 96%, var(--sm-orb-3) 0%, transparent 66%),
+    radial-gradient(ellipse 50% 45% at 88% 92%, var(--sm-orb-4) 0%, transparent 64%),
+    var(--bg);
+}
+
+.sm-water-orb,
+.sm-water-sheen {
+  display: none;
+}
+
+/* Keep app above ambient wallpaper */
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 280ms ease, color 240ms ease;
+}
+.app, .main, .login-screen {
+  position: relative;
+  z-index: 1;
+}
+
+::-webkit-scrollbar-thumb { background: var(--sm-scroll-thumb); }
+
+/* ── 4. Login Screen (Liquid Glass) ─────────────────────────── */
+.login-screen {
+  background: transparent;
+}
+.login-screen::before {
+  display: none;
+}
+.login-box {
+  background: var(--sm-glass-strong);
+  backdrop-filter: blur(calc(var(--sm-blur) + 6px)) saturate(var(--sm-sat));
+  -webkit-backdrop-filter: blur(calc(var(--sm-blur) + 6px)) saturate(var(--sm-sat));
+  border: 1px solid var(--sm-glass-border);
+  box-shadow: var(--sm-glass-shadow), var(--sm-glass-highlight);
+  border-radius: 28px;
+  color: var(--text);
+}
+.login-box h1, .login-subtitle, .login-box .hint {
+  color: var(--text);
+}
+.login-subtitle, .login-box .hint {
+  opacity: 0.78;
+}
+.login-box input {
+  background: var(--sm-input-bg);
+  border: 1px solid var(--sm-glass-border);
+  color: var(--text);
+  border-radius: 14px;
+}
+.login-box input::placeholder { color: var(--muted); }
+
+/* ── 5. Sidebar & Elastic Vertical Sliding Water Lens ───────── */
+.sidebar {
+  background: var(--surface);
+  backdrop-filter: blur(var(--sm-blur)) saturate(var(--sm-sat));
+  -webkit-backdrop-filter: blur(var(--sm-blur)) saturate(var(--sm-sat));
+  border-right: 1px solid var(--sm-glass-border);
+  box-shadow: var(--sm-glass-highlight), 8px 0 32px -18px rgba(15, 35, 62, 0.20);
+}
+.sidebar-header {
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-toggle {
+  background: var(--soft);
+  border: 1px solid var(--sm-glass-border);
+  color: var(--text-soft);
+}
+.sidebar-toggle:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.sidebar-nav {
+  position: relative;
+  isolation: isolate;
+}
+.sm-nav-lens {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 0;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--sm-lens-bg);
+  border: 1px solid var(--sm-lens-border);
+  box-shadow: var(--sm-lens-shadow);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, height, opacity;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1.28, 0.38, 1),
+    height 320ms cubic-bezier(0.22, 1.2, 0.38, 1),
+    opacity 180ms ease;
+}
+.sm-nav-lens.visible { opacity: 1; }
+.sm-nav-lens::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 2px;
+  height: 42%;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+html[data-sm-theme="dark"] .sm-nav-lens::before {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0));
+}
+
+.nav-item {
+  position: relative;
+  z-index: 1;
+  color: var(--text-soft);
+  border-radius: 12px;
+  background: transparent;
+}
+.nav-item:hover {
+  background: var(--sm-hover-bg);
+  color: var(--text);
+}
+.nav-item.active {
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: none;
+}
+.nav-item.active i {
+  color: var(--accent);
+}
+.nav-section {
+  color: var(--muted);
+}
+
+.sidebar-footer {
+  border-top: 1px solid var(--border);
+  background: transparent;
+}
+.sidebar-footer .folder-status {
+  background: var(--soft);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+}
+.sidebar-footer .folder-status.connected {
+  background: var(--success-soft);
+  color: var(--success-ink);
+  border-color: transparent;
+}
+.sidebar-footer .logout-btn {
+  background: var(--sm-glass-strong);
+  border: 1px solid var(--sm-glass-border);
+  color: var(--danger-ink);
+}
+.sidebar-footer .logout-btn:hover {
+  background: var(--danger-soft);
+}
+
+/* ── 6. Floating Glass Topbar & Theme Toggle (Desktop + Mobile) */
+.topbar {
+  display: flex !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 10px 18px;
+  background: var(--surface);
+  backdrop-filter: blur(var(--sm-blur)) saturate(var(--sm-sat));
+  -webkit-backdrop-filter: blur(var(--sm-blur)) saturate(var(--sm-sat));
+  border-bottom: 1px solid var(--sm-glass-border);
+  box-shadow: var(--sm-glass-highlight), 0 8px 26px -14px rgba(15, 35, 62, 0.16);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-width: 0;
+  overflow: hidden;
+}
+.topbar .menu-btn {
+  background: var(--soft);
+  color: var(--text);
+  border: 1px solid var(--sm-glass-border);
+  flex-shrink: 0;
+}
+@media (min-width: 769px) {
+  .topbar .menu-btn { display: none; }
+}
+.topbar .topbar-brand {
+  color: var(--text);
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+}
+.topbar .topbar-brand .dashboard-role-badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.topbar > div {
+  flex-shrink: 0;
+  min-width: 0;
+}
+.topbar a.btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+/* Fix live clock readability on both Light & Dark Liquid Glass */
+.topbar .sm-clock {
+  background: var(--soft) !important;
+  border: 1px solid var(--sm-glass-border) !important;
+  color: var(--text) !important;
+  box-shadow: var(--sm-glass-highlight);
+  margin: 0 4px !important;
+  padding: 4px 12px !important;
+  border-radius: 12px !important;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.topbar .sm-clock b {
+  color: var(--text) !important;
+  font-size: 0.92rem !important;
+  font-weight: 700;
+}
+.topbar .sm-clock small {
+  color: var(--muted) !important;
+  opacity: 1 !important;
+  font-size: 0.65rem !important;
+}
+#sheetsHeaderBadge {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 0.74rem;
+  padding: 5px 10px;
+}
+/* Hide redundant tiny mobile clock when .sm-clock is already displayed */
+#currentDateTimeMobile {
+  display: none;
+}
+@media (max-width: 980px) {
+  .topbar { gap: 6px; padding: 8px 10px; }
+  .topbar .topbar-brand .dashboard-role-badge { display: none; }
+  .topbar .sm-clock small { display: none; }
+  .topbar .sm-clock { padding: 4px 8px !important; }
+  .topbar .sm-clock b { font-size: 0.8rem !important; }
+  .topbar a.btn { font-size: 10.5px !important; padding: 3px 6px !important; }
+  #sheetsHeaderBadge { font-size: 0.68rem; padding: 4px 8px; }
+}
+@media (max-width: 720px) {
+  .topbar .sm-clock { display: none !important; }
+}
+
+.sm-theme-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--sm-glass-border);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+  isolation: isolate;
+  flex-shrink: 0;
+}
+.sm-theme-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: var(--sm-lens-bg);
+  border: 1px solid var(--sm-lens-border);
+  box-shadow: var(--sm-lens-shadow);
+  transition: transform 380ms cubic-bezier(0.22, 1.32, 0.38, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+html[data-sm-theme="dark"] .sm-theme-thumb {
+  transform: translate3d(100%, 0, 0);
+}
+.sm-theme-opt {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+.sm-theme-opt.active {
+  color: var(--text);
+}
+@media (max-width: 820px) {
+  .sm-theme-opt span { display: none; }
+  .sm-theme-opt { padding: 5px 8px; }
+}
+
+/* ── 7. Page Transition Animation (iOS 26 Shifting Feel) ────── */
+.page.active {
+  animation: smPageShift 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes smPageShift {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* ── 8. Glass Cards, Stat Cards, Tables & Modals (Zero-Lag) ─── */
+.card,
+.stat-card,
+.table-wrap,
+.menu-card,
+.entity-card,
+.attendance-card,
+.delivery-row,
+.res-card,
+.table-tile,
+.kds-ticket,
+.shift-history-row,
+.order-type-btn,
+.order-type-btn-compact,
+.payment-method button,
+.payment-method-compact button,
+.pay-choice button,
+.pay-choice-compact button,
+.sm-ai-panel {
+  background: var(--sm-glass-strong);
+  border: 1px solid var(--sm-glass-border);
+  box-shadow: 0 10px 26px -16px rgba(15, 35, 62, 0.18), var(--sm-glass-highlight);
+  color: var(--text);
+}
+
+.modal-box {
+  background: var(--sm-glass-strong);
+  backdrop-filter: blur(var(--sm-blur)) saturate(var(--sm-sat));
+  -webkit-backdrop-filter: blur(var(--sm-blur)) saturate(var(--sm-sat));
+  border: 1px solid var(--sm-glass-border);
+  box-shadow: var(--sm-glass-shadow), var(--sm-glass-highlight);
+  color: var(--text);
+}
+
+.card, .modal-box { border-radius: 20px; }
+.stat-card { border-radius: 18px; }
+.table-wrap { border-radius: 18px; }
+.table-wrap table, .table-wrap th, .table-wrap td,
+table th, table td {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+table thead th {
+  background: var(--soft);
+  color: var(--text-soft);
+}
+table tbody tr:hover td {
+  background: var(--sm-hover-bg);
+}
+
+.modal-box { border-radius: 20px; }
+
+.menu-card:hover, .stat-card:hover, .card:hover {
+  border-color: var(--accent);
+}
+
+.table-tile[data-status="occupied"] {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.table-tile[data-status="reserved"] {
+  border-color: var(--warning);
+  background: var(--warning-soft);
+}
+.table-tile[data-status="cleaning"] {
+  border-color: var(--info);
+  background: var(--info-soft);
+}
+.shift-history-row.active-shift {
+  background: var(--success-soft);
+  border-left-color: var(--success);
+}
+
+.pay-choice-compact button.active {
+  border-color: var(--success);
+  background: var(--success-soft);
+  color: var(--success-ink);
+}
+.pay-choice-compact button.pay-later.active {
+  border-color: var(--warning);
+  background: var(--warning-soft);
+  color: var(--warning-ink);
+}
+
+.price-summary {
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+/* ── 9. Elastic Horizontal Sliding Category Tabs (.tabs) ────── */
+.tabs {
+  position: relative;
+  background: var(--soft);
+  border: 1px solid var(--sm-glass-border);
+  border-radius: 999px;
+  padding: 4px;
+  isolation: isolate;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+.sm-tab-lens {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  height: 34px;
+  width: 60px;
+  border-radius: 999px;
+  background: var(--sm-lens-bg);
+  border: 1px solid var(--sm-lens-border);
+  box-shadow: var(--sm-lens-shadow);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, width, height;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1.30, 0.38, 1),
+    width 380ms cubic-bezier(0.22, 1.24, 0.38, 1),
+    opacity 160ms ease;
+}
+.sm-tab-lens.visible { opacity: 1; }
+.tabs .tab-btn {
+  position: relative;
+  z-index: 1;
+  border-radius: 999px;
+  color: var(--text-soft);
+  background: transparent;
+}
+.tabs .tab-btn:hover:not(.active) {
+  background: var(--sm-hover-bg);
+  color: var(--text);
+}
+.tabs .tab-btn.active {
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: none;
+}
+
+/* ── 10. Buttons, Inputs, Badges & Info Banners ─────────────── */
+.btn-primary,
+.btn-accent {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #ffffff 12%), var(--accent));
+  color: var(--accent-ink);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow: 0 8px 18px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.btn-primary:hover:not(:disabled),
+.btn-accent:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+.btn-outline {
+  background: var(--soft);
+  border: 1px solid var(--sm-glass-border);
+  color: var(--text);
+}
+.btn-outline:hover:not(:disabled) {
+  background: var(--sm-glass-strong);
+  border-color: var(--accent);
+}
+.btn-ghost { color: var(--text-soft); }
+.btn-ghost:hover:not(:disabled) { background: var(--sm-hover-bg); color: var(--text); }
+
+input, select, textarea, .form-control {
+  background: var(--sm-input-bg);
+  border-color: var(--border-dark);
+  color: var(--text);
+}
+input::placeholder, textarea::placeholder { color: var(--muted); }
+select option {
+  background: #ffffff;
+  color: #0d1b2a;
+}
+html[data-sm-theme="dark"] select option {
+  background: #102033;
+  color: #f2f7fc;
+}
+
+.badge-success { background: var(--success-soft); color: var(--success-ink); }
+.badge-warning { background: var(--warning-soft); color: var(--warning-ink); }
+.badge-danger  { background: var(--danger-soft);  color: var(--danger-ink); }
+.badge-info    { background: var(--info-soft);    color: var(--info-ink); }
+.badge-purple  { background: var(--purple-soft);  color: var(--purple-ink); }
+.badge-orange  { background: var(--accent-soft);  color: var(--accent); }
+.badge-muted   { background: var(--soft);         color: var(--muted); }
+
+.info-banner {
+  background: var(--info-soft);
+  color: var(--info-ink);
+  border: 1px solid var(--sm-glass-border);
+}
+.info-banner.warn    { background: var(--warning-soft); color: var(--warning-ink); }
+.info-banner.success { background: var(--success-soft); color: var(--success-ink); }
+.info-banner.danger  { background: var(--danger-soft);  color: var(--danger-ink); }
+
+/* Tier, role & attendance badges stay legible in Dark Glass */
+.tier-bronze, .role-chef, .att-halfday { background: var(--warning-soft); color: var(--warning-ink); }
+.tier-silver, .role-cleaner { background: var(--soft); color: var(--text-soft); }
+.tier-gold, .role-delivery, .att-late { background: var(--warning-soft); color: var(--warning-ink); }
+.tier-platinum, .role-manager, .del-picked { background: var(--purple-soft); color: var(--purple-ink); }
+.role-admin, .att-absent { background: var(--danger-soft); color: var(--danger-ink); }
+
+/* AI Assistant drawer dark/light glass parity */
+.sm-ai-messages { background: var(--soft); }
+.sm-ai-bubble, .sm-ai-examples, .sm-ai-examples button, .sm-ai-input, .sm-ai-avatar {
+  background: var(--sm-glass-strong);
+  border-color: var(--border);
+  color: var(--text);
+}
+.sm-ai-msg.user .sm-ai-bubble {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.sm-ai-input input {
+  background: var(--sm-input-bg);
+  color: var(--text);
+  border-color: var(--border-dark);
+}
+
+/* ── 11. Settings Page Theme Picker Card ────────────────────── */
+.sm-appearance-card .sm-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sm-mode-tile {
+  appearance: none;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 16px;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  background: var(--soft);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+}
+.sm-mode-tile:hover { transform: translateY(-1px); border-color: var(--accent); }
+.sm-mode-tile.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.sm-mode-tile strong { font-size: 14.5px; color: var(--text); }
+.sm-mode-tile span { font-size: 12px; color: var(--muted); }
+
+.sm-tint-grid {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.sm-tint-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--soft);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.sm-tint-chip.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.sm-tint-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+}
+
+.sm-blur-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+.sm-blur-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+  background: transparent;
+}
+
+/* ── 12. Keep Thermal Receipts & Print Strictly Clean White ─── */
+.receipt {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--shadow-sm);
+}
+@media print {
+  .sm-water-bg,
+  .sm-theme-switch,
+  .sm-nav-lens,
+  .sm-tab-lens,
+  .sm-appearance-card {
+    display: none !important;
+  }
+  body, html {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .card, .stat-card, .table-wrap, .modal-box, .sidebar, .topbar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-water-orb, .page.active { animation: none !important; }
+  .sm-nav-lens, .sm-tab-lens, .sm-theme-thumb { transition: none !important; }
+}

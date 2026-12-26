@@ -1,0 +1,1477 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta content='width=device-width, initial-scale=1, viewport-fit=cover' name='viewport'/>
+  <meta content='noindex, follow' name='robots'/>
+  <title><data:blog.title/></title>
+  <b:include data='blog' name='all-head-content'/>
+  <b:skin><![CDATA[
+/* ============================================================
+   SM FOOD'S — Online Order Theme (Blogger)
+   Table QR + Delivery + Pickup ordering.  Upload: Theme → ▼ → Restore → Upload.
+   ============================================================ */
+html,body{margin:0;padding:0;background:#f4f6f9}
+body{min-height:100vh}
+
+  .smq{--a:#e67e22;--ad:#c56613;--as:#fef5ed;--dark:#2b1b14;--mid:#5a2e1e;--ok:#27ae60;--bad:#e74c3c;--t:#1e2a3a;--m:#6a7a8a;--b:#e9edf2;--bg:#f4f6f9;
+       font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--t);background:var(--bg);max-width:760px;margin:0 auto;border-radius:16px;overflow:hidden;position:relative;line-height:1.4;box-sizing:border-box}
+  .smq *{box-sizing:border-box}
+  .smq button,.smq input,.smq textarea,.smq select{font:inherit}
+  .smq-head{background:linear-gradient(135deg,var(--dark),var(--mid));color:#fff;padding:22px 18px;text-align:center}
+  .smq-head h1{margin:0;font-size:1.6rem;letter-spacing:.5px;color:#fff;border:0;padding:0}
+  .smq-head p{margin:6px 0 0;opacity:.85;font-size:.92rem}
+  .smq-tabs{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:5;-webkit-overflow-scrolling:touch}
+  .smq-tab{flex:none;border:1px solid var(--b);background:#fff;color:var(--t);border-radius:50px;padding:8px 14px;font-size:.88rem;font-weight:600;cursor:pointer;white-space:nowrap}
+  .smq-tab.on{background:var(--a);border-color:var(--a);color:#fff}
+  .smq-list{padding:12px 12px 110px}
+  .smq-item{background:#fff;border:1px solid var(--b);border-radius:14px;padding:12px;margin-bottom:10px}
+  .smq-item h3{margin:0 0 2px;font-size:1rem;color:var(--t)}
+  .smq-item small{color:var(--m)}
+  .smq-row{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0;border-top:1px dashed var(--b)}
+  .smq-row:first-of-type{border-top:0}
+  .smq-sz{font-weight:600;font-size:.9rem}
+  .smq-pr{color:var(--ad);font-weight:700;font-size:.95rem;white-space:nowrap}
+  .smq-qty{display:flex;align-items:center;gap:6px}
+  .smq-qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--a);background:#fff;color:var(--a);font-size:1.2rem;font-weight:700;cursor:pointer;line-height:1;padding:0}
+  .smq-qty button.add{width:auto;padding:0 16px;border-radius:50px;background:var(--a);color:#fff;font-size:.9rem}
+  .smq-qty span{min-width:22px;text-align:center;font-weight:700}
+  .smq-deal{background:var(--as);border-color:#f6d5b3}
+  .smq-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px;background:rgba(255,255,255,.96);border-top:1px solid var(--b);display:none;backdrop-filter:blur(4px)}
+  .smq-bar.show{display:block}
+  .smq-bar button{width:100%;max-width:736px;display:flex;margin:0 auto;justify-content:space-between;align-items:center;background:var(--ok);color:#fff;border:0;border-radius:14px;padding:14px 18px;font-weight:800;font-size:1rem;cursor:pointer}
+  .smq-ov{position:fixed;inset:0;background:rgba(43,27,20,.6);z-index:100;display:none;align-items:flex-end;justify-content:center}
+  .smq-ov.show{display:flex}
+  .smq-sheet{background:#fff;width:100%;max-width:640px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px}
+  .smq-sheet h2{margin:0 0 10px;font-size:1.2rem;color:var(--t);border:0;padding:0}
+  .smq-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--b);font-size:.92rem}
+  .smq-tot{display:flex;justify-content:space-between;padding:4px 0;font-size:.95rem}
+  .smq-tot.g{font-size:1.2rem;font-weight:800;border-top:2px dashed #d8dee6;margin-top:6px;padding-top:10px}
+  .smq label{display:block;font-weight:700;font-size:.82rem;margin:12px 0 4px}
+  .smq input[type=text],.smq input[type=tel],.smq textarea{width:100%;border:1px solid #d8dee6;border-radius:10px;padding:11px 12px;background:#fff;color:var(--t)}
+  .smq textarea{min-height:70px;resize:vertical}
+  .smq-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .smq-seg button{border:2px solid var(--b);background:#fff;border-radius:12px;padding:12px;font-weight:700;cursor:pointer;color:var(--t)}
+  .smq-seg button.on{border-color:var(--a);background:var(--as);color:var(--ad)}
+  .smq-btn{width:100%;border:0;border-radius:14px;padding:15px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:14px;background:var(--ok);color:#fff}
+  .smq-btn.sec{background:#fff;color:var(--m);border:1px solid #d8dee6;margin-top:8px;font-weight:600}
+  .smq-btn:disabled{opacity:.6;cursor:not-allowed}
+  .smq-err{background:#fadbd8;color:#922b21;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:.9rem;display:none}
+  .smq-err.show{display:block}
+  .smq-note{background:#fef9e7;border:1px solid #f5d77a;border-radius:10px;padding:10px 12px;font-size:.85rem;margin-top:10px;color:#7a5a00}
+  .smq-state{text-align:center;padding:36px 18px;color:var(--m)}
+  .smq-done{text-align:center;padding:10px 4px}
+  .smq-done .ic{font-size:3rem}
+  .smq-done .id{display:inline-block;background:var(--as);border:2px dashed var(--a);border-radius:12px;padding:8px 18px;font-size:1.25rem;font-weight:800;color:var(--ad);margin:10px 0}
+  .smq-tablebadge{background:var(--dark);color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:1.15rem;margin-bottom:6px}
+  .smq-hp{position:absolute!important;left:-9999px!important;opacity:0!important;height:0!important;width:0!important}
+
+]]></b:skin>
+</head>
+<body>
+<div class='smq' id='smq-app'>
+<div class='smq-head'><h1 id='smq-title'>SM FOOD&#39;S</h1><p id='smq-sub'>Order online &#8212; pay when you receive</p></div>
+<div class='smq-state' id='smq-closed' style='display:none'/>
+<div class='smq-state' id='smq-loading'>Loading menu&#8230;</div>
+<div class='smq-tabs' id='smq-tabs' style='display:none'/>
+<div class='smq-list' id='smq-list' style='display:none'/>
+
+<div class='smq-bar' id='smq-bar'><button id='smq-open' type='button'><span id='smq-bar-n'>0 items</span><span>View cart &#183; <b id='smq-bar-t'>Rs. 0</b></span></button></div>
+
+<div class='smq-ov' id='smq-ov'><div class='smq-sheet' id='smq-sheet'/></div>
+</div>
+
+<!-- Required by Blogger: a Blog widget. It is intentionally empty (this theme shows only the ordering app). -->
+<b:section class='hidden-main' id='main' showaddelement='no'>
+  <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+      <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+      <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+      <b:widget-setting name='showAuthor'>false</b:widget-setting>
+      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+      <b:widget-setting name='timestampLabel'/>
+      <b:widget-setting name='reactionsLabel'/>
+      <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+      <b:widget-setting name='showLabels'>true</b:widget-setting>
+      <b:widget-setting name='showLocation'>true</b:widget-setting>
+      <b:widget-setting name='postLabelsLabel'/>
+      <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+      <b:widget-setting name='postsPerAd'>3</b:widget-setting>
+      <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+      <b:widget-setting name='showInlineAds'>true</b:widget-setting>
+      <b:widget-setting name='showReactions'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='top'/>
+    <b:includable id='aboutPostAuthor'>
+  <div class='author-name'>
+    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+      <span>
+        <data:post.author.name/>
+      </span>
+    </a>
+  </div>
+  <div>
+    <span class='author-desc'>
+      <data:post.author.aboutMe/>
+    </span>
+  </div>
+</b:includable>
+    <b:includable id='addComments'>
+  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:message name='messages.postAComment'/>
+  </a>
+</b:includable>
+    <b:includable id='backlinkDeleteIcon' var='backlink'/>
+    <b:includable id='backlinks' var='post'/>
+    <b:includable id='comment-form' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <b:if cond='data:mobile'>
+      <h4 id='comment-post-message'>
+        <a expr:id='data:widget.instanceId + &quot;_comment-editor-toggle-link&quot;' href='javascript:void(0)'><data:postCommentMsg/></a></h4>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    <b:else/>
+      <h4 id='comment-post-message'><data:postCommentMsg/></h4>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    </b:if>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='commentAuthorAvatar'>
+  <div class='avatar-image-container'>
+    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+  </div>
+</b:includable>
+    <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:top.deleteCommentMsg'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+    <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+    <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
+
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <b:message name='messages.authorSaidWithLink'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.authorSaid'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+          </b:message>
+        </b:if>
+      </div>
+      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-footer'>
+        <span class='comment-timestamp'>
+          <a expr:href='data:comment.url' title='comment permalink'>
+            <data:comment.timestamp/>
+          </a>
+          <b:include data='comment' name='commentDeleteIcon'/>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+    <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threadedComments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+    <b:includable id='comment_count_picker' var='post'>
+  <a class='comment-link' expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'>
+    <data:post.commentLabelFull/>:
+  </a>
+</b:includable>
+    <b:includable id='comment_picker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threaded_comments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+    <b:includable id='comments' var='post'>
+  <div class='comments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+      <h4><data:post.commentLabelFull/>:</h4>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <span class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'><data:post.oldestLinkText/></a>
+              &#160;
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'><data:post.olderLinkText/></a>
+              &#160;
+          </b:if>
+
+          <data:post.commentRangeText/>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            &#160;
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'><data:post.newerLinkText/></a>
+            &#160;
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'><data:post.newestLinkText/></a>
+          </b:if>
+        </span>
+      </b:if>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <dl expr:class='data:post.avatarIndentClass' id='comments-block'>
+          <b:loop values='data:post.comments' var='comment'>
+            <dt expr:class='&quot;comment-author &quot; + data:comment.authorClass' expr:id='data:comment.anchorName'>
+              <b:if cond='data:comment.favicon'>
+                <img expr:src='data:comment.favicon' height='16px' style='margin-bottom:-2px;' width='16px'/>
+              </b:if>
+              <a expr:name='data:comment.anchorName'/>
+              <b:if cond='data:blog.enabledCommentProfileImages'>
+                <data:comment.authorAvatarImage/>
+              </b:if>
+              <b:if cond='data:comment.authorUrl'>
+                <a expr:href='data:comment.authorUrl' rel='nofollow'><data:comment.author/></a>
+              <b:else/>
+                <data:comment.author/>
+              </b:if>
+              <data:commentPostedByMsg/>
+            </dt>
+            <dd class='comment-body' expr:id='data:widget.instanceId + data:comment.cmtBodyIdPostfix'>
+              <b:if cond='data:comment.isDeleted'>
+                <span class='deleted-comment'><data:comment.body/></span>
+              <b:else/>
+                <p>
+                  <data:comment.body/>
+                </p>
+              </b:if>
+            </dd>
+            <dd class='comment-footer'>
+              <span class='comment-timestamp'>
+                <a expr:href='data:comment.url' title='comment permalink'>
+                  <data:comment.timestamp/>
+                </a>
+                <b:include data='comment' name='commentDeleteIcon'/>
+              </span>
+            </dd>
+          </b:loop>
+        </dl>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <span class='paging-control-container'>
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+            <data:post.oldestLinkText/>
+          </a>
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+            <data:post.olderLinkText/>
+          </a>
+          &#160;
+          <data:post.commentRangeText/>
+          &#160;
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+            <data:post.newerLinkText/>
+          </a>
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+            <data:post.newestLinkText/>
+          </a>
+        </span>
+      </b:if>
+
+      <p class='comment-footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='comment-form'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:elseif cond='data:post.allowComments'/>
+          <a expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'><data:postCommentMsg/></a>
+        </b:if>
+      </p>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='true' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+
+  </div>
+</b:includable>
+    <b:includable id='commentsTitle'>
+  <h3 class='title'><data:messages.comments/></h3>
+</b:includable>
+    <b:includable id='feedLinks'>
+  <b:if cond='data:blog.pageType != &quot;item&quot;'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:include cond='data:post.allowComments and data:post.feedLinks' data='post.feedLinks' name='feedLinksBody'/>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:feedLinksMsg/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+    <b:includable id='homePageLink'>
+  <a class='home-link' expr:href='data:blog.homepageUrl'>
+    <data:messages.home/>
+  </a>
+</b:includable>
+    <b:includable id='iframeComments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='iframe_comments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+    <b:includable id='inlineAd' var='post'>
+  <b:if cond='!data:view.isPreview'>
+    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+      <!-- Ad -->
+      <div class='inline-ad'>
+        <b:if cond='data:this.adCode != &quot;&quot;'>
+          <data:this.adCode/>
+        <b:else/>
+          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='inline-ad'>
+      <div class='inline-ad-placeholder'>
+        <span><b:message name='messages.adsGoHere'/></span>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='mobile-index-post' var='post'>
+  <div class='mobile-date-outer date-outer'>
+    <b:if cond='data:post.dateHeader'>
+      <div class='date-header'>
+        <span><data:post.dateHeader/></span>
+      </div>
+    </b:if>
+
+    <div class='mobile-post-outer'>
+      <a expr:href='data:post.url'>
+        <h3 class='mobile-index-title entry-title' itemprop='name'>
+          <data:post.title/>
+        </h3>
+
+        <div class='mobile-index-arrow'>&amp;rsaquo;</div>
+
+        <div class='mobile-index-contents'>
+          <b:if cond='data:post.thumbnailUrl'>
+            <div class='mobile-index-thumbnail'>
+              <div class='Image'>
+                <img expr:src='data:post.thumbnailUrl'/>
+              </div>
+            </div>
+          </b:if>
+
+          <div class='post-body'>
+            <b:if cond='data:post.snippet'><data:post.snippet/></b:if>
+          </div>
+        </div>
+
+        <div style='clear: both;'/>
+      </a>
+
+      <div class='mobile-index-comment'>
+        <b:include cond='data:blog.pageType != &quot;static_page&quot;                          and data:post.allowComments                          and data:post.numComments != 0' data='post' name='comment_count_picker'/>
+      </div>
+    </div>
+  </div>
+</b:includable>
+    <b:includable id='mobile-main' var='top'>
+    <!-- posts -->
+    <div class='blog-posts hfeed'>
+
+      <b:include data='top' name='status-message'/>
+
+      <b:if cond='data:blog.pageType == &quot;index&quot;'>
+        <b:loop values='data:posts' var='post'>
+          <b:include data='post' name='mobile-index-post'/>
+        </b:loop>
+      <b:else/>
+        <b:loop values='data:posts' var='post'>
+          <b:include data='post' name='mobile-post'/>
+        </b:loop>
+      </b:if>
+    </div>
+
+   <b:include name='mobile-nextprev'/>
+</b:includable>
+    <b:includable id='mobile-nextprev'>
+  <div class='blog-pager' id='blog-pager'>
+    <b:if cond='data:newerPageUrl'>
+      <div class='mobile-link-button' id='blog-pager-newer-link'>
+      <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:newerPageTitle'>&amp;lsaquo;</a>
+      </div>
+    </b:if>
+
+    <b:if cond='data:olderPageUrl'>
+      <div class='mobile-link-button' id='blog-pager-older-link'>
+      <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:olderPageTitle'>&amp;rsaquo;</a>
+      </div>
+    </b:if>
+
+    <div class='mobile-link-button' id='blog-pager-home-link'>
+    <a class='home-link' expr:href='data:blog.homepageUrl'><data:homeMsg/></a>
+    </div>
+
+    <div class='mobile-desktop-link'>
+      <a class='home-link' expr:href='data:desktopLinkUrl'><data:desktopLinkMsg/></a>
+    </div>
+
+  </div>
+  <div class='clear'/>
+</b:includable>
+    <b:includable id='mobile-post' var='post'>
+  <div class='date-outer'>
+    <b:if cond='data:post.dateHeader'>
+      <h2 class='date-header'><span><data:post.dateHeader/></span></h2>
+    </b:if>
+    <div class='date-posts'>
+      <div class='post-outer'>
+
+        <div class='post hentry uncustomized-post-template' itemscope='itemscope' itemtype='http://schema.org/BlogPosting'>
+          <b:if cond='data:post.thumbnailUrl'>
+            <meta expr:content='data:post.thumbnailUrl' itemprop='image_url'/>
+          </b:if>
+          <meta expr:content='data:blog.blogId' itemprop='blogId'/>
+          <meta expr:content='data:post.id' itemprop='postId'/>
+
+          <a expr:name='data:post.id'/>
+          <b:if cond='data:post.title'>
+            <h3 class='post-title entry-title' itemprop='name'>
+              <b:if cond='data:post.link'>
+                <a expr:href='data:post.link'><data:post.title/></a>
+              <b:elseif cond='data:post.url and data:blog.url != data:post.url'/>
+                <a expr:href='data:post.url'><data:post.title/></a>
+              <b:else/>
+                <data:post.title/>
+              </b:if>
+            </h3>
+          </b:if>
+
+          <div class='post-header'>
+            <div class='post-header-line-1'/>
+          </div>
+
+          <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id' itemprop='articleBody'>
+            <data:post.body/>
+            <div style='clear: both;'/> <!-- clear for photos floats -->
+          </div>
+
+          <div class='post-footer'>
+            <div class='post-footer-line post-footer-line-1'>
+              <span class='post-author vcard'>
+                <b:if cond='data:top.showAuthor'>
+                  <b:if cond='data:post.authorProfileUrl'>
+                    <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                      <meta expr:content='data:post.authorProfileUrl' itemprop='url'/>
+                      <a expr:href='data:post.authorProfileUrl' rel='author' title='author profile'>
+                        <span itemprop='name'><data:post.author/></span>
+                      </a>
+                    </span>
+                  <b:else/>
+                    <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                      <span itemprop='name'><data:post.author/></span>
+                    </span>
+                  </b:if>
+                </b:if>
+              </span>
+
+              <span class='post-timestamp'>
+                <b:if cond='data:top.showTimestamp'>
+                  <data:top.timestampLabel/>
+                  <b:if cond='data:post.url'>
+                    <meta expr:content='data:post.url.canonical' itemprop='url'/>
+                    <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'><abbr class='published' expr:title='data:post.timestampISO8601' itemprop='datePublished'><data:post.timestamp/></abbr></a>
+                  </b:if>
+                </b:if>
+              </span>
+
+              <span class='post-comment-link'>
+                <b:include cond='data:blog.pageType not in {&quot;item&quot;,&quot;static_page&quot;}                                  and data:post.allowComments' data='post' name='comment_count_picker'/>
+              </span>
+            </div>
+
+            <div class='post-footer-line post-footer-line-2'>
+              <b:if cond='data:top.showMobileShare'>
+                <div class='mobile-link-button goog-inline-block' id='mobile-share-button'>
+                  <a href='javascript:void(0);'><data:shareMsg/></a>
+                </div>
+              </b:if>
+            </div>
+
+          </div>
+        </div>
+
+        <b:include cond='data:blog.pageType in {&quot;static_page&quot;,&quot;item&quot;}' data='post' name='comment_picker'/>
+      </div>
+    </div>
+  </div>
+</b:includable>
+    <b:includable id='nextPageLink'>
+  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
+    <data:messages.olderPosts/>
+  </a>
+</b:includable>
+    <b:includable id='nextprev'>
+  <div class='blog-pager' id='blog-pager'>
+    <b:if cond='data:newerPageUrl'>
+      <span id='blog-pager-newer-link'>
+      <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:newerPageTitle'><data:newerPageTitle/></a>
+      </span>
+    </b:if>
+
+    <b:if cond='data:olderPageUrl'>
+      <span id='blog-pager-older-link'>
+      <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:olderPageTitle'><data:olderPageTitle/></a>
+      </span>
+    </b:if>
+
+    <a class='home-link' expr:href='data:blog.homepageUrl'><data:homeMsg/></a>
+
+    <b:if cond='data:mobileLinkUrl'>
+      <div class='blog-mobile-link'>
+        <a expr:href='data:mobileLinkUrl'><data:mobileLinkMsg/></a>
+      </div>
+    </b:if>
+
+  </div>
+  <div class='clear'/>
+</b:includable>
+    <b:includable id='post' var='post'>
+  <div class='post hentry uncustomized-post-template' itemprop='blogPost' itemscope='itemscope' itemtype='http://schema.org/BlogPosting'>
+    <b:if cond='data:post.firstImageUrl'>
+      <meta expr:content='data:post.firstImageUrl' itemprop='image_url'/>
+    </b:if>
+    <meta expr:content='data:blog.blogId' itemprop='blogId'/>
+    <meta expr:content='data:post.id' itemprop='postId'/>
+
+    <a expr:name='data:post.id'/>
+    <b:if cond='data:post.title'>
+      <h3 class='post-title entry-title' itemprop='name'>
+      <b:if cond='data:post.link or (data:post.url and data:blog.url != data:post.url)'>
+        <a expr:href='data:post.link ? data:post.link : data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+      </h3>
+    </b:if>
+
+    <div class='post-header'>
+    <div class='post-header-line-1'/>
+    </div>
+
+    <!-- Then use the post body as the schema.org description, for good G+/FB snippeting. -->
+    <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id' expr:itemprop='(data:blog.metaDescription ? &quot;&quot; : &quot;description &quot;) + &quot;articleBody&quot;'>
+      <data:post.body/>
+      <div style='clear: both;'/> <!-- clear for photos floats -->
+    </div>
+
+    <b:if cond='data:post.hasJumpLink'>
+      <div class='jump-link'>
+        <a expr:href='data:post.url + &quot;#more&quot;' expr:title='data:post.title'><data:post.jumpText/></a>
+      </div>
+    </b:if>
+
+    <div class='post-footer'>
+    <div class='post-footer-line post-footer-line-1'>
+      <span class='post-author vcard'>
+        <b:if cond='data:top.showAuthor'>
+          <data:top.authorLabel/>
+            <b:if cond='data:post.authorProfileUrl'>
+              <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                <meta expr:content='data:post.authorProfileUrl' itemprop='url'/>
+                <a class='g-profile' expr:href='data:post.authorProfileUrl' rel='author' title='author profile'>
+                  <span itemprop='name'><data:post.author/></span>
+                </a>
+              </span>
+            <b:else/>
+              <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                <span itemprop='name'><data:post.author/></span>
+              </span>
+            </b:if>
+        </b:if>
+      </span>
+
+      <span class='post-timestamp'>
+        <b:if cond='data:top.showTimestamp'>
+          <data:top.timestampLabel/>
+          <b:if cond='data:post.url'>
+            <meta expr:content='data:post.url.canonical' itemprop='url'/>
+            <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'><abbr class='published' expr:title='data:post.timestampISO8601' itemprop='datePublished'><data:post.timestamp/></abbr></a>
+          </b:if>
+        </b:if>
+      </span>
+
+      <span class='post-comment-link'>
+        <b:include cond='data:blog.pageType not in {&quot;item&quot;,&quot;static_page&quot;}                          and data:post.allowComments' data='post' name='comment_count_picker'/>
+      </span>
+
+      <span class='post-icons'>
+        <!-- email post links -->
+        <b:if cond='data:post.emailPostUrl'>
+          <span class='item-action'>
+          <a expr:href='data:post.emailPostUrl' expr:title='data:top.emailPostMsg'>
+            <img alt='' class='icon-action' height='13' src='https://resources.blogblog.com/img/icon18_email.gif' width='18'/>
+          </a>
+          </span>
+        </b:if>
+
+        <!-- quickedit pencil -->
+        <b:include data='post' name='postQuickEdit'/>
+      </span>
+
+      <!-- share buttons -->
+      <div class='post-share-buttons goog-inline-block'>
+        <b:include cond='data:post.sharePostUrl' data='post' name='shareButtons'/>
+      </div>
+
+      </div>
+
+      <div class='post-footer-line post-footer-line-2'>
+      <span class='post-labels'>
+        <b:if cond='data:top.showPostLabels and data:post.labels'>
+          <data:postLabelsLabel/>
+          <b:loop values='data:post.labels' var='label'>
+            <a expr:href='data:label.url' rel='tag'><data:label.name/></a><b:if cond='not data:label.isLast'>,</b:if>
+          </b:loop>
+        </b:if>
+      </span>
+      </div>
+
+      <div class='post-footer-line post-footer-line-3'>
+      <span class='post-location'>
+        <b:if cond='data:top.showLocation and data:post.location'>
+          <data:postLocationLabel/>
+          <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
+        </b:if>
+      </span>
+      </div>
+      <b:if cond='data:post.authorAboutMe'>
+        <div class='author-profile' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+          <b:if cond='data:post.authorPhoto.url'>
+            <img expr:src='data:post.authorPhoto.url' itemprop='image' width='50px'/>
+          </b:if>
+          <div>
+            <a class='g-profile' expr:href='data:post.authorProfileUrl' itemprop='url' rel='author' title='author profile'>
+              <span itemprop='name'><data:post.author/></span>
+            </a>
+          </div>
+          <span itemprop='description'><data:post.authorAboutMe/></span>
+        </div>
+      </b:if>
+    </div>
+  </div>
+</b:includable>
+    <b:includable id='postBody' var='post'>
+  <!-- If metaDescription is empty, use the post body as the schema.org description too, for G+/FB snippeting. -->
+  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+    <b:includable id='postBodySnippet' var='post'>
+  <b:include data='post' name='postBody'/>
+</b:includable>
+    <b:includable id='postCommentsAndAd' var='post'>
+  <article class='post-outer-container'>
+    <!-- Post title and body -->
+    <div class='post-outer'>
+      <b:include data='post' name='post'/>
+    </div>
+
+    <!-- Comments -->
+    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+
+    <!-- Show ad inside post container, after comments, if single item. -->
+    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
+  </article>
+
+  <!-- Show ad outside post container (between posts) for feed pages. -->
+  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
+</b:includable>
+    <b:includable id='postCommentsLink'>
+  <b:if cond='data:view.isMultipleItems'>
+    <span class='byline post-comment-link container'>
+      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+    </span>
+  </b:if>
+</b:includable>
+    <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:include name='footerBylines'/>
+    <b:include data='post' name='postFooterAuthorProfile'/>
+  </div>
+</b:includable>
+    <b:includable id='postFooterAuthorProfile' var='post'>
+  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+    <div class='author-profile'>
+      <b:if cond='data:post.author.authorPhoto.url'>
+        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
+        <div class='author-about'>
+          <b:include data='post' name='aboutPostAuthor'/>
+        </div>
+      <b:else/>
+        <b:include data='post' name='aboutPostAuthor'/>
+      </b:if>
+    </div>
+  </b:if>
+</b:includable>
+    <b:includable id='postHeader' var='post'>
+  <b:include name='headerByline'/>
+</b:includable>
+    <b:includable id='postMeta' var='post'>
+  <b:include data='post' name='postMetadataJSON'/>
+</b:includable>
+    <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
+    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
+    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
+  </div>
+</b:includable>
+    <b:includable id='postQuickEdit' var='post'>
+  <b:if cond='data:post.editUrl'>
+    <span expr:class='&quot;item-control &quot; + data:post.adminClass'>
+      <a expr:href='data:post.editUrl' expr:title='data:top.editPostMsg'>
+        <img alt='' class='icon-action' height='18' src='https://resources.blogblog.com/img/icon18_edit_allbkg.gif' width='18'/>
+      </a>
+    </span>
+  </b:if>
+</b:includable>
+    <b:includable id='postTitle' var='post'>
+  <a expr:name='data:post.id'/>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title entry-title'>
+      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+    </h3>
+  </b:if>
+</b:includable>
+    <b:includable id='previousPageLink'>
+  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
+    <data:messages.newerPosts/>
+  </a>
+</b:includable>
+    <b:includable id='shareButtons' var='post'>
+  <b:if cond='data:top.showEmailButton'><a class='goog-inline-block share-button sb-email' expr:href='data:post.sharePostUrl + &quot;&amp;target=email&quot;' expr:title='data:top.emailThisMsg' target='_blank'><span class='share-button-link-text'><data:top.emailThisMsg/></span></a></b:if><b:if cond='data:top.showBlogThisButton'><a class='goog-inline-block share-button sb-blog' expr:href='data:post.sharePostUrl + &quot;&amp;target=blog&quot;' expr:onclick='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' expr:title='data:top.blogThisMsg' target='_blank'><span class='share-button-link-text'><data:top.blogThisMsg/></span></a></b:if><b:if cond='data:top.showTwitterButton'><a class='goog-inline-block share-button sb-twitter' expr:href='data:post.sharePostUrl + &quot;&amp;target=twitter&quot;' expr:title='data:top.shareToTwitterMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToTwitterMsg/></span></a></b:if><b:if cond='data:top.showFacebookButton'><a class='goog-inline-block share-button sb-facebook' expr:href='data:post.sharePostUrl + &quot;&amp;target=facebook&quot;' expr:onclick='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' expr:title='data:top.shareToFacebookMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToFacebookMsg/></span></a></b:if><b:if cond='data:top.showPinterestButton'><a class='goog-inline-block share-button sb-pinterest' expr:href='data:post.sharePostUrl + &quot;&amp;target=pinterest&quot;' expr:title='data:top.shareToPinterestMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToPinterestMsg/></span></a></b:if>
+</b:includable>
+    <b:includable id='status-message'>
+  <b:if cond='data:navMessage'>
+  <div class='status-msg-wrap'>
+    <div class='status-msg-body'>
+      <data:navMessage/>
+    </div>
+    <div class='status-msg-border'>
+      <div class='status-msg-bg'>
+        <div class='status-msg-hidden'><data:navMessage/></div>
+      </div>
+    </div>
+  </div>
+  <div style='clear: both;'/>
+  </b:if>
+</b:includable>
+    <b:includable id='threaded-comment-form' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <b:if cond='data:mobile'>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    <b:else/>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    </b:if>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='threadedCommentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+    <b:includable id='threadedCommentJs' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+  <b:template-script inline='true' name='threaded_comments'/>
+  <script type='text/javascript'>
+    blogger.widgets.blog.initThreadedComments(
+        <data:post.commentJso/>,
+        <data:post.commentMsgs/>,
+        <data:post.commentConfig/>);
+  </script>
+</b:includable>
+    <b:includable id='threadedComments' var='post'>
+  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+
+    <b:include name='commentsTitle'/>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threadedCommentJs'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threadedCommentForm'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+      <b:if cond='data:post.showManageComments'>
+        <b:include data='post' name='manageComments'/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+    <b:includable id='threaded_comment_js' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+
+  <script type='text/javascript'>
+    (function() {
+      var items = <data:post.commentJso/>;
+      var msgs = <data:post.commentMsgs/>;
+      var config = <data:post.commentConfig/>;
+
+// <![CDATA[
+      var cursor = null;
+      if (items && items.length > 0) {
+        cursor = parseInt(items[items.length - 1].timestamp) + 1;
+      }
+
+      var bodyFromEntry = function(entry) {
+        var text = (entry &&
+                    ((entry.content && entry.content.$t) ||
+                     (entry.summary && entry.summary.$t))) ||
+            '';
+        if (entry && entry.gd$extendedProperty) {
+          for (var k in entry.gd$extendedProperty) {
+            if (entry.gd$extendedProperty[k].name == 'blogger.contentRemoved') {
+              return '<span class="deleted-comment">' + text + '</span>';
+            }
+          }
+        }
+        return text;
+      }
+
+      var parse = function(data) {
+        cursor = null;
+        var comments = [];
+        if (data && data.feed && data.feed.entry) {
+          for (var i = 0, entry; entry = data.feed.entry[i]; i++) {
+            var comment = {};
+            // comment ID, parsed out of the original id format
+            var id = /blog-(\d+).post-(\d+)/.exec(entry.id.$t);
+            comment.id = id ? id[2] : null;
+            comment.body = bodyFromEntry(entry);
+            comment.timestamp = Date.parse(entry.published.$t) + '';
+            if (entry.author && entry.author.constructor === Array) {
+              var auth = entry.author[0];
+              if (auth) {
+                comment.author = {
+                  name: (auth.name ? auth.name.$t : undefined),
+                  profileUrl: (auth.uri ? auth.uri.$t : undefined),
+                  avatarUrl: (auth.gd$image ? auth.gd$image.src : undefined)
+                };
+              }
+            }
+            if (entry.link) {
+              if (entry.link[2]) {
+                comment.link = comment.permalink = entry.link[2].href;
+              }
+              if (entry.link[3]) {
+                var pid = /.*comments\/default\/(\d+)\?.*/.exec(entry.link[3].href);
+                if (pid && pid[1]) {
+                  comment.parentId = pid[1];
+                }
+              }
+            }
+            comment.deleteclass = 'item-control blog-admin';
+            if (entry.gd$extendedProperty) {
+              for (var k in entry.gd$extendedProperty) {
+                if (entry.gd$extendedProperty[k].name == 'blogger.itemClass') {
+                  comment.deleteclass += ' ' + entry.gd$extendedProperty[k].value;
+                } else if (entry.gd$extendedProperty[k].name == 'blogger.displayTime') {
+                  comment.displayTime = entry.gd$extendedProperty[k].value;
+                }
+              }
+            }
+            comments.push(comment);
+          }
+        }
+        return comments;
+      };
+
+      var paginator = function(callback) {
+        if (hasMore()) {
+          var url = config.feed + '?alt=json&v=2&orderby=published&reverse=false&max-results=50';
+          if (cursor) {
+            url += '&published-min=' + new Date(cursor).toISOString();
+          }
+          window.bloggercomments = function(data) {
+            var parsed = parse(data);
+            cursor = parsed.length < 50 ? null
+                : parseInt(parsed[parsed.length - 1].timestamp) + 1
+            callback(parsed);
+            window.bloggercomments = null;
+          }
+          url += '&callback=bloggercomments';
+          var script = document.createElement('script');
+          script.type = 'text/javascript';
+          script.src = url;
+          document.getElementsByTagName('head')[0].appendChild(script);
+        }
+      };
+      var hasMore = function() {
+        return !!cursor;
+      };
+      var getMeta = function(key, comment) {
+        if ('iswriter' == key) {
+          var matches = !!comment.author
+              && comment.author.name == config.authorName
+              && comment.author.profileUrl == config.authorUrl;
+          return matches ? 'true' : '';
+        } else if ('deletelink' == key) {
+          return config.baseUri + '/comment/delete/'
+               + config.blogId + '/' + comment.id;
+        } else if ('deleteclass' == key) {
+          return comment.deleteclass;
+        }
+        return '';
+      };
+
+      var replybox = null;
+      var replyUrlParts = null;
+      var replyParent = undefined;
+
+      var onReply = function(commentId, domId) {
+        if (replybox == null) {
+          // lazily cache replybox, and adjust to suit this style:
+          replybox = document.getElementById('comment-editor');
+          if (replybox != null) {
+            replybox.height = '250px';
+            replybox.style.display = 'block';
+            replyUrlParts = replybox.src.split('#');
+          }
+        }
+        if (replybox && (commentId !== replyParent)) {
+          replybox.src = '';
+          document.getElementById(domId).insertBefore(replybox, null);
+          replybox.src = replyUrlParts[0]
+              + (commentId ? '&parentID=' + commentId : '')
+              + '#' + replyUrlParts[1];
+          replyParent = commentId;
+        }
+      };
+
+      var hash = (window.location.hash || '#').substring(1);
+      var startThread, targetComment;
+      if (/^comment-form_/.test(hash)) {
+        startThread = hash.substring('comment-form_'.length);
+      } else if (/^c[0-9]+$/.test(hash)) {
+        targetComment = hash.substring(1);
+      }
+
+      // Configure commenting API:
+      var configJso = {
+        'maxDepth': config.maxThreadDepth
+      };
+      var provider = {
+        'id': config.postId,
+        'data': items,
+        'loadNext': paginator,
+        'hasMore': hasMore,
+        'getMeta': getMeta,
+        'onReply': onReply,
+        'rendered': true,
+        'initComment': targetComment,
+        'initReplyThread': startThread,
+        'config': configJso,
+        'messages': msgs
+      };
+
+      var render = function() {
+        if (window.goog && window.goog.comments) {
+          var holder = document.getElementById('comment-holder');
+          window.goog.comments.render(holder, provider);
+        }
+      };
+
+      // render now, or queue to render when library loads:
+      if (window.goog && window.goog.comments) {
+        render();
+      } else {
+        window.goog = window.goog || {};
+        window.goog.comments = window.goog.comments || {};
+        window.goog.comments.loadQueue = window.goog.comments.loadQueue || [];
+        window.goog.comments.loadQueue.push(render);
+      }
+    })();
+// ]]>
+  </script>
+</b:includable>
+    <b:includable id='threaded_comments' var='post'>
+  <div class='comments' id='comments'>
+    <a name='comments'/>
+    <h4><data:post.commentLabelFull/>:</h4>
+
+    <div class='comments-content'>
+      <b:include cond='data:post.embedCommentForm' data='post' name='threaded_comment_js'/>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threaded-comment-form'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='true' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+
+    <div id='backlinks-container'>
+    <div expr:id='data:widget.instanceId + &quot;_backlinks-container&quot;'>
+    </div>
+    </div>
+  </div>
+</b:includable>
+    <b:includable id='tooltipCss'>
+  <style>
+    .post-body a.b-tooltip-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-20%, 1px);
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip iframe {
+      width: 200px;
+      height: 198px;
+      max-width: none;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (hover: hover) {
+      .post-body a.b-tooltip-container:hover .b-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  </style>
+</b:includable>
+  </b:widget>
+</b:section>
+
+<script>
+//<![CDATA[
+
+(function () {
+  'use strict';
+  // ▼▼▼ SET THIS to your Apps Script Web App URL (…/exec) ▼▼▼
+  var API_URL = 'https://script.google.com/macros/s/AKfycbwacSykQZGfdsxq0QTUadibqXvUr2J_pbmenFW9FCUetfEe5VbBlzfRnAHgHuyf-3P7/exec';
+  // ▲▲▲ ─────────────────────────────────────────────── ▲▲▲
+
+  var LS_CART = 'smq_cart_v1', LS_FORM = 'smq_form_v1', LS_TOKEN = 'smq_pending_token_v1';
+  var menu = null, cart = {}, activeCat = 0, step = 'cart', orderType = 'Delivery', busy = false, lastError = '', table = '';
+  var form = { name: '', phone: '', address: '', notes: '' };
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function rs(n) { return 'Rs. ' + Number(n || 0).toLocaleString('en-US'); }
+  function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function key(c, n, s) { return c + '||' + n + '||' + (s || ''); }
+  function newToken() {
+    var a = 'abcdefghijklmnopqrstuvwxyz0123456789', t = 'w';
+    try { var u = new Uint8Array(20); (window.crypto || window.msCrypto).getRandomValues(u); for (var i = 0; i < u.length; i++) t += a.charAt(u[i] % a.length); }
+    catch (e) { for (var j = 0; j < 20; j++) t += a.charAt(Math.floor(Math.random() * a.length)); }
+    return t + Date.now().toString(36);
+  }
+
+  // ── table QR: https://yourblog.blogspot.com/?table=5 ─────────
+  function detectTable() {
+    var found = '';
+    try {
+      var src = String(location.search || '') + '&' + String(location.hash || '').replace(/^#/, '');
+      var m = /[?&](?:table|t)=([^&#]+)/i.exec(src);
+      if (m) found = decodeURIComponent(m[1].replace(/\+/g, ' '));
+    } catch (e) { found = ''; }
+    found = String(found).replace(/[^A-Za-z0-9\- ]/g, '').trim().substring(0, 10);
+    try {
+      if (found) sessionStorage.setItem('smq_table', found);
+      else found = sessionStorage.getItem('smq_table') || '';
+    } catch (e) {}
+    return found;
+  }
+
+  // ── menu ──────────────────────────────────────────────────
+  function load(nocache) {
+    $('smq-loading').style.display = 'block'; $('smq-loading').textContent = 'Loading menu…';
+    if (API_URL.indexOf('PASTE_') === 0) { $('smq-loading').textContent = 'Page not configured yet (API_URL).'; return; }
+    fetch(API_URL + '?action=onlineMenu' + (nocache ? '&nocache=1' : '') + '&_=' + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (m) {
+        if (!m || m.ok !== true) throw new Error('bad');
+        menu = m; prune();
+        $('smq-title').textContent = m.restaurant || "SM FOOD'S";
+        $('smq-sub').textContent = table ? ('Table ' + table + ' — order from your seat') : 'Order online — pay when you receive';
+        $('smq-loading').style.display = 'none';
+        if (!m.open) { $('smq-closed').style.display = 'block'; $('smq-closed').textContent = m.closedMessage || 'Online ordering is closed right now.'; return; }
+        $('smq-closed').style.display = 'none';
+        render();
+      })
+      .catch(function () {
+        $('smq-loading').style.display = 'block';
+        $('smq-loading').innerHTML = 'Could not load the menu. Please check your internet and <a href="#" id="smq-retry">try again</a>.';
+        var r = $('smq-retry'); if (r) r.onclick = function (e) { e.preventDefault(); load(true); };
+      });
+  }
+
+  function cats() {
+    var list = menu.categories.slice();
+    if (menu.deals && menu.deals.length) list.unshift({ name: 'Deals', deals: true, items: [] });
+    return list;
+  }
+
+  // drop cart lines that no longer exist / changed price
+  function prune() {
+    var valid = {};
+    menu.categories.forEach(function (c) { c.items.forEach(function (i) { valid[key(c.name, i.n, i.s)] = i.p; }); });
+    (menu.deals || []).forEach(function (d) { valid[key('Deals', d.n, '')] = d.p; });
+    Object.keys(cart).forEach(function (k) { if (valid[k] === undefined) delete cart[k]; else cart[k].price = valid[k]; });
+    lsSet(LS_CART, cart);
+  }
+
+  function render() {
+    var tabs = $('smq-tabs'), list = $('smq-list');
+    var cs = cats();
+    if (activeCat >= cs.length) activeCat = 0;
+    tabs.style.display = 'flex'; list.style.display = 'block';
+    tabs.innerHTML = '';
+    cs.forEach(function (c, i) {
+      var b = el('button', 'smq-tab' + (i === activeCat ? ' on' : ''), c.name.replace(/^Pizza - /, 'Pizza · '));
+      b.type = 'button'; b.onclick = function () { activeCat = i; render(); window.scrollTo(0, tabs.offsetTop > 0 ? 0 : 0); };
+      tabs.appendChild(b);
+    });
+    list.innerHTML = '';
+    var c = cs[activeCat];
+    if (c.deals) {
+      menu.deals.forEach(function (d) {
+        var card = el('div', 'smq-item smq-deal');
+        card.appendChild(el('h3', '', d.n));
+        if (d.d) card.appendChild(el('small', '', d.d));
+        card.appendChild(row('', d.p, 'Deals', d.n, '', 'Deal'));
+        list.appendChild(card);
+      });
+    } else {
+      var groups = {}, order = [];
+      c.items.forEach(function (i) { if (!groups[i.n]) { groups[i.n] = []; order.push(i.n); } groups[i.n].push(i); });
+      order.forEach(function (n) {
+        var card = el('div', 'smq-item');
+        card.appendChild(el('h3', '', n));
+        if (groups[n][0].t && groups[n][0].t !== 'Regular') card.appendChild(el('small', '', groups[n][0].t));
+        groups[n].forEach(function (i) { card.appendChild(row(i.s, i.p, c.name, i.n, i.s, 'Item')); });
+        list.appendChild(card);
+      });
+    }
+    updateBar();
+  }
+
+  function row(sizeLabel, price, cat, name, size) {
+    var r = el('div', 'smq-row');
+    var left = el('div'); left.appendChild(el('div', 'smq-sz', sizeLabel || 'Regular')); left.appendChild(el('div', 'smq-pr', rs(price)));
+    var q = el('div', 'smq-qty'); var k = key(cat, name, size);
+    var cur = cart[k] ? cart[k].qty : 0;
+    if (cur === 0) {
+      var add = el('button', 'add', 'Add'); add.type = 'button'; add.onclick = function () { setQty(k, cat, name, size, price, 1); };
+      q.appendChild(add);
+    } else {
+      var m = el('button', '', '−'); m.type = 'button'; m.setAttribute('aria-label', 'Decrease'); m.onclick = function () { setQty(k, cat, name, size, price, cur - 1); };
+      var n = el('span', '', String(cur));
+      var p = el('button', '', '+'); p.type = 'button'; p.setAttribute('aria-label', 'Increase'); p.onclick = function () { setQty(k, cat, name, size, price, cur + 1); };
+      q.appendChild(m); q.appendChild(n); q.appendChild(p);
+    }
+    r.appendChild(left); r.appendChild(q);
+    return r;
+  }
+
+  function setQty(k, cat, name, size, price, qty) {
+    if (qty > 50) qty = 50;
+    if (qty <= 0) delete cart[k]; else cart[k] = { category: cat, name: name, size: size, price: price, qty: qty };
+    lsSet(LS_CART, cart);
+    if (step === 'cart' && $('smq-ov').className.indexOf('show') >= 0) openSheet(); else render();
+    updateBar();
+  }
+
+  function lines() { return Object.keys(cart).map(function (k) { return cart[k]; }); }
+  function subtotal() { return lines().reduce(function (s, l) { return s + l.price * l.qty; }, 0); }
+  function fee() { return orderType === 'Delivery' ? Number(menu.deliveryFee || 0) : 0; }
+  function total() { return subtotal() + fee(); }
+  function count() { return lines().reduce(function (s, l) { return s + l.qty; }, 0); }
+
+  function updateBar() {
+    var n = count();
+    $('smq-bar').className = 'smq-bar' + (n > 0 && menu && menu.open ? ' show' : '');
+    $('smq-bar-n').textContent = n + (n === 1 ? ' item' : ' items');
+    $('smq-bar-t').textContent = rs(subtotal());
+  }
+
+  // ── cart / checkout sheet ─────────────────────────────────
+  function openSheet() {
+    $('smq-ov').className = 'smq-ov show';
+    var s = $('smq-sheet'); s.innerHTML = '';
+    if (step === 'done') return;
+    if (step === 'cart') drawCart(s); else drawCheckout(s);
+  }
+  function closeSheet() { $('smq-ov').className = 'smq-ov'; }
+  $('smq-open').onclick = function () { step = 'cart'; openSheet(); };
+  $('smq-ov').onclick = function (e) { if (e.target === $('smq-ov')) closeSheet(); };
+
+  function drawCart(s) {
+    s.appendChild(el('h2', '', 'Your cart'));
+    if (!count()) { s.appendChild(el('p', '', 'Your cart is empty.')); var c0 = el('button', 'smq-btn sec', 'Back to menu'); c0.type = 'button'; c0.onclick = closeSheet; s.appendChild(c0); return; }
+    lines().forEach(function (l) {
+      var k = key(l.category, l.name, l.size);
+      var line = el('div', 'smq-line');
+      var left = el('div'); left.appendChild(el('b', '', l.name + (l.size ? ' (' + l.size + ')' : ''))); left.appendChild(el('div', 'smq-pr', rs(l.price) + ' × ' + l.qty + ' = ' + rs(l.price * l.qty)));
+      var q = el('div', 'smq-qty');
+      var m = el('button', '', '−'); m.type = 'button'; m.onclick = function () { setQty(k, l.category, l.name, l.size, l.price, l.qty - 1); };
+      var p = el('button', '', '+'); p.type = 'button'; p.onclick = function () { setQty(k, l.category, l.name, l.size, l.price, l.qty + 1); };
+      q.appendChild(m); q.appendChild(el('span', '', String(l.qty))); q.appendChild(p);
+      line.appendChild(left); line.appendChild(q); s.appendChild(line);
+    });
+    var t = el('div', 'smq-tot g'); t.appendChild(el('span', '', 'Subtotal')); t.appendChild(el('span', '', rs(subtotal()))); s.appendChild(t);
+    var minBlock = !table && menu.minOrder > 0 && subtotal() < menu.minOrder;
+    if (minBlock) s.appendChild(el('div', 'smq-note', 'Minimum order is ' + rs(menu.minOrder) + '.'));
+    var go = el('button', 'smq-btn', 'Continue'); go.type = 'button';
+    go.disabled = minBlock;
+    go.onclick = function () { step = 'checkout'; lastError = ''; openSheet(); };
+    s.appendChild(go);
+    var back = el('button', 'smq-btn sec', 'Add more items'); back.type = 'button'; back.onclick = closeSheet; s.appendChild(back);
+  }
+
+  function drawCheckout(s) {
+    s.appendChild(el('h2', '', 'Your details'));
+    if (table) s.appendChild(el('div', 'smq-tablebadge', '🍽️ Table ' + table));
+    var seg = el('div', 'smq-seg');
+    (table ? [] : ['Delivery', 'Pickup']).forEach(function (t) {
+      var b = el('button', t === orderType ? 'on' : '', t === 'Delivery' ? '🛵 Delivery' : '🛍️ Pickup'); b.type = 'button';
+      b.onclick = function () { saveForm(); orderType = t; openSheet(); }; seg.appendChild(b);
+    });
+    if (!table) s.appendChild(seg);
+
+    function field(lbl, id, type, ph, val) { s.appendChild(el('label', '', lbl)); var i = el(type === 'ta' ? 'textarea' : 'input'); i.id = id; if (type !== 'ta') i.type = type; i.placeholder = ph; i.value = val || ''; if (id === 'smq-phone') i.setAttribute('inputmode', 'tel'); i.maxLength = id === 'smq-addr' ? 250 : (id === 'smq-notes' ? 300 : 60); s.appendChild(i); return i; }
+    field(table ? 'Your name (optional)' : 'Your name *', 'smq-name', 'text', 'e.g. Ali Khan', form.name);
+    field(table ? 'Phone number (optional)' : 'Phone number *', 'smq-phone', 'tel', '03XX XXXXXXX', form.phone);
+    if (!table && orderType === 'Delivery') field('Delivery address *', 'smq-addr', 'ta', 'House / street / area / landmark', form.address);
+    field('Special instructions (optional)', 'smq-notes', 'ta', 'e.g. less spicy, no onions', form.notes);
+    var hp = el('input', 'smq-hp'); hp.id = 'smq-web'; hp.type = 'text'; hp.tabIndex = -1; hp.setAttribute('autocomplete', 'off'); hp.setAttribute('aria-hidden', 'true'); s.appendChild(hp);
+
+    s.appendChild(el('h2', '', 'Order summary')).style.marginTop = '16px';
+    lines().forEach(function (l) {
+      var line = el('div', 'smq-line'); line.appendChild(el('span', '', l.qty + ' × ' + l.name + (l.size ? ' (' + l.size + ')' : ''))); line.appendChild(el('b', '', rs(l.price * l.qty))); s.appendChild(line);
+    });
+    var a = el('div', 'smq-tot'); a.appendChild(el('span', '', 'Subtotal')); a.appendChild(el('span', '', rs(subtotal()))); s.appendChild(a);
+    if (fee() > 0) { var d = el('div', 'smq-tot'); d.appendChild(el('span', '', 'Delivery charge')); d.appendChild(el('span', '', rs(fee()))); s.appendChild(d); }
+    var g = el('div', 'smq-tot g'); g.appendChild(el('span', '', 'Total')); g.appendChild(el('span', '', rs(total()))); s.appendChild(g);
+    s.appendChild(el('div', 'smq-note', table ? 'Payment is made at the table / counter. Your order will be prepared after the restaurant confirms it.' : 'Payment is made on ' + (orderType === 'Delivery' ? 'delivery' : 'pickup') + '. Your order will be prepared after the restaurant confirms it.'));
+
+    var err = el('div', 'smq-err' + (lastError ? ' show' : ''), lastError); err.id = 'smq-err'; s.appendChild(err);
+    var sub = el('button', 'smq-btn', 'Place order · ' + rs(total())); sub.type = 'button'; sub.id = 'smq-submit'; sub.disabled = busy; sub.onclick = submit; s.appendChild(sub);
+    var back = el('button', 'smq-btn sec', '← Back to cart'); back.type = 'button'; back.onclick = function () { saveForm(); step = 'cart'; openSheet(); }; s.appendChild(back);
+  }
+
+  function saveForm() {
+    var g = function (id) { var e = $(id); return e ? e.value : null; };
+    if (g('smq-name') !== null) form.name = g('smq-name');
+    if (g('smq-phone') !== null) form.phone = g('smq-phone');
+    if (g('smq-addr') !== null) form.address = g('smq-addr');
+    if (g('smq-notes') !== null) form.notes = g('smq-notes');
+    lsSet(LS_FORM, { name: form.name, phone: form.phone, address: form.address });
+  }
+
+  function showErr(m) { lastError = m; var e = $('smq-err'); if (e) { e.textContent = m; e.className = 'smq-err show'; } }
+
+  function submit() {
+    if (busy) return;
+    saveForm();
+    var name = form.name.trim(), phone = form.phone.replace(/[^0-9+]/g, ''), addr = form.address.trim();
+    if (!table && name.length < 2) return showErr('Please enter your name.');
+    if (table && name && name.length < 2) return showErr('Please enter a valid name or leave it empty.');
+    if ((!table || phone) && phone.replace(/\D/g, '').length < 10) return showErr('Please enter a valid phone number.');
+    if (!table && orderType === 'Delivery' && addr.length < 6) return showErr('Please enter your full delivery address.');
+    if (!count()) return showErr('Your cart is empty.');
+
+    busy = true; lastError = '';
+    var btn = $('smq-submit'); if (btn) { btn.disabled = true; btn.textContent = 'Placing order…'; }
+
+    // same token for retries of THIS order → the server never creates a duplicate
+    var token = lsGet(LS_TOKEN, null); if (!token) { token = newToken(); lsSet(LS_TOKEN, token); }
+    var hp = $('smq-web');
+    var payload = {
+      action: 'onlineOrderCreate', token: token, name: name, phone: phone, orderType: table ? 'Dine In' : orderType, table: table,
+      address: (!table && orderType === 'Delivery') ? addr : '', notes: form.notes.trim(), clientTotal: total(),
+      website: hp ? hp.value : '',
+      items: lines().map(function (l) { return { category: l.category, name: l.name, size: l.size, qty: l.qty }; })
+    };
+    fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        busy = false;
+        if (res && res.ok) { done(res); return; }
+        var e = (res && res.error) || '';
+        if (e === 'price_changed' || e === 'item_unavailable') { lsDel(LS_TOKEN); load(true); step = 'cart'; setTimeout(openSheet, 600); lastError = ''; alert((res && res.message) || 'The menu was updated. Please review your cart.'); return; }
+        if (e === 'closed') { lsDel(LS_TOKEN); closeSheet(); load(true); return; }
+        showErr((res && res.message) || 'Could not place the order. Please try again.');
+        if (btn) { btn.disabled = false; btn.textContent = 'Place order · ' + rs(total()); }
+      })
+      .catch(function () {
+        busy = false;
+        showErr('Network problem. Your order was NOT lost — tap "Place order" again (it will not be duplicated).');
+        var b = $('smq-submit'); if (b) { b.disabled = false; b.textContent = 'Place order · ' + rs(total()); }
+      });
+  }
+
+  function done(res) {
+    lsDel(LS_TOKEN); cart = {}; lsDel(LS_CART); form.notes = '';
+    step = 'done'; updateBar(); render();
+    $('smq-ov').className = 'smq-ov show';
+    var s = $('smq-sheet'); s.innerHTML = '';
+    var d = el('div', 'smq-done');
+    d.appendChild(el('div', 'ic', '✅'));
+    d.appendChild(el('h2', '', 'Order received!'));
+    d.appendChild(el('div', 'id', res.orderId));
+    d.appendChild(el('p', '', 'Total: ' + rs(res.total) + ' · ' + (table ? 'Payment at the table / counter' : 'Payment on ' + (orderType === 'Delivery' ? 'delivery' : 'pickup'))));
+    d.appendChild(el('div', 'smq-note', table ? '⏳ Your order is awaiting confirmation. Once confirmed, the waiter will bring it to Table ' + table + '. Please stay at your table.' : '⏳ Your order is awaiting confirmation from the restaurant. Please keep your phone nearby — we may call you. Save your Order ID.'));
+    var again = el('button', 'smq-btn', 'Place another order'); again.type = 'button'; again.onclick = function () { step = 'cart'; closeSheet(); };
+    d.appendChild(again);
+    s.appendChild(d);
+  }
+
+  // ── start ─────────────────────────────────────────────────
+  table = detectTable();
+  if (table) orderType = 'Dine In';
+  cart = lsGet(LS_CART, {}) || {};
+  var f = lsGet(LS_FORM, null); if (f) { form.name = f.name || ''; form.phone = f.phone || ''; form.address = f.address || ''; }
+  load(false);
+})();
+//]]>
+</script>
+</body>
+</html>

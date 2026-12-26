@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SM Food's — Liquid Glass POS Preview</title>
+  <meta name="description" content="Interactive iOS 26 style water glass theme and sliding tab animation preview for SM Food's POS system." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ================================================================
+       SM FOOD'S — iOS 26 "LIQUID GLASS" (WATER GLASS) POS PREVIEW
+       Open at: /liquid-glass-pos.html
+       Features:
+       - Frosted refractive water-glass surfaces (Light & Dark modes)
+       - Elastic sliding glass-droplet indicator on main tabs & filters
+       - Directional smooth tab shifting animation
+       - Working POS cart, Orders status, Shift Expenses & Reports demo
+       - Adjustable Blur & Glass Tint controls
+       ================================================================ */
+
+    :root {
+      --blur: 26px;
+      --sat: 185%;
+      --font-display: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+      /* Light Water Glass (default) */
+      --bg-base: #dce8f2;
+      --orb-1: rgba(56, 189, 248, 0.52);
+      --orb-2: rgba(167, 243, 208, 0.45);
+      --orb-3: rgba(251, 191, 36, 0.34);
+      --orb-4: rgba(129, 140, 248, 0.36);
+
+      --glass-bg: rgba(255, 255, 255, 0.46);
+      --glass-strong: rgba(255, 255, 255, 0.64);
+      --glass-soft: rgba(255, 255, 255, 0.30);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-border-outer: rgba(15, 23, 42, 0.08);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+      --glass-shadow: 0 18px 42px -14px rgba(15, 35, 62, 0.20), 0 2px 6px rgba(15, 35, 62, 0.05);
+
+      --lens-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.62) 100%);
+      --lens-shadow: 0 8px 22px -6px rgba(15, 35, 62, 0.24), inset 0 1.5px 0 rgba(255, 255, 255, 1), inset 0 -1px 1px rgba(14, 165, 233, 0.22);
+
+      --text: #0d1b2a;
+      --text-2: #2f435a;
+      --muted: #52657b;
+      --divider: rgba(15, 23, 42, 0.10);
+
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.14);
+      --accent-glow: rgba(2, 132, 199, 0.35);
+      --accent-ink: #ffffff;
+      --good: #047857;
+      --warn: #b45309;
+      --danger: #be123c;
+    }
+
+    html[data-mode="dark"] {
+      --bg-base: #071320;
+      --orb-1: rgba(14, 165, 233, 0.42);
+      --orb-2: rgba(16, 185, 129, 0.26);
+      --orb-3: rgba(217, 119, 6, 0.24);
+      --orb-4: rgba(99, 102, 241, 0.32);
+
+      --glass-bg: rgba(17, 30, 48, 0.48);
+      --glass-strong: rgba(22, 38, 60, 0.68);
+      --glass-soft: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-border-outer: rgba(0, 0, 0, 0.32);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+      --glass-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.56), 0 2px 8px rgba(0, 0, 0, 0.25);
+
+      --lens-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.12) 100%);
+      --lens-shadow: 0 8px 22px -4px rgba(0, 0, 0, 0.50), inset 0 1.5px 0 rgba(255, 255, 255, 0.42), inset 0 -1px 1px rgba(56, 189, 248, 0.28);
+
+      --text: #f3f7fc;
+      --text-2: #d2deec;
+      --muted: #98aec6;
+      --divider: rgba(255, 255, 255, 0.12);
+
+      --good: #6ee7b7;
+      --warn: #fcd34d;
+      --danger: #fda4af;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--bg-base);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background 320ms ease, color 260ms ease;
+    }
+
+    /* ── Animated Liquid Backdrop (Refracts Through Glass) ────── */
+    .water-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      will-change: transform;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 560px; height: 560px;
+      left: -120px; top: -140px;
+      background: var(--orb-1);
+    }
+
+    .orb-2 {
+      width: 520px; height: 520px;
+      right: -100px; top: 8%;
+      background: var(--orb-2);
+      animation-duration: 22s;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 480px; height: 480px;
+      left: 24%; bottom: -160px;
+      background: var(--orb-3);
+      animation-duration: 24s;
+      animation-delay: -11s;
+    }
+
+    .orb-4 {
+      width: 440px; height: 440px;
+      right: 18%; bottom: -120px;
+      background: var(--orb-4);
+      animation-duration: 20s;
+      animation-delay: -3s;
+    }
+
+    @keyframes drift {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(38px, -24px, 0) scale(1.06); }
+      100% { transform: translate3d(-28px, 32px, 0) scale(0.96); }
+    }
+
+    /* Subtle water caustic sheen grid */
+    .water-sheen {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 15% 20%, rgba(255, 255, 255, 0.30), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 85% 75%, rgba(255, 255, 255, 0.18), transparent 60%);
+    }
+
+    html[data-mode="dark"] .water-sheen {
+      background-image:
+        radial-gradient(ellipse 65% 45% at 15% 20%, rgba(125, 211, 252, 0.14), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 85% 75%, rgba(255, 255, 255, 0.06), transparent 60%);
+    }
+
+    /* ── Glass Surface Mixin ──────────────────────────────────── */
+    .glass {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--blur)) saturate(var(--sat));
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--sat));
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+    }
+
+    .glass-strong {
+      position: relative;
+      background: var(--glass-strong);
+      backdrop-filter: blur(calc(var(--blur) + 6px)) saturate(calc(var(--sat) + 15%));
+      -webkit-backdrop-filter: blur(calc(var(--blur) + 6px)) saturate(calc(var(--sat) + 15%));
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+    }
+
+    /* ── App Shell ────────────────────────────────────────────── */
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 18px 24px 110px;
+    }
+
+    /* ── Top Floating Liquid Glass Bar (3 zones) ──────────────── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: var(--text);
+      padding-left: 4px;
+    }
+
+    /* ── Signature Sliding Liquid Glass Tab Rail ──────────────── */
+    .liquid-tabs {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--glass-soft);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .liquid-lens {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      border-radius: 999px;
+      background: var(--lens-bg);
+      box-shadow: var(--lens-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform, width;
+      transition:
+        transform 460ms cubic-bezier(0.22, 1.32, 0.38, 1),
+        width 420ms cubic-bezier(0.22, 1.24, 0.38, 1);
+      transform-origin: center center;
+    }
+
+    /* Specular glass bubble highlight riding inside the lens */
+    .liquid-lens::before {
+      content: "";
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      top: 2px;
+      height: 44%;
+      border-radius: 999px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    html[data-mode="dark"] .liquid-lens {
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    html[data-mode="dark"] .liquid-lens::before {
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0));
+    }
+
+    .liquid-lens.stretching {
+      animation: glassStretch 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes glassStretch {
+      0%   { transform: var(--lens-tx) scale(1, 1); }
+      38%  { transform: var(--lens-tx) scale(1.13, 0.90); }
+      72%  { transform: var(--lens-tx) scale(0.97, 1.04); }
+      100% { transform: var(--lens-tx) scale(1, 1); }
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 220ms ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-glass-accent {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #ffffff 12%), var(--accent));
+      color: var(--accent-ink);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease;
+    }
+
+    .btn-glass-accent:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-glass-accent:active {
+      transform: scale(0.96);
+    }
+
+    .btn-glass-subtle {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-soft);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .btn-glass-subtle:hover {
+      background: var(--glass-strong);
+    }
+
+    .btn-glass-subtle:active {
+      transform: scale(0.96);
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ── Quick Theme Strip (Below Header) ─────────────────────── */
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .preview-title {
+      font-size: 14px;
+      color: var(--text-2);
+    }
+
+    .preview-title strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .controls-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tint-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .tint-dot {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.78);
+      cursor: pointer;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+      padding: 0;
+    }
+
+    .tint-dot.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px var(--text);
+    }
+
+    /* ── Tab Panel Shifting Animation Container ───────────────── */
+    .stage {
+      position: relative;
+      min-height: 540px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .tab-panel.enter-right {
+      animation: shiftInRight 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .tab-panel.enter-left {
+      animation: shiftInLeft 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes shiftInRight {
+      from { opacity: 0; transform: translate3d(34px, 0, 0) scale(0.985); filter: blur(6px); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+    }
+
+    @keyframes shiftInLeft {
+      from { opacity: 0; transform: translate3d(-34px, 0, 0) scale(0.985); filter: blur(6px); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+    }
+
+    /* ── POS Billing Layout ───────────────────────────────────── */
+    .pos-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .menu-glass-wrap {
+      border-radius: 26px;
+      padding: 20px;
+    }
+
+    .menu-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      appearance: none;
+      min-width: 200px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .item-card {
+      appearance: none;
+      text-align: left;
+      padding: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      background: var(--glass-soft);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 8px 20px -12px rgba(15, 35, 62, 0.25);
+      display: flex;
+      flex-direction: column;
+      transition: transform 180ms cubic-bezier(0.22, 1.3, 0.38, 1), background 180ms ease;
+    }
+
+    html[data-mode="dark"] .item-card {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 22px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    .item-card:hover {
+      transform: translateY(-3px);
+      background: var(--glass-strong);
+    }
+
+    .item-card:active {
+      transform: scale(0.97);
+    }
+
+    .item-img {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      overflow: hidden;
+      background: var(--glass-soft);
+      position: relative;
+    }
+
+    .item-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .item-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .item-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .item-cat {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .item-name {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .item-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .item-price {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .item-add {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* ── Right Glass Cart Ticket ──────────────────────────────── */
+    .cart-panel {
+      border-radius: 26px;
+      padding: 20px;
+      position: sticky;
+      top: 86px;
+    }
+
+    .cart-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .cart-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .cart-head span {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cart-type-wrap {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .cart-type-wrap .liquid-tabs {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cart-type-wrap .tab-btn {
+      text-align: center;
+      padding: 7px 6px;
+      font-size: 12.5px;
+    }
+
+    .cart-list {
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 14px;
+    }
+
+    .cart-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--divider);
+      font-size: 13.5px;
+    }
+
+    .cart-row:last-child {
+      border-bottom: 0;
+    }
+
+    .cart-item-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cart-item-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--glass-soft);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .qty-btn {
+      appearance: none;
+      border: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .qty-btn:hover {
+      background: var(--glass-strong);
+    }
+
+    .qty-num {
+      min-width: 18px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cart-row-total {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-width: 64px;
+      text-align: right;
+    }
+
+    .cart-empty {
+      padding: 28px 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .totals {
+      padding-top: 14px;
+      border-top: 1px solid var(--divider);
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 16px;
+    }
+
+    .tot-line {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-2);
+    }
+
+    .tot-line.disc {
+      color: var(--good);
+      font-weight: 600;
+    }
+
+    .tot-line.grand {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      padding-top: 6px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .cart-cta-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    /* ── Orders Tab ───────────────────────────────────────────── */
+    .orders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .order-card {
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .order-id {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .order-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .order-status.paid {
+      color: var(--good);
+    }
+
+    .order-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .order-items {
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.5;
+      padding: 10px 0;
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .order-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .order-total {
+      font-size: 17px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Expenses Tab (Shift-Based) ───────────────────────────── */
+    .exp-layout {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel-glass {
+      border-radius: 24px;
+      padding: 22px;
+    }
+
+    .panel-glass h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 20px;
+    }
+
+    .panel-sub {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+
+    .glass-input {
+      appearance: none;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .exp-table-row {
+      display: grid;
+      grid-template-columns: 1fr 120px 100px 64px;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--divider);
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exp-table-row:last-child {
+      border-bottom: 0;
+    }
+
+    .exp-amt {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .exp-del {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--danger);
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    /* ── Reports Tab ──────────────────────────────────────────── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .kpi-note {
+      font-size: 12.5px;
+      color: var(--good);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reports-split {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+    }
+
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--divider);
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rank-row:last-child {
+      border-bottom: 0;
+    }
+
+    /* ── Glass Settings Tab ───────────────────────────────────── */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .slider-line {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .slider-line input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+    }
+
+    /* ── Floating Bottom Liquid Dock (iOS 26 style!) ──────────── */
+    .dock-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 50;
+      padding: 6px;
+      border-radius: 999px;
+    }
+
+    .dock-wrap .liquid-tabs {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+    }
+
+    .dock-wrap .liquid-lens {
+      top: 0;
+      bottom: 0;
+      left: 0;
+    }
+
+    .dock-wrap .tab-btn {
+      padding: 10px 20px;
+      font-size: 13.5px;
+    }
+
+    /* ── Toast ────────────────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 84px;
+      z-index: 70;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1.3, 0.38, 1);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ── Responsive ───────────────────────────────────────────── */
+    @media (max-width: 1120px) {
+      .pos-layout, .exp-layout, .reports-split {
+        grid-template-columns: 1fr;
+      }
+      .cart-panel {
+        position: static;
+      }
+      .orders-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      .app {
+        padding: 12px 14px 104px;
+      }
+      .topbar .liquid-tabs {
+        display: none;
+      }
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .orders-grid, .settings-grid {
+        grid-template-columns: 1fr;
+      }
+      .dock-wrap {
+        width: calc(100% - 24px);
+        max-width: 440px;
+      }
+      .dock-wrap .liquid-tabs {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .dock-wrap .tab-btn {
+        padding: 10px 6px;
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+      .exp-table-row {
+        grid-template-columns: 1fr 90px 52px;
+      }
+      .exp-cat-col {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .liquid-lens.stretching, .tab-panel.enter-right, .tab-panel.enter-left {
+        animation: none !important;
+      }
+      .liquid-lens {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated water/refraction wallpaper behind frosted glass -->
+  <div class="water-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="water-sheen"></div>
+  </div>
+
+  <div class="app">
+    <!-- Top Floating Liquid Glass Bar -->
+    <header class="topbar glass">
+      <div class="brand">SM Food's</div>
+
+      <nav class="liquid-tabs" id="topNavTabs" aria-label="POS sections">
+        <div class="liquid-lens" id="topLens"></div>
+        <button type="button" class="tab-btn active" data-tab="billing">POS Billing</button>
+        <button type="button" class="tab-btn" data-tab="orders">Orders</button>
+        <button type="button" class="tab-btn" data-tab="expenses">Expenses</button>
+        <button type="button" class="tab-btn" data-tab="reports">Reports</button>
+        <button type="button" class="tab-btn" data-tab="glass">Glass Controls</button>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="btn-glass-subtle" id="btnToggleMode">Dark Glass</button>
+        <button type="button" class="btn-glass-accent" id="btnCopyTheme">Copy Theme</button>
+      </div>
+    </header>
+
+    <!-- Preview info & quick tint switcher -->
+    <div class="preview-bar">
+      <div class="preview-title">
+        <strong>iOS 26 Water Glass POS Preview</strong> · Tap any tab above or in the bottom dock to see the liquid shift animation
+      </div>
+      <div class="controls-cluster">
+        <div class="tint-row glass" aria-label="Accent tint">
+          <button type="button" class="tint-dot active" data-tint="aqua" style="background:#0284c7" title="Aqua Glass" aria-label="Aqua Glass tint"></button>
+          <button type="button" class="tint-dot" data-tint="gold" style="background:#d99a26" title="SM Gold" aria-label="Warm Gold tint"></button>
+          <button type="button" class="tint-dot" data-tint="emerald" style="background:#059669" title="Sea Emerald" aria-label="Emerald tint"></button>
+          <button type="button" class="tint-dot" data-tint="crimson" style="background:#dc2626" title="Chili Coral" aria-label="Crimson tint"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated Shifting Stage -->
+    <main class="stage">
+      <!-- TAB 1: POS Billing -->
+      <section class="tab-panel active" id="panel-billing">
+        <div class="pos-layout">
+          <div class="menu-glass-wrap glass">
+            <div class="menu-toolbar">
+              <div class="liquid-tabs" id="catTabs" role="tablist" aria-label="Menu categories">
+                <div class="liquid-lens" id="catLens"></div>
+                <button type="button" class="tab-btn active" data-cat="All">All</button>
+                <button type="button" class="tab-btn" data-cat="Pizza">Pizza</button>
+                <button type="button" class="tab-btn" data-cat="Burgers">Burgers</button>
+                <button type="button" class="tab-btn" data-cat="Wraps">Wraps</button>
+                <button type="button" class="tab-btn" data-cat="Pasta">Pasta</button>
+              </div>
+              <input type="search" class="search-input" id="menuSearch" placeholder="Search menu..." aria-label="Search menu items" />
+            </div>
+
+            <div class="menu-grid" id="menuGrid"></div>
+          </div>
+
+          <aside class="cart-panel glass-strong" aria-label="Current order ticket">
+            <div class="cart-head">
+              <h2>Current Bill</h2>
+              <span id="cartMeta">Order #1048 · 2 items</span>
+            </div>
+
+            <div class="cart-type-wrap">
+              <div class="liquid-tabs" id="typeTabs" role="tablist" aria-label="Order type">
+                <div class="liquid-lens" id="typeLens"></div>
+                <button type="button" class="tab-btn active" data-type="Dine-In">Dine-In</button>
+                <button type="button" class="tab-btn" data-type="Takeaway">Takeaway</button>
+                <button type="button" class="tab-btn" data-type="Delivery">Delivery</button>
+              </div>
+            </div>
+
+            <div class="cart-list" id="cartList"></div>
+
+            <div class="totals" id="cartTotals"></div>
+
+            <div class="cart-cta-row">
+              <button type="button" class="btn-glass-accent" id="btnPlaceOrder">Place Order</button>
+              <button type="button" class="btn-glass-subtle" id="btnClearCart">Clear</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: Live Orders -->
+      <section class="tab-panel" id="panel-orders">
+        <div class="orders-grid" id="ordersGrid"></div>
+      </section>
+
+      <!-- TAB 3: Shift Expenses -->
+      <section class="tab-panel" id="panel-expenses">
+        <div class="exp-layout">
+          <div class="panel-glass glass-strong">
+            <h2>Add Shift Expense</h2>
+            <p class="panel-sub">Active: Shift #2 · Expenses stay active after 12:00 AM until shift closes</p>
+            <div class="field">
+              <label for="expDesc">Description</label>
+              <input type="text" class="glass-input" id="expDesc" placeholder="e.g., Fresh milk, Ice, Gas" />
+            </div>
+            <div class="field">
+              <label for="expAmount">Amount (Rs.)</label>
+              <input type="number" class="glass-input" id="expAmount" placeholder="500" min="1" />
+            </div>
+            <div class="field">
+              <label for="expCat">Category</label>
+              <select class="glass-input" id="expCat">
+                <option value="Supplies">Supplies</option>
+                <option value="Kitchen">Kitchen</option>
+                <option value="Rider Fuel">Rider Fuel</option>
+                <option value="Utilities">Utilities</option>
+              </select>
+            </div>
+            <button type="button" class="btn-glass-accent" style="width:100%;" id="btnAddExp">Save Expense</button>
+          </div>
+
+          <div class="panel-glass glass">
+            <div class="cart-head">
+              <h2>Shift #2 Expenses</h2>
+              <span id="expTotalLabel">Total Rs. 0</span>
+            </div>
+            <div id="expList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Reports -->
+      <section class="tab-panel" id="panel-reports">
+        <div class="kpi-grid">
+          <div class="kpi-card glass">
+            <div class="kpi-label">Today's Sales</div>
+            <div class="kpi-val" id="repSales">Rs. 48,250</div>
+            <div class="kpi-note">+14% vs yesterday</div>
+          </div>
+          <div class="kpi-card glass">
+            <div class="kpi-label">Net Cash in Shift</div>
+            <div class="kpi-val" id="repNet">Rs. 41,850</div>
+            <div class="kpi-note">After shift expenses</div>
+          </div>
+          <div class="kpi-card glass">
+            <div class="kpi-label">Orders Completed</div>
+            <div class="kpi-val" id="repOrders">42</div>
+            <div class="kpi-note">9 online · 33 dine-in</div>
+          </div>
+          <div class="kpi-card glass">
+            <div class="kpi-label">Plinko Discounts</div>
+            <div class="kpi-val">Rs. 2,180</div>
+            <div class="kpi-note">18 drops redeemed</div>
+          </div>
+        </div>
+
+        <div class="reports-split">
+          <div class="panel-glass glass">
+            <h2>7-Day Sales Trend</h2>
+            <p class="panel-sub">Soft glass bars reacting to your selected tint</p>
+            <svg id="repChart" viewBox="0 0 480 200" width="100%" height="200" aria-label="7-day sales chart"></svg>
+          </div>
+          <div class="panel-glass glass">
+            <h2>Top Selling Items</h2>
+            <p class="panel-sub">Today's shift breakdown</p>
+            <div class="rank-row"><span>Crown Crust Pizza</span><strong>18 sold · Rs. 29,700</strong></div>
+            <div class="rank-row"><span>Double Smash Burger</span><strong>24 sold · Rs. 21,360</strong></div>
+            <div class="rank-row"><span>Grilled Zinger Wrap</span><strong>19 sold · Rs. 11,780</strong></div>
+            <div class="rank-row"><span>Loaded Wings &amp; Fries</span><strong>15 sold · Rs. 11,700</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Glass Controls -->
+      <section class="tab-panel" id="panel-glass">
+        <div class="settings-grid">
+          <div class="panel-glass glass-strong">
+            <h2>Tune Water Glass Effect</h2>
+            <p class="panel-sub">Adjust blur strength and glass tint to preview how heavy or crystal-clear the POS feels</p>
+            <div class="field">
+              <label for="blurRange">Frost Blur: <span id="blurVal">26px</span></label>
+              <div class="slider-line">
+                <input type="range" id="blurRange" min="8" max="42" value="26" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Appearance</label>
+              <div style="display:flex;gap:10px;">
+                <button type="button" class="btn-glass-subtle" id="btnSetLight">Light Water Glass</button>
+                <button type="button" class="btn-glass-subtle" id="btnSetDark">Dark Water Glass</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-glass glass">
+            <h2>How It Fits Your POS</h2>
+            <p class="panel-sub">Quick practical note before applying to production</p>
+            <div class="rank-row"><span>Desktop &amp; Cashier Tablet</span><strong>Super smooth &amp; modern</strong></div>
+            <div class="rank-row"><span>Shift Tab Switching</span><strong>Elastic liquid indicator</strong></div>
+            <div class="rank-row"><span>Thermal Receipt Printing</span><strong>Clean white (unchanged)</strong></div>
+            <div class="rank-row"><span>Older Low-RAM PCs</span><strong>Blur scales down safely</strong></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating iOS 26 Bottom Glass Dock (Also has sliding water lens!) -->
+  <div class="dock-wrap glass-strong" aria-label="Quick POS dock">
+    <div class="liquid-tabs" id="dockTabs">
+      <div class="liquid-lens" id="dockLens"></div>
+      <button type="button" class="tab-btn active" data-tab="billing">Billing</button>
+      <button type="button" class="tab-btn" data-tab="orders">Orders</button>
+      <button type="button" class="tab-btn" data-tab="expenses">Expenses</button>
+      <button type="button" class="tab-btn" data-tab="reports">Reports</button>
+    </div>
+  </div>
+
+  <div class="toast glass-strong" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const TAB_ORDER = ['billing', 'orders', 'expenses', 'reports', 'glass'];
+
+    const TINTS = {
+      aqua:    { label: 'Aqua Glass',  accent: '#0284c7', soft: 'rgba(2,132,199,0.14)', glow: 'rgba(2,132,199,0.38)', ink: '#ffffff' },
+      gold:    { label: 'SM Gold',     accent: '#c88918', soft: 'rgba(200,137,24,0.16)', glow: 'rgba(200,137,24,0.38)', ink: '#ffffff' },
+      emerald: { label: 'Sea Emerald', accent: '#059669', soft: 'rgba(5,150,105,0.15)', glow: 'rgba(5,150,105,0.36)', ink: '#ffffff' },
+      crimson: { label: 'Chili Coral', accent: '#dc2626', soft: 'rgba(220,38,38,0.15)', glow: 'rgba(220,38,38,0.36)', ink: '#ffffff' },
+    };
+
+    const MENU_ITEMS = [
+      { id: 'm1', cat: 'Pizza',   name: 'Crown Crust Pizza',   price: 1650, img: '/menu-images/pizza.jpg' },
+      { id: 'm2', cat: 'Burgers', name: 'Double Smash Burger', price: 890,  img: '/menu-images/burger.jpg' },
+      { id: 'm3', cat: 'Wraps',   name: 'Grilled Zinger Wrap', price: 620,  img: '/menu-images/wrap_roll.jpg' },
+      { id: 'm4', cat: 'Pasta',   name: 'Creamy Alfredo Pasta',price: 1120, img: '/menu-images/pasta.jpg' },
+      { id: 'm5', cat: 'Burgers', name: 'Loaded Wings & Fries',price: 780,  img: '/menu-images/wings_fries.jpg' },
+      { id: 'm6', cat: 'Pizza',   name: 'Choco Shake Combo',   price: 690,  img: '/menu-images/drinks_dessert.jpg' },
+    ];
+
+    const state = {
+      mode: 'light',
+      tint: 'aqua',
+      blur: 26,
+      tab: 'billing',
+      cat: 'All',
+      type: 'Dine-In',
+      search: '',
+      cart: { m1: 1, m2: 1 },
+      discountPct: 10,
+      nextOrderNum: 1048,
+      orders: [
+        { id: '#1047', type: 'Dine-In · Table 5', customer: 'Ali Raza', items: 'Crown Crust Pizza, 2× Wings', total: 2890, status: 'Preparing' },
+        { id: '#1046', type: 'Online Delivery',   customer: 'Sara Khan', items: 'Double Smash Burger, Shake', total: 1580, status: 'New' },
+        { id: '#1045', type: 'Takeaway',          customer: 'Hamza',     items: 'Grilled Zinger Wrap ×2', total: 1240, status: 'Paid' },
+      ],
+      expenses: [
+        { id: 'e1', desc: 'Fresh Cheese & Milk', cat: 'Supplies', amount: 3400, time: '11:40 PM' },
+        { id: 'e2', desc: 'Delivery Rider Fuel', cat: 'Rider Fuel', amount: 1500, time: '12:18 AM' },
+        { id: 'e3', desc: 'Ice Blocks (After Midnight)', cat: 'Kitchen', amount: 650, time: '01:05 AM' },
+      ],
+    };
+
+    function el(tag, attrs, children) {
+      const node = document.createElement(tag);
+      if (attrs) {
+        Object.keys(attrs).forEach((k) => {
+          if (k === 'className') node.className = attrs[k];
+          else if (k === 'text') node.textContent = attrs[k];
+          else if (k.startsWith('on') && typeof attrs[k] === 'function') {
+            node.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+          } else {
+            node.setAttribute(k, attrs[k]);
+          }
+        });
+      }
+      if (Array.isArray(children)) {
+        children.forEach((c) => {
+          if (c == null) return;
+          node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+        });
+      }
+      return node;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    /* ── Signature Elastic Sliding Water-Lens Positioning ─────── */
+    function moveLens(containerId, lensId, activeBtn, animateStretch) {
+      const container = document.getElementById(containerId);
+      const lens = document.getElementById(lensId);
+      if (!container || !lens || !activeBtn) return;
+
+      const cRect = container.getBoundingClientRect();
+      const bRect = activeBtn.getBoundingClientRect();
+      if (cRect.width === 0 || bRect.width === 0) return;
+
+      const x = bRect.left - cRect.left - 4; // account for left inset on rail
+      const isDock = containerId === 'dockTabs';
+      const tx = 'translate3d(' + (isDock ? bRect.left - cRect.left : x) + 'px, 0, 0)';
+
+      lens.style.width = bRect.width + 'px';
+      lens.style.setProperty('--lens-tx', tx);
+      lens.style.transform = tx;
+
+      if (animateStretch) {
+        lens.classList.remove('stretching');
+        void lens.offsetWidth; // trigger reflow to replay droplet stretch
+        lens.classList.add('stretching');
+      }
+    }
+
+    function syncAllLenses(animate) {
+      const topBtn = document.querySelector('#topNavTabs .tab-btn.active');
+      const dockBtn = document.querySelector('#dockTabs .tab-btn.active');
+      const catBtn = document.querySelector('#catTabs .tab-btn.active');
+      const typeBtn = document.querySelector('#typeTabs .tab-btn.active');
+      moveLens('topNavTabs', 'topLens', topBtn, animate);
+      moveLens('dockTabs', 'dockLens', dockBtn, animate);
+      moveLens('catTabs', 'catLens', catBtn, animate);
+      moveLens('typeTabs', 'typeLens', typeBtn, animate);
+    }
+
+    function switchTab(nextTab) {
+      if (nextTab === state.tab) return;
+      const oldIdx = TAB_ORDER.indexOf(state.tab);
+      const newIdx = TAB_ORDER.indexOf(nextTab);
+      const dirClass = newIdx > oldIdx ? 'enter-right' : 'enter-left';
+
+      state.tab = nextTab;
+
+      document.querySelectorAll('#topNavTabs .tab-btn, #dockTabs .tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === nextTab);
+      });
+
+      document.querySelectorAll('.tab-panel').forEach((p) => {
+        p.classList.remove('active', 'enter-right', 'enter-left');
+      });
+      const panel = document.getElementById('panel-' + nextTab);
+      if (panel) {
+        panel.classList.add('active', dirClass);
+      }
+
+      if (nextTab === 'reports') renderReportChart();
+      requestAnimationFrame(() => syncAllLenses(true));
+    }
+
+    /* ── Mode & Tint Controls ─────────────────────────────────── */
+    function applyAppearance() {
+      document.documentElement.setAttribute('data-mode', state.mode);
+      document.documentElement.style.setProperty('--blur', state.blur + 'px');
+      document.getElementById('blurVal').textContent = state.blur + 'px';
+      document.getElementById('btnToggleMode').textContent = state.mode === 'light' ? 'Dark Glass' : 'Light Glass';
+
+      const t = TINTS[state.tint] || TINTS.aqua;
+      const r = document.documentElement.style;
+      r.setProperty('--accent', t.accent);
+      r.setProperty('--accent-soft', t.soft);
+      r.setProperty('--accent-glow', t.glow);
+      r.setProperty('--accent-ink', t.ink);
+
+      document.querySelectorAll('.tint-dot').forEach((d) => {
+        d.classList.toggle('active', d.dataset.tint === state.tint);
+      });
+      renderReportChart();
+    }
+
+    /* ── Render POS Menu ──────────────────────────────────────── */
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      grid.textContent = '';
+      const q = state.search.trim().toLowerCase();
+
+      const items = MENU_ITEMS.filter((i) => {
+        const matchCat = state.cat === 'All' || i.cat === state.cat;
+        const matchQ = !q || i.name.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      items.forEach((item) => {
+        const imgBox = el('div', { className: 'item-img' });
+        const img = el('img', { src: item.img, alt: item.name, referrerpolicy: 'no-referrer' });
+        img.addEventListener('error', () => {
+          imgBox.textContent = '';
+          imgBox.appendChild(el('div', { className: 'item-fallback', text: item.cat }));
+        });
+        imgBox.appendChild(img);
+
+        grid.appendChild(el('button', {
+          type: 'button',
+          className: 'item-card',
+          onClick: () => {
+            state.cart[item.id] = (state.cart[item.id] || 0) + 1;
+            renderCart();
+            showToast(item.name + ' added');
+          },
+        }, [
+          imgBox,
+          el('div', { className: 'item-body' }, [
+            el('div', { className: 'item-cat', text: item.cat }),
+            el('div', { className: 'item-name', text: item.name }),
+            el('div', { className: 'item-foot' }, [
+              el('span', { className: 'item-price', text: 'Rs. ' + item.price.toLocaleString() }),
+              el('span', { className: 'item-add', text: '+ Add' }),
+            ]),
+          ]),
+        ]));
+      });
+    }
+
+    /* ── Render Cart ──────────────────────────────────────────── */
+    function renderCart() {
+      const list = document.getElementById('cartList');
+      list.textContent = '';
+      let count = 0;
+      let subtotal = 0;
+
+      MENU_ITEMS.forEach((item) => {
+        const qty = state.cart[item.id] || 0;
+        if (!qty) return;
+        count += qty;
+        const lineTotal = qty * item.price;
+        subtotal += lineTotal;
+
+        list.appendChild(el('div', { className: 'cart-row' }, [
+          el('div', null, [
+            el('div', { className: 'cart-item-name', text: item.name }),
+            el('div', { className: 'cart-item-sub', text: 'Rs. ' + item.price.toLocaleString() + ' each' }),
+          ]),
+          el('div', { className: 'qty-ctrl' }, [
+            el('button', {
+              type: 'button', className: 'qty-btn', text: '−',
+              'aria-label': 'Decrease ' + item.name,
+              onClick: () => {
+                if (qty <= 1) delete state.cart[item.id];
+                else state.cart[item.id] = qty - 1;
+                renderCart();
+              },
+            }),
+            el('span', { className: 'qty-num', text: String(qty) }),
+            el('button', {
+              type: 'button', className: 'qty-btn', text: '+',
+              'aria-label': 'Increase ' + item.name,
+              onClick: () => {
+                state.cart[item.id] = qty + 1;
+                renderCart();
+              },
+            }),
+          ]),
+          el('div', { className: 'cart-row-total', text: 'Rs. ' + lineTotal.toLocaleString() }),
+        ]));
+      });
+
+      if (count === 0) {
+        list.appendChild(el('div', { className: 'cart-empty', text: 'Tap any menu card to add items to this bill.' }));
+      }
+
+      document.getElementById('cartMeta').textContent = 'Order #' + state.nextOrderNum + ' · ' + count + ' items';
+
+      const disc = Math.round(subtotal * state.discountPct / 100);
+      const total = subtotal - disc;
+      const totals = document.getElementById('cartTotals');
+      totals.textContent = '';
+      totals.appendChild(el('div', { className: 'tot-line' }, [
+        el('span', { text: 'Subtotal' }),
+        el('span', { text: 'Rs. ' + subtotal.toLocaleString() }),
+      ]));
+      totals.appendChild(el('div', { className: 'tot-line disc' }, [
+        el('span', { text: 'Plinko Discount (' + state.discountPct + '%)' }),
+        el('span', { text: '− Rs. ' + disc.toLocaleString() }),
+      ]));
+      totals.appendChild(el('div', { className: 'tot-line grand' }, [
+        el('span', { text: 'Total' }),
+        el('span', { text: 'Rs. ' + total.toLocaleString() }),
+      ]));
+    }
+
+    /* ── Render Orders ────────────────────────────────────────── */
+    function renderOrders() {
+      const grid = document.getElementById('ordersGrid');
+      grid.textContent = '';
+
+      state.orders.forEach((o) => {
+        const nextStatus = o.status === 'New' ? 'Preparing' : o.status === 'Preparing' ? 'Paid' : null;
+        grid.appendChild(el('article', { className: 'order-card glass' }, [
+          el('div', { className: 'order-top' }, [
+            el('span', { className: 'order-id', text: o.id }),
+            el('span', { className: 'order-status' + (o.status === 'Paid' ? ' paid' : ''), text: o.status }),
+          ]),
+          el('div', { className: 'order-meta', text: o.type + ' · ' + o.customer }),
+          el('div', { className: 'order-items', text: o.items }),
+          el('div', { className: 'order-foot' }, [
+            el('span', { className: 'order-total', text: 'Rs. ' + o.total.toLocaleString() }),
+            nextStatus
+              ? el('button', {
+                  type: 'button',
+                  className: 'btn-glass-accent',
+                  text: 'Mark ' + nextStatus,
+                  onClick: () => {
+                    o.status = nextStatus;
+                    renderOrders();
+                    showToast(o.id + ' marked ' + nextStatus);
+                  },
+                })
+              : el('span', { className: 'order-meta', text: 'Completed' }),
+          ]),
+        ]));
+      });
+    }
+
+    /* ── Render Expenses ──────────────────────────────────────── */
+    function renderExpenses() {
+      const list = document.getElementById('expList');
+      list.textContent = '';
+      let sum = 0;
+
+      state.expenses.forEach((ex, idx) => {
+        sum += Number(ex.amount) || 0;
+        list.appendChild(el('div', { className: 'exp-table-row' }, [
+          el('div', null, [
+            el('div', { className: 'cart-item-name', text: ex.desc }),
+            el('div', { className: 'cart-item-sub', text: ex.time }),
+          ]),
+          el('span', { className: 'exp-cat-col order-meta', text: ex.cat }),
+          el('span', { className: 'exp-amt', text: 'Rs. ' + ex.amount.toLocaleString() }),
+          el('button', {
+            type: 'button',
+            className: 'exp-del',
+            text: 'Delete',
+            onClick: () => {
+              state.expenses.splice(idx, 1);
+              renderExpenses();
+              updateExpenseKPI();
+            },
+          }),
+        ]));
+      });
+
+      document.getElementById('expTotalLabel').textContent = 'Total Rs. ' + sum.toLocaleString();
+      updateExpenseKPI();
+    }
+
+    function updateExpenseKPI() {
+      const sum = state.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      document.getElementById('repNet').textContent = 'Rs. ' + (48250 - sum).toLocaleString();
+    }
+
+    /* ── Render SVG Reports Chart ─────────────────────────────── */
+    function renderReportChart() {
+      const svg = document.getElementById('repChart');
+      if (!svg) return;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      const ns = 'http://www.w3.org/2000/svg';
+      const mk = (tag, attrs) => {
+        const n = document.createElementNS(ns, tag);
+        Object.keys(attrs).forEach((k) => n.setAttribute(k, attrs[k]));
+        return n;
+      };
+      const t = TINTS[state.tint] || TINTS.aqua;
+      const muted = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() || '#52657b';
+      const divider = getComputedStyle(document.documentElement).getPropertyValue('--divider').trim() || 'rgba(0,0,0,0.1)';
+
+      const data = [
+        { d: 'Mon', v: 34 },
+        { d: 'Tue', v: 41 },
+        { d: 'Wed', v: 38 },
+        { d: 'Thu', v: 49 },
+        { d: 'Fri', v: 64 },
+        { d: 'Sat', v: 71 },
+        { d: 'Sun', v: 48 },
+      ];
+      const base = 166;
+      const maxH = 136;
+
+      [0, 0.5, 1].forEach((f) => {
+        const y = base - f * maxH;
+        svg.appendChild(mk('line', { x1: 16, x2: 464, y1: y, y2: y, stroke: divider, 'stroke-width': 1 }));
+      });
+
+      const step = 420 / data.length;
+      data.forEach((p, i) => {
+        const x = 36 + i * step;
+        const h = (p.v / 76) * maxH;
+        svg.appendChild(mk('rect', {
+          x, y: base - h, width: 32, height: h, rx: 10,
+          fill: t.accent, opacity: i === 5 ? 1 : 0.72,
+        }));
+        const lbl = mk('text', {
+          x: x + 16, y: 188, 'text-anchor': 'middle',
+          fill: muted, 'font-size': 12, 'font-family': 'inherit',
+        });
+        lbl.textContent = p.d;
+        svg.appendChild(lbl);
+      });
+    }
+
+    function buildThemeJson() {
+      const t = TINTS[state.tint] || TINTS.aqua;
+      return JSON.stringify({
+        theme: 'Liquid Glass (iOS 26 Water Glass)',
+        mode: state.mode,
+        blurPx: state.blur,
+        tintName: t.label,
+        accent: t.accent,
+        elasticTabAnimation: true,
+        target: 'SM Food\'s POS (admin.html / cashier.html / staff.html)',
+      }, null, 2);
+    }
+
+    /* ── Init & Event Wiring ──────────────────────────────────── */
+    function init() {
+      renderMenu();
+      renderCart();
+      renderOrders();
+      renderExpenses();
+      applyAppearance();
+
+      document.querySelectorAll('#topNavTabs .tab-btn, #dockTabs .tab-btn').forEach((b) => {
+        b.addEventListener('click', () => switchTab(b.dataset.tab));
+      });
+
+      document.querySelectorAll('#catTabs .tab-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.cat = b.dataset.cat;
+          document.querySelectorAll('#catTabs .tab-btn').forEach((x) => x.classList.toggle('active', x === b));
+          moveLens('catTabs', 'catLens', b, true);
+          renderMenu();
+        });
+      });
+
+      document.querySelectorAll('#typeTabs .tab-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.type = b.dataset.type;
+          document.querySelectorAll('#typeTabs .tab-btn').forEach((x) => x.classList.toggle('active', x === b));
+          moveLens('typeTabs', 'typeLens', b, true);
+        });
+      });
+
+      document.getElementById('menuSearch').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderMenu();
+      });
+
+      document.getElementById('btnClearCart').addEventListener('click', () => {
+        state.cart = {};
+        renderCart();
+      });
+
+      document.getElementById('btnPlaceOrder').addEventListener('click', () => {
+        const lines = [];
+        let subtotal = 0;
+        MENU_ITEMS.forEach((m) => {
+          const q = state.cart[m.id] || 0;
+          if (q > 0) {
+            lines.push(q + '× ' + m.name);
+            subtotal += q * m.price;
+          }
+        });
+        if (!lines.length) {
+          showToast('Add an item first');
+          return;
+        }
+        const total = subtotal - Math.round(subtotal * state.discountPct / 100);
+        const orderId = '#' + state.nextOrderNum++;
+        state.orders.unshift({
+          id: orderId,
+          type: state.type,
+          customer: 'Walk-in Guest',
+          items: lines.join(', '),
+          total,
+          status: 'New',
+        });
+        state.cart = {};
+        renderCart();
+        renderOrders();
+        showToast('Order ' + orderId + ' sent to Orders');
+      });
+
+      document.getElementById('btnAddExp').addEventListener('click', () => {
+        const desc = document.getElementById('expDesc').value.trim();
+        const amt = Number(document.getElementById('expAmount').value);
+        const cat = document.getElementById('expCat').value;
+        if (!desc || !(amt > 0)) {
+          showToast('Enter description & amount');
+          return;
+        }
+        state.expenses.unshift({
+          id: 'e' + Date.now(),
+          desc,
+          cat,
+          amount: amt,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        });
+        document.getElementById('expDesc').value = '';
+        document.getElementById('expAmount').value = '';
+        renderExpenses();
+        showToast('Expense saved to Shift #2');
+      });
+
+      document.getElementById('btnToggleMode').addEventListener('click', () => {
+        state.mode = state.mode === 'light' ? 'dark' : 'light';
+        applyAppearance();
+      });
+      document.getElementById('btnSetLight').addEventListener('click', () => {
+        state.mode = 'light';
+        applyAppearance();
+      });
+      document.getElementById('btnSetDark').addEventListener('click', () => {
+        state.mode = 'dark';
+        applyAppearance();
+      });
+
+      document.querySelectorAll('.tint-dot').forEach((d) => {
+        d.addEventListener('click', () => {
+          state.tint = d.dataset.tint;
+          applyAppearance();
+          showToast(TINTS[state.tint].label + ' selected');
+        });
+      });
+
+      document.getElementById('blurRange').addEventListener('input', (e) => {
+        state.blur = Number(e.target.value);
+        applyAppearance();
+      });
+
+      document.getElementById('btnCopyTheme').addEventListener('click', () => {
+        const json = buildThemeJson();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(json).then(
+            () => showToast('Liquid Glass config copied'),
+            () => showToast('Press Ctrl+C to copy')
+          );
+        } else {
+          showToast('Copied theme settings');
+        }
+      });
+
+      window.addEventListener('resize', () => syncAllLenses(false));
+      setTimeout(() => syncAllLenses(false), 120);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => syncAllLenses(false));
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

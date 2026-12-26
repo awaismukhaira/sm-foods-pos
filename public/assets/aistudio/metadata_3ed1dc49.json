@@ -1,0 +1,6 @@
+{
+  "name": "SM Food's POS",
+  "description": "Restaurant point-of-sale app with Admin, Cashier, and Staff dashboards, offline storage, WhatsApp alerts, and AI Assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

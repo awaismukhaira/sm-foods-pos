@@ -1,0 +1,2041 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta content='width=device-width, initial-scale=1, viewport-fit=cover' name='viewport'/>
+  <meta content='noindex, follow' name='robots'/>
+  <title><data:blog.title/></title>
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
+  <b:include data='blog' name='all-head-content'/>
+  <b:skin><![CDATA[
+/* ============================================================
+   SM FOOD'S — Online & Table QR Ordering + Daily Plinko Game
+   Upload: Blogger → Theme → ▼ → Restore → Upload
+   ============================================================ */
+html,body{margin:0;padding:0;background:#0b0e14;color:#f5f1ea;min-height:100vh;-webkit-font-smoothing:antialiased}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.hidden-main{display:none!important}
+
+.smq{
+  --bg:#0b0e14;
+  --surface:#141923;
+  --surface2:#1c2331;
+  --line:#283142;
+  --text:#f5f1ea;
+  --muted:#9aa5b5;
+  --gold:#f59e0b;
+  --gold2:#fbbf24;
+  --gold-soft:rgba(245,158,11,.13);
+  --ok:#10b981;
+  --ok-d:#059669;
+  --bad:#f43f5e;
+  --bad-soft:rgba(244,63,94,.14);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:radial-gradient(circle at 50% 0%,#1f1912 0%,var(--bg) 42%);
+  max-width:760px;
+  margin:0 auto;
+  min-height:100vh;
+  position:relative;
+  line-height:1.45;
+  box-sizing:border-box;
+}
+.smq *{box-sizing:border-box}
+.smq button,.smq input,.smq textarea{font:inherit}
+
+/* Header */
+.smq-head{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;
+  background:rgba(11,14,20,.92);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(10px);
+}
+.smq-brand{display:flex;flex-direction:column;min-width:0}
+.smq-brand h1{
+  margin:0;border:0;padding:0;
+  font-family:"Fraunces",Georgia,serif;
+  font-size:1.25rem;font-weight:700;letter-spacing:.2px;
+  color:var(--gold2);line-height:1.1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.smq-brand p{margin:2px 0 0;font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.smq-head-actions{display:flex;align-items:center;gap:6px;flex:none}
+.smq-tbadge{
+  background:var(--gold-soft);border:1px solid rgba(245,158,11,.4);
+  color:var(--gold2);border-radius:10px;padding:6px 10px;font-size:.76rem;font-weight:700;white-space:nowrap
+}
+.smq-iconbtn{
+  width:36px;height:36px;border-radius:10px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;font-size:1rem;padding:0;
+}
+.smq-iconbtn:hover{border-color:var(--gold)}
+
+/* Top View Switcher */
+.smq-nav{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  padding:10px 14px 4px;
+}
+.smq-nav button{
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  border-radius:12px;padding:10px 12px;font-size:.86rem;font-weight:700;cursor:pointer;
+  transition:all .15s ease;
+}
+.smq-nav button.on{
+  background:linear-gradient(135deg,#f59e0b,#d97706);
+  border-color:#fbbf24;color:#111318;
+}
+
+/* Active discount ribbon */
+.smq-ribbon{
+  margin:10px 14px 0;padding:10px 12px;
+  background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(245,158,11,.12));
+  border:1px solid rgba(16,185,129,.42);border-radius:12px;
+  display:none;align-items:center;justify-content:space-between;gap:10px;
+}
+.smq-ribbon.show{display:flex}
+.smq-ribbon-l{font-size:.84rem;color:#d1fae5}
+.smq-ribbon-l b{color:#6ee7b7}
+.smq-code{
+  font-family:"JetBrains Mono",monospace;
+  background:rgba(11,14,20,.7);border:1px solid rgba(251,191,36,.45);
+  color:var(--gold2);padding:4px 8px;border-radius:8px;font-size:.8rem;font-weight:700;white-space:nowrap
+}
+
+/* Inline banner */
+.smq-banner{
+  margin:10px 14px 0;padding:10px 12px;border-radius:12px;font-size:.84rem;display:none;
+  background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.38);color:#fde68a;
+}
+.smq-banner.bad{background:var(--bad-soft);border-color:rgba(244,63,94,.42);color:#fecdd3}
+.smq-banner.show{display:block}
+
+/* Panels */
+.smq-wrap{padding:12px 14px 110px}
+.smq-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 16px;
+  box-shadow:0 16px 40px rgba(0,0,0,.32);
+}
+.smq-card h2{
+  margin:0 0 6px;border:0;padding:0;
+  font-family:"Fraunces",Georgia,serif;font-size:1.38rem;color:var(--text);
+}
+.smq-card p.lead{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+
+.smq label{display:block;font-weight:700;font-size:.78rem;color:var(--muted);margin:12px 0 5px;text-transform:uppercase;letter-spacing:.04em}
+.smq input[type=text],.smq input[type=tel],.smq textarea{
+  width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;
+  background:var(--bg);color:var(--text);font-size:.95rem;outline:none;transition:border-color .15s;
+}
+.smq input:focus,.smq textarea:focus{border-color:var(--gold)}
+.smq textarea{min-height:70px;resize:vertical}
+
+.smq-btn{
+  width:100%;border:0;border-radius:13px;padding:14px 16px;
+  font-weight:800;font-size:.96rem;cursor:pointer;margin-top:14px;
+  background:linear-gradient(135deg,#f59e0b,#d97706);color:#111318;
+  transition:transform .1s ease,opacity .15s ease;
+}
+.smq-btn:active{transform:scale(.99)}
+.smq-btn.ok{background:linear-gradient(135deg,#10b981,#059669);color:#042f2e}
+.smq-btn.sec{background:transparent;color:var(--muted);border:1px solid var(--line);margin-top:8px;font-weight:600}
+.smq-btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* Plinko stage */
+.smq-stage{
+  background:linear-gradient(180deg,#121722 0%,#0c1018 100%);
+  border:1px solid var(--line);border-radius:16px;padding:12px 10px 14px;
+  margin-top:10px;text-align:center;
+}
+.smq-stage-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:8px;padding:0 2px;font-size:.82rem;color:var(--muted);
+}
+.smq-stage-top b{color:var(--gold2)}
+.smq-canvas-box{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:440/430}
+.smq-canvas-box canvas{width:100%;height:100%;display:block;border-radius:12px}
+.smq-slots-legend{font-size:.76rem;color:var(--muted);margin-top:8px}
+
+/* Locked / already played card */
+.smq-winbox{
+  margin-top:12px;padding:18px 14px;border-radius:16px;text-align:center;
+  background:linear-gradient(180deg,rgba(245,158,11,.16),rgba(20,25,35,.96));
+  border:1px solid rgba(251,191,36,.42);
+}
+.smq-winbox.used{
+  background:var(--surface2);border-color:var(--line);
+}
+.smq-winbig{
+  font-family:"Fraunces",Georgia,serif;font-size:2.4rem;font-weight:700;
+  color:var(--gold2);line-height:1.05;margin:4px 0;
+}
+.smq-winbox.used .smq-winbig{color:var(--muted);font-size:1.6rem}
+.smq-claimrow{
+  display:inline-flex;align-items:center;gap:8px;margin:10px 0 4px;
+  background:var(--bg);border:1px dashed var(--gold);border-radius:12px;padding:8px 14px;
+}
+.smq-claimrow span{font-family:"JetBrains Mono",monospace;font-size:1.1rem;font-weight:700;color:var(--gold2);letter-spacing:.08em}
+.smq-claimrow button{
+  border:1px solid var(--line);background:var(--surface2);color:var(--text);
+  border-radius:8px;padding:4px 9px;font-size:.75rem;font-weight:700;cursor:pointer;
+}
+
+/* Menu */
+.smq-tabs{
+  display:flex;gap:7px;overflow-x:auto;padding:10px 14px;
+  background:rgba(11,14,20,.92);border-bottom:1px solid var(--line);
+  position:sticky;top:61px;z-index:10;-webkit-overflow-scrolling:touch;
+}
+.smq-tab{
+  flex:none;border:1px solid var(--line);background:var(--surface);color:var(--text);
+  border-radius:10px;padding:8px 13px;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.smq-tab.on{background:var(--gold);border-color:var(--gold2);color:#111318}
+.smq-list{padding:12px 14px 115px}
+.smq-item{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:13px 14px;margin-bottom:10px;
+}
+.smq-item.deal{
+  background:linear-gradient(135deg,rgba(245,158,11,.13),var(--surface));
+  border-color:rgba(245,158,11,.36);
+}
+.smq-item h3{margin:0 0 2px;font-size:1rem;color:var(--text);font-weight:700}
+.smq-item small{color:var(--muted);font-size:.82rem;display:block;margin-bottom:4px}
+.smq-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 0;border-top:1px dashed var(--line);
+}
+.smq-row:first-of-type{border-top:0;padding-top:6px}
+.smq-sz{font-weight:600;font-size:.88rem;color:var(--text)}
+.smq-pr{color:var(--gold2);font-weight:700;font-size:.9rem;font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.smq-qty{display:flex;align-items:center;gap:7px}
+.smq-qty button{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--gold);
+  background:var(--bg);color:var(--gold2);font-size:1.2rem;font-weight:700;cursor:pointer;line-height:1;padding:0;
+}
+.smq-qty button.add{
+  width:auto;padding:0 16px;border-radius:10px;background:var(--gold);
+  border-color:var(--gold2);color:#111318;font-size:.86rem;font-weight:800;
+}
+.smq-qty span{min-width:22px;text-align:center;font-weight:700;font-family:"JetBrains Mono",monospace}
+
+/* Bottom floating cart bar */
+.smq-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(11,14,20,.92);border-top:1px solid var(--line);
+  display:none;backdrop-filter:blur(10px);
+}
+.smq-bar.show{display:block}
+.smq-bar button{
+  width:100%;max-width:732px;display:flex;margin:0 auto;
+  justify-content:space-between;align-items:center;gap:10px;
+  background:linear-gradient(135deg,#10b981,#059669);color:#042f2e;
+  border:0;border-radius:14px;padding:13px 16px;font-weight:800;font-size:.94rem;cursor:pointer;
+}
+.smq-bar-sub{font-size:.76rem;font-weight:700;opacity:.85;display:block;text-align:left}
+.smq-bar-tot{font-family:"JetBrains Mono",monospace;font-size:.98rem;font-weight:700;white-space:nowrap}
+
+/* Sheet / Modal */
+.smq-ov{
+  position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:100;
+  display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px);
+}
+.smq-ov.center{align-items:center;padding:16px}
+.smq-ov.show{display:flex}
+.smq-sheet{
+  background:var(--surface);border:1px solid var(--line);width:100%;max-width:600px;
+  max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px 22px;color:var(--text);
+}
+.smq-ov.center .smq-sheet{border-radius:22px;max-width:410px;text-align:center;padding:24px 18px}
+.smq-sheet h2{margin:0 0 10px;border:0;padding:0;font-family:"Fraunces",Georgia,serif;font-size:1.28rem;color:var(--text)}
+.smq-line{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem;
+}
+.smq-tot{display:flex;justify-content:space-between;padding:4px 0;font-size:.92rem;color:var(--muted)}
+.smq-tot.disc{color:#6ee7b7;font-weight:700}
+.smq-tot.g{
+  font-size:1.18rem;font-weight:800;color:var(--text);
+  border-top:1px dashed var(--line);margin-top:8px;padding-top:10px;
+}
+.smq-tot b,.smq-tot span:last-child{font-family:"JetBrains Mono",monospace}
+.smq-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.smq-seg button{
+  border:1px solid var(--line);background:var(--bg);border-radius:12px;
+  padding:11px;font-weight:700;cursor:pointer;color:var(--muted);
+}
+.smq-seg button.on{border-color:var(--gold);background:var(--gold-soft);color:var(--gold2)}
+.smq-err{
+  background:var(--bad-soft);border:1px solid rgba(244,63,94,.42);color:#fecdd3;
+  border-radius:10px;padding:10px 12px;margin-top:12px;font-size:.86rem;display:none;
+}
+.smq-err.show{display:block}
+.smq-note{
+  background:var(--gold-soft);border:1px solid rgba(245,158,11,.35);
+  border-radius:11px;padding:10px 12px;font-size:.82rem;margin-top:10px;color:#fde68a;
+}
+.smq-state{text-align:center;padding:40px 18px;color:var(--muted);font-size:.94rem}
+.smq-state a{color:var(--gold2)}
+.smq-tablebadge{
+  background:var(--gold-soft);border:1px solid rgba(245,158,11,.42);color:var(--gold2);
+  border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:1.05rem;margin-bottom:8px;
+}
+.smq-done{text-align:center;padding:8px 4px}
+.smq-done .ic{font-size:3rem;line-height:1}
+.smq-done .id{
+  display:inline-block;font-family:"JetBrains Mono",monospace;
+  background:var(--gold-soft);border:2px dashed var(--gold);border-radius:12px;
+  padding:8px 18px;font-size:1.25rem;font-weight:700;color:var(--gold2);margin:10px 0;
+}
+.smq-hp{position:absolute!important;left:-9999px!important;opacity:0!important;height:0!important;width:0!important}
+.smq-confetti{position:fixed;inset:0;pointer-events:none;z-index:120}
+/* Waiter Mode */
+.smq-wbtn{
+  border:1px solid rgba(16,185,129,.45);background:rgba(16,185,129,.12);
+  color:#6ee7b7;border-radius:10px;padding:7px 10px;font-size:.74rem;font-weight:800;
+  cursor:pointer;white-space:nowrap;line-height:1;
+}
+.smq-wbtn.on{background:linear-gradient(135deg,#10b981,#059669);color:#042f2e;border-color:#34d399}
+.smq-wbar{
+  margin:8px 14px 0;padding:9px 12px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(5,150,105,.12));
+  border:1px solid rgba(16,185,129,.45);color:#d1fae5;
+  display:none;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font-size:.82rem;
+}
+.smq-wbar.show{display:flex}
+.smq-wbar-actions{display:flex;gap:6px;align-items:center}
+.smq-wbar button{
+  border:1px solid rgba(16,185,129,.4);background:rgba(11,14,20,.6);color:#6ee7b7;
+  border-radius:8px;padding:5px 9px;font-size:.74rem;font-weight:700;cursor:pointer;
+}
+.smq-wbar button.out{border-color:rgba(244,63,94,.4);color:#fda4af}
+.smq-wo-card{
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;margin-bottom:8px;font-size:.84rem;
+}
+.smq-wo-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.smq-wo-st{
+  font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:6px;text-transform:uppercase;
+  background:var(--gold-soft);color:var(--gold2);
+}
+.smq-wo-st.confirmed{background:rgba(16,185,129,.18);color:#6ee7b7}
+.smq-wo-st.rejected{background:var(--bad-soft);color:#fda4af}
+.smq input[type=password]{
+  width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;
+  background:var(--bg);color:var(--text);font-size:.95rem;outline:none;transition:border-color .15s;
+}
+.smq input[type=password]:focus{border-color:var(--gold)}
+]]></b:skin>
+</head>
+<body>
+<div class='smq' id='smq-app'>
+  <header class='smq-head'>
+    <div class='smq-brand'>
+      <h1 id='smq-title'>SM FOOD&#39;S</h1>
+      <p id='smq-sub'>Order online &amp; play for a daily discount</p>
+    </div>
+    <div class='smq-head-actions'>
+      <span class='smq-tbadge' id='smq-tbadge' style='display:none'/>
+      <button class='smq-wbtn' id='smq-waiter-btn' title='Waiter Login' type='button'>&#128104;&#8205;&#127859; Waiter Login</button>
+      <button aria-label='Toggle sound' class='smq-iconbtn' id='smq-mute' title='Sound' type='button'>&#128266;</button>
+    </div>
+  </header>
+
+  <div class='smq-wbar' id='smq-wbar'>
+    <span><b id='smq-wbar-name'>Waiter Mode</b> &#8212; Select items &amp; send to cashier</span>
+    <div class='smq-wbar-actions'>
+      <button id='smq-wbar-orders' type='button'>My Orders</button>
+      <button class='out' id='smq-wbar-logout' type='button'>Logout</button>
+    </div>
+  </div>
+
+  <div class='smq-nav' id='smq-nav' style='display:none'>
+    <button class='on' id='smq-nav-game' type='button'>&#127922; Daily Discount</button>
+    <button id='smq-nav-menu' type='button'>&#127869; Menu &amp; Order</button>
+  </div>
+
+  <div class='smq-ribbon' id='smq-ribbon'>
+    <div class='smq-ribbon-l'><b id='smq-rib-pct'>0% OFF</b> unlocked for today</div>
+    <span class='smq-code' id='smq-rib-code'>SM-000000</span>
+  </div>
+
+  <div class='smq-banner' id='smq-banner'/>
+  <div class='smq-state' id='smq-closed' style='display:none'/>
+  <div class='smq-state' id='smq-loading'>Loading menu&#8230;</div>
+
+  <div class='smq-wrap' id='smq-game-view' style='display:none'/>
+
+  <div id='smq-menu-view' style='display:none'>
+    <div class='smq-tabs' id='smq-tabs'/>
+    <div class='smq-list' id='smq-list'/>
+  </div>
+
+  <div class='smq-bar' id='smq-bar'>
+    <button id='smq-open' type='button'>
+      <span><span id='smq-bar-n'>0 items</span><span class='smq-bar-sub' id='smq-bar-disc' style='display:none'/></span>
+      <span class='smq-bar-tot' id='smq-bar-t'>Rs. 0</span>
+    </button>
+  </div>
+
+  <div class='smq-ov' id='smq-ov'><div class='smq-sheet' id='smq-sheet'/></div>
+  <div class='smq-ov center' id='smq-win-ov'><div class='smq-sheet' id='smq-win-sheet'/></div>
+  <canvas class='smq-confetti' id='smq-confetti' style='display:none'/>
+</div>
+
+<!-- Required by Blogger: Blog1 widget (intentionally empty for the standalone ordering + game app). -->
+<b:section class='hidden-main' id='main' showaddelement='no'>
+  <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+    <b:includable id='main' var='top'/>
+  </b:widget>
+</b:section>
+
+<script>
+//<![CDATA[
+(function () {
+  'use strict';
+
+  // ▼▼▼ Your Apps Script Web App URL (…/exec) ▼▼▼
+  var API_URL = 'https://script.google.com/macros/s/AKfycbwacSykQZGfdsxq0QTUadibqXvUr2J_pbmenFW9FCUetfEe5VbBlzfRnAHgHuyf-3P7/exec';
+  // ▲▲▲ ──────────────────────────────────── ▲▲▲
+
+  var DEFAULT_SLOTS = [15, 13, 10, 8, 5, 3, 5, 8, 10, 13, 15];
+  var LS_CART = 'smq_cart_v1';
+  var LS_FORM = 'smq_form_v1';
+  var LS_TOKEN = 'smq_pending_token_v1';
+  var LS_DEVICE = 'smq_device_id_v1';
+  var LS_MUTE = 'smq_sound_muted_v1';
+  var LS_SPIN = 'smq_daily_spin_v1';
+
+  var menu = null;
+  var slots = DEFAULT_SLOTS.slice();
+  var cart = {};
+  var activeCat = 0;
+  var activeView = 'game'; // 'game' | 'menu'
+  var step = 'cart';       // 'cart' | 'checkout' | 'done'
+  var orderType = 'Delivery';
+  var table = '';
+  var busy = false;
+  var lastError = '';
+  var plinkoSupported = true;
+  var plinkoEnabled = true;
+
+  var form = { name: '', phone: '', address: '', notes: '' };
+  var waiter = {
+    token: '',           // HMAC token kept in memory only (never localStorage)
+    info: null,          // { id, name, username }
+    orderType: 'Dine In',
+    table: '',
+    customer: '',
+    notes: '',
+    pendingClientToken: ''
+  };
+  var spinState = {
+    checked: false,
+    checking: false,
+    dropping: false,
+    hasPlayed: false,
+    blockedByDevice: false,
+    todayDate: '',
+    spin: null // { discountPercent, claimCode, slotIndex, dropSeed, isRedeemed, phone, spinDate }
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function rs(n) { return 'Rs. ' + Math.round(Number(n || 0)).toLocaleString('en-US'); }
+  function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function itemKey(c, n, s) { return c + '||' + n + '||' + (s || ''); }
+
+  function randId(prefix) {
+    var a = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    var t = prefix || 'd';
+    try {
+      var u = new Uint8Array(20);
+      (window.crypto || window.msCrypto).getRandomValues(u);
+      for (var i = 0; i < u.length; i++) t += a.charAt(u[i] % a.length);
+    } catch (e) {
+      for (var j = 0; j < 20; j++) t += a.charAt(Math.floor(Math.random() * a.length));
+    }
+    return t + Date.now().toString(36);
+  }
+
+  function getDeviceId() {
+    var d = lsGet(LS_DEVICE, '');
+    if (!d || typeof d !== 'string' || d.length < 10) {
+      d = randId('sm_dev_');
+      lsSet(LS_DEVICE, d);
+    }
+    return d;
+  }
+
+  function normalizePhoneLocal(v) {
+    var digits = String(v || '').replace(/\D/g, '');
+    if (digits.length === 11 && digits.charAt(0) === '0') return '92' + digits.substring(1);
+    return digits;
+  }
+
+  function todayLocalStr() {
+    var now = new Date();
+    var y = now.getFullYear();
+    var m = ('0' + (now.getMonth() + 1)).slice(-2);
+    var d = ('0' + now.getDate()).slice(-2);
+    return y + '-' + m + '-' + d;
+  }
+
+  function showBanner(msg, isBad) {
+    var b = $('smq-banner');
+    if (!b) return;
+    if (!msg) { b.className = 'smq-banner'; b.textContent = ''; return; }
+    b.textContent = msg;
+    b.className = 'smq-banner show' + (isBad ? ' bad' : '');
+  }
+
+  // ── Web Audio API sound effects ───────────────────────────
+  var audioCtx = null;
+  var muted = lsGet(LS_MUTE, false) === true;
+
+  function ensureAudio() {
+    if (muted) return null;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+
+  function playPegTick(rowIdx) {
+    var ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      var base = 540 + (rowIdx % 5) * 85 + Math.random() * 40;
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(base, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(base * 0.6, ctx.currentTime + 0.045);
+      g.gain.setValueAtTime(0.06, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.055);
+    } catch (e) {}
+  }
+
+  function playWinChord() {
+    var ctx = ensureAudio();
+    if (!ctx) return;
+    var notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach(function (freq, i) {
+      try {
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        var t = ctx.currentTime + i * 0.085;
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.09, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t + 0.48);
+      } catch (e) {}
+    });
+  }
+
+  function updateMuteBtn() {
+    var btn = $('smq-mute');
+    if (btn) btn.textContent = muted ? '\uD83D\uDD07' : '\uD83D\uDD0A';
+  }
+  $('smq-mute').onclick = function () {
+    muted = !muted;
+    lsSet(LS_MUTE, muted);
+    updateMuteBtn();
+  };
+
+  // ── Table QR detection (?table=5, ?t=5, #table=5) ─────────
+  function detectTable() {
+    var found = '';
+    try {
+      var src = String(location.search || '') + '&' + String(location.hash || '').replace(/^#/, '');
+      var m = /[?&](?:table|t)=([^&#]+)/i.exec(src);
+      if (m) found = decodeURIComponent(m[1].replace(/\+/g, ' '));
+    } catch (e) { found = ''; }
+    found = String(found).replace(/[^A-Za-z0-9\- ]/g, '').trim().substring(0, 10);
+    try {
+      if (found) sessionStorage.setItem('smq_table', found);
+      else found = sessionStorage.getItem('smq_table') || '';
+    } catch (e) {}
+    return found;
+  }
+
+  // ── Active discount helper ────────────────────────────────
+  function activeSpin() {
+    var s = spinState.spin;
+    if (!s || !s.claimCode || s.isRedeemed || Number(s.discountPercent || 0) <= 0) return null;
+    if (s.spinDate && spinState.todayDate && s.spinDate !== spinState.todayDate) return null;
+    return s;
+  }
+
+  function persistSpin() {
+    if (spinState.spin) lsSet(LS_SPIN, spinState.spin);
+    else lsDel(LS_SPIN);
+  }
+
+  function loadCachedSpin() {
+    var saved = lsGet(LS_SPIN, null);
+    if (!saved || !saved.claimCode) return;
+    if (saved.spinDate && saved.spinDate === todayLocalStr()) {
+      spinState.spin = saved;
+      spinState.hasPlayed = true;
+      spinState.todayDate = saved.spinDate;
+      if (saved.phone && !form.phone) form.phone = saved.phone;
+    } else {
+      lsDel(LS_SPIN);
+    }
+  }
+
+  function updateRibbon() {
+    var s = activeSpin();
+    var rib = $('smq-ribbon');
+    if (!waiter.token && s && menu && menu.open) {
+      $('smq-rib-pct').textContent = s.discountPercent + '% OFF';
+      $('smq-rib-code').textContent = s.claimCode;
+      rib.className = 'smq-ribbon show';
+    } else {
+      rib.className = 'smq-ribbon';
+    }
+  }
+
+  // ── API helper ────────────────────────────────────────────
+  function postApi(payload) {
+    return fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); });
+  }
+
+  // ── Menu loading ──────────────────────────────────────────
+  function load(nocache) {
+    $('smq-loading').style.display = 'block';
+    $('smq-loading').textContent = 'Loading menu\u2026';
+    $('smq-game-view').style.display = 'none';
+    $('smq-menu-view').style.display = 'none';
+    $('smq-nav').style.display = 'none';
+
+    if (API_URL.indexOf('PASTE_') === 0) {
+      $('smq-loading').textContent = 'Page not configured yet (API_URL).';
+      return;
+    }
+
+    fetch(API_URL + '?action=onlineMenu' + (nocache ? '&nocache=1' : '') + '&_=' + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (m) {
+        if (!m || m.ok !== true) throw new Error('bad');
+        menu = m;
+        if (m.plinkoSlots && m.plinkoSlots.length === 11) slots = m.plinkoSlots.slice();
+        plinkoEnabled = m.plinkoEnabled !== false;
+        prune();
+
+        $('smq-title').textContent = m.restaurant || "SM FOOD'S";
+        $('smq-sub').textContent = table ? ('Table ' + table + ' \u2014 Play & order from your seat') : 'Daily discount game & online ordering';
+        if (table) {
+          $('smq-tbadge').textContent = 'Table ' + table;
+          $('smq-tbadge').style.display = 'inline-block';
+        }
+        $('smq-loading').style.display = 'none';
+
+        if (!m.open && !waiter.token) {
+          $('smq-closed').style.display = 'block';
+          $('smq-closed').textContent = m.closedMessage || 'Online ordering is closed right now.';
+          updateRibbon();
+          updateBar();
+          return;
+        }
+        $('smq-closed').style.display = 'none';
+        $('smq-nav').style.display = waiter.token ? 'none' : 'grid';
+        if (!plinkoEnabled || waiter.token) activeView = 'menu';
+        switchView(activeView);
+        renderMenu();
+      })
+      .catch(function () {
+        $('smq-loading').style.display = 'block';
+        $('smq-loading').textContent = '';
+        $('smq-loading').appendChild(document.createTextNode('Could not load the menu. Please check your internet and '));
+        var retry = el('a', '', 'try again');
+        retry.href = '#';
+        retry.onclick = function (e) { e.preventDefault(); load(true); };
+        $('smq-loading').appendChild(retry);
+        $('smq-loading').appendChild(document.createTextNode('.'));
+      });
+  }
+
+  function switchView(view) {
+    activeView = view;
+    $('smq-nav-game').className = view === 'game' ? 'on' : '';
+    $('smq-nav-menu').className = view === 'menu' ? 'on' : '';
+    $('smq-game-view').style.display = view === 'game' ? 'block' : 'none';
+    $('smq-menu-view').style.display = view === 'menu' ? 'block' : 'none';
+    if (view === 'game') renderGameView();
+    updateRibbon();
+    updateBar();
+  }
+  $('smq-nav-game').onclick = function () { switchView('game'); };
+  $('smq-nav-menu').onclick = function () { switchView('menu'); window.scrollTo(0, 0); };
+
+  // ── Plinko view (Phone gate + Board + Already-played) ─────
+  var boardCanvas = null;
+  var boardAnimId = 0;
+
+  function stopBoardAnim() {
+    if (boardAnimId) { cancelAnimationFrame(boardAnimId); boardAnimId = 0; }
+  }
+
+  function renderGameView() {
+    stopBoardAnim();
+    var root = $('smq-game-view');
+    root.textContent = '';
+
+    var card = el('div', 'smq-card');
+    if (!plinkoEnabled || !plinkoSupported) {
+      card.appendChild(el('h2', '', 'Daily Discount Game'));
+      card.appendChild(el('p', 'lead', !plinkoSupported
+        ? 'The Plinko game backend is not updated yet. Please re-deploy the updated Code.gs as a New version in Google Apps Script. You can still order from the menu!'
+        : 'Today\'s discount game is paused right now. Go ahead and order from the menu!'));
+      var goM = el('button', 'smq-btn ok', 'Open Menu & Order');
+      goM.type = 'button';
+      goM.onclick = function () { switchView('menu'); };
+      card.appendChild(goM);
+      root.appendChild(card);
+      return;
+    }
+
+    // Already played today (won unused OR already redeemed)
+    if (spinState.hasPlayed && spinState.spin && !spinState.dropping) {
+      var sp = spinState.spin;
+      card.appendChild(el('h2', '', sp.isRedeemed ? 'Discount Used Today' : 'Today\'s Discount Unlocked!'));
+      card.appendChild(el('p', 'lead', spinState.blockedByDevice
+        ? 'This device has already played today\'s drop. One drop per day keeps things fair.'
+        : 'You get 1 Plinko drop per day. Come back tomorrow to play again!'));
+
+      var wb = el('div', 'smq-winbox' + (sp.isRedeemed ? ' used' : ''));
+      wb.appendChild(el('div', '', sp.isRedeemed ? 'Already applied to order' : 'Your discount for today'));
+      wb.appendChild(el('div', 'smq-winbig', sp.isRedeemed ? 'REDEEMED' : (sp.discountPercent + '% OFF')));
+      var cr = el('div', 'smq-claimrow');
+      cr.appendChild(el('span', '', sp.claimCode));
+      if (!sp.isRedeemed) {
+        var cp = el('button', '', 'Copy');
+        cp.type = 'button';
+        cp.onclick = function () { copyText(sp.claimCode, cp); };
+        cr.appendChild(cp);
+      }
+      wb.appendChild(cr);
+      if (sp.orderId) wb.appendChild(el('div', '', 'Order: ' + sp.orderId));
+      card.appendChild(wb);
+
+      var ordBtn = el('button', 'smq-btn ok', sp.isRedeemed ? 'Open Menu & Order' : ('Open Menu & Use ' + sp.discountPercent + '% OFF'));
+      ordBtn.type = 'button';
+      ordBtn.onclick = function () { switchView('menu'); };
+      card.appendChild(ordBtn);
+
+      var otherBtn = el('button', 'smq-btn sec', 'Check another phone number');
+      otherBtn.type = 'button';
+      otherBtn.onclick = function () {
+        spinState.checked = false;
+        spinState.hasPlayed = false;
+        spinState.blockedByDevice = false;
+        spinState.spin = null;
+        lsDel(LS_SPIN);
+        updateRibbon();
+        updateBar();
+        renderGameView();
+      };
+      card.appendChild(otherBtn);
+      root.appendChild(card);
+      return;
+    }
+
+    // Step 1: Phone number gate
+    if (!spinState.checked) {
+      card.appendChild(el('h2', '', 'Drop the Ball & Win up to 15% OFF'));
+      card.appendChild(el('p', 'lead', table
+        ? ('Playing from Table ' + table + '. Enter your mobile number for 1 free drop today.')
+        : 'Enter your mobile number to unlock today\'s free Plinko drop. Your discount applies automatically at checkout.'));
+
+      card.appendChild(el('label', '', 'Mobile phone number *'));
+      var phoneIn = el('input');
+      phoneIn.type = 'tel';
+      phoneIn.id = 'smq-g-phone';
+      phoneIn.placeholder = '03XX XXXXXXX';
+      phoneIn.value = form.phone || '';
+      phoneIn.maxLength = 20;
+      phoneIn.setAttribute('inputmode', 'tel');
+      card.appendChild(phoneIn);
+
+      card.appendChild(el('label', '', 'Your name (optional)'));
+      var nameIn = el('input');
+      nameIn.type = 'text';
+      nameIn.id = 'smq-g-name';
+      nameIn.placeholder = 'e.g. Ali Khan';
+      nameIn.value = form.name || '';
+      nameIn.maxLength = 60;
+      card.appendChild(nameIn);
+
+      var hp = el('input', 'smq-hp');
+      hp.id = 'smq-g-web';
+      hp.type = 'text';
+      hp.tabIndex = -1;
+      hp.setAttribute('autocomplete', 'off');
+      hp.setAttribute('aria-hidden', 'true');
+      card.appendChild(hp);
+
+      var errBox = el('div', 'smq-err', '');
+      errBox.id = 'smq-g-err';
+      card.appendChild(errBox);
+
+      var unlockBtn = el('button', 'smq-btn', spinState.checking ? 'Checking\u2026' : 'Unlock Today\'s Ball Drop');
+      unlockBtn.type = 'button';
+      unlockBtn.disabled = spinState.checking;
+      unlockBtn.onclick = function () { checkDailyLock(phoneIn.value, nameIn.value, errBox, unlockBtn); };
+      card.appendChild(unlockBtn);
+
+      var skipBtn = el('button', 'smq-btn sec', 'Skip game & open Menu');
+      skipBtn.type = 'button';
+      skipBtn.onclick = function () { switchView('menu'); };
+      card.appendChild(skipBtn);
+
+      root.appendChild(card);
+      return;
+    }
+
+    // Step 2: Unlocked Plinko Board
+    card.appendChild(el('h2', '', 'Plinko Discount Board'));
+    card.appendChild(el('p', 'lead', 'One drop per day! Tap below to release the golden ball.'));
+
+    var stage = el('div', 'smq-stage');
+    var top = el('div', 'smq-stage-top');
+    var playerInfo = el('span', '', 'Player: ');
+    playerInfo.appendChild(el('b', '', form.name ? form.name : form.phone));
+    top.appendChild(playerInfo);
+    top.appendChild(el('span', '', '1 drop / day'));
+    stage.appendChild(top);
+
+    var cbox = el('div', 'smq-canvas-box');
+    var cvs = el('canvas');
+    cvs.id = 'smq-plinko-canvas';
+    cbox.appendChild(cvs);
+    stage.appendChild(cbox);
+    stage.appendChild(el('div', 'smq-slots-legend', 'Slots: 15% \u00B7 13% \u00B7 10% \u00B7 8% \u00B7 5% \u00B7 3% \u00B7 5% \u00B7 8% \u00B7 10% \u00B7 13% \u00B7 15%'));
+    card.appendChild(stage);
+
+    var dropErr = el('div', 'smq-err', '');
+    dropErr.id = 'smq-drop-err';
+    card.appendChild(dropErr);
+
+    var dropBtn = el('button', 'smq-btn', spinState.dropping ? 'Dropping\u2026' : 'DROP BALL');
+    dropBtn.type = 'button';
+    dropBtn.id = 'smq-drop-btn';
+    dropBtn.disabled = spinState.dropping;
+    dropBtn.onclick = function () { startPlinkoDrop(dropBtn, dropErr); };
+    card.appendChild(dropBtn);
+
+    var menuSkip = el('button', 'smq-btn sec', 'Browse Menu while you decide');
+    menuSkip.type = 'button';
+    menuSkip.disabled = spinState.dropping;
+    menuSkip.onclick = function () { switchView('menu'); };
+    card.appendChild(menuSkip);
+
+    root.appendChild(card);
+
+    boardCanvas = cvs;
+    drawStaticBoard(cvs, -1, null, null);
+  }
+
+  function checkDailyLock(rawPhone, rawName, errBox, btn) {
+    var phone = String(rawPhone || '').replace(/[^0-9+]/g, '');
+    var name = String(rawName || '').trim();
+    if (normalizePhoneLocal(phone).length < 10 || normalizePhoneLocal(phone).length > 15) {
+      errBox.textContent = 'Please enter a valid mobile number (10\u201315 digits).';
+      errBox.className = 'smq-err show';
+      return;
+    }
+    errBox.className = 'smq-err';
+    form.phone = phone;
+    if (name) form.name = name;
+    lsSet(LS_FORM, { name: form.name, phone: form.phone, address: form.address });
+
+    spinState.checking = true;
+    btn.disabled = true;
+    btn.textContent = 'Checking\u2026';
+    showBanner('');
+
+    postApi({
+      action: 'plinkoCheck',
+      phone: phone,
+      deviceId: getDeviceId()
+    })
+      .then(function (res) {
+        spinState.checking = false;
+        if (!res || res.ok !== true) {
+          var code = res && res.error;
+          if (code === 'unknown_action') {
+            plinkoSupported = false;
+            renderGameView();
+            return;
+          }
+          errBox.textContent = (res && res.message) || 'Could not verify your phone number. Please try again.';
+          errBox.className = 'smq-err show';
+          btn.disabled = false;
+          btn.textContent = 'Unlock Today\'s Ball Drop';
+          return;
+        }
+        if (res.slots && res.slots.length === 11) slots = res.slots.slice();
+        plinkoEnabled = res.enabled !== false;
+        spinState.todayDate = res.todayDate || todayLocalStr();
+        spinState.checked = true;
+        spinState.blockedByDevice = !!res.blockedByDevice;
+        if (res.hasPlayedToday && res.spin) {
+          spinState.hasPlayed = true;
+          spinState.spin = res.spin;
+          persistSpin();
+        } else {
+          spinState.hasPlayed = false;
+          spinState.spin = null;
+          persistSpin();
+        }
+        updateRibbon();
+        updateBar();
+        renderGameView();
+      })
+      .catch(function () {
+        spinState.checking = false;
+        errBox.textContent = 'Network error. Please check your internet and try again.';
+        errBox.className = 'smq-err show';
+        btn.disabled = false;
+        btn.textContent = 'Unlock Today\'s Ball Drop';
+      });
+  }
+
+  function startPlinkoDrop(btn, errBox) {
+    if (spinState.dropping) return;
+    ensureAudio();
+    errBox.className = 'smq-err';
+    spinState.dropping = true;
+    btn.disabled = true;
+    btn.textContent = 'Releasing ball\u2026';
+
+    var hp = $('smq-g-web');
+    postApi({
+      action: 'plinkoPlay',
+      phone: form.phone,
+      name: form.name,
+      deviceId: getDeviceId(),
+      website: hp ? hp.value : ''
+    })
+      .then(function (res) {
+        if (!res || res.ok !== true) {
+          spinState.dropping = false;
+          var code = res && res.error;
+          if (code === 'unknown_action') {
+            plinkoSupported = false;
+            renderGameView();
+            return;
+          }
+          if (code === 'already_played' && res.spin) {
+            spinState.hasPlayed = true;
+            spinState.blockedByDevice = !!res.blockedByDevice;
+            spinState.spin = res.spin;
+            persistSpin();
+            updateRibbon();
+            updateBar();
+            renderGameView();
+            return;
+          }
+          errBox.textContent = (res && res.message) || 'Could not start the drop. Please try again.';
+          errBox.className = 'smq-err show';
+          btn.disabled = false;
+          btn.textContent = 'DROP BALL';
+          return;
+        }
+        if (res.slots && res.slots.length === 11) slots = res.slots.slice();
+        spinState.todayDate = res.todayDate || todayLocalStr();
+        spinState.spin = res.spin;
+        persistSpin();
+        animatePlinkoDrop(res.spin);
+      })
+      .catch(function () {
+        spinState.dropping = false;
+        errBox.textContent = 'Network problem while dropping. Please tap DROP BALL again.';
+        errBox.className = 'smq-err show';
+        btn.disabled = false;
+        btn.textContent = 'DROP BALL';
+      });
+  }
+
+  // ── Deterministic Canvas Plinko Physics ────────────────────
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function buildBoardGeometry() {
+    var W = 440, H = 430, ROWS = 10;
+    var topY = 58, rowGap = 31, colGap = 34;
+    var pegs = [];
+    for (var r = 0; r < ROWS; r++) {
+      var count = r + 2; // row 0 has 2 pegs -> row 9 has 11 pegs (creating 11 bottom slots)
+      var rowWidth = (count - 1) * colGap;
+      var startX = (W - rowWidth) / 2;
+      var y = topY + r * rowGap;
+      for (var c = 0; c < count; c++) {
+        pegs.push({ x: startX + c * colGap, y: y, r: r, c: c });
+      }
+    }
+    var slotY = topY + ROWS * rowGap + 18;
+    var slotW = colGap;
+    var slotsStartX = (W - 11 * slotW) / 2;
+    return { W: W, H: H, ROWS: ROWS, topY: topY, rowGap: rowGap, colGap: colGap, pegs: pegs, slotY: slotY, slotW: slotW, slotsStartX: slotsStartX };
+  }
+
+  function slotColor(pct) {
+    if (pct >= 15) return { bg: '#f59e0b', fg: '#111318' };
+    if (pct >= 13) return { bg: '#d97706', fg: '#ffffff' };
+    if (pct >= 10) return { bg: '#b45309', fg: '#fef3c7' };
+    if (pct >= 8)  return { bg: '#334155', fg: '#fde68a' };
+    if (pct >= 5)  return { bg: '#1e293b', fg: '#e2e8f0' };
+    return { bg: '#0f172a', fg: '#94a3b8' };
+  }
+
+  function setupCanvas(cvs, W, H) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cvs.width = W * dpr;
+    cvs.height = H * dpr;
+    var ctx = cvs.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return ctx;
+  }
+
+  function drawStaticBoard(cvs, activeSlot, ball, glowMap, sparks) {
+    var g = buildBoardGeometry();
+    var ctx = setupCanvas(cvs, g.W, g.H);
+
+    // Background glow
+    var grad = ctx.createRadialGradient(g.W / 2, 40, 10, g.W / 2, g.H / 2, g.H * 0.72);
+    grad.addColorStop(0, '#272017');
+    grad.addColorStop(0.55, '#131823');
+    grad.addColorStop(1, '#0b0e14');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, g.W, g.H);
+
+    // Subtle funnel entry indicator
+    ctx.fillStyle = 'rgba(251,191,36,0.28)';
+    ctx.beginPath();
+    ctx.moveTo(g.W / 2 - 12, 14);
+    ctx.lineTo(g.W / 2 + 12, 14);
+    ctx.lineTo(g.W / 2, 28);
+    ctx.closePath();
+    ctx.fill();
+
+    // Pegs
+    for (var i = 0; i < g.pegs.length; i++) {
+      var p = g.pegs[i];
+      var key = p.r + '_' + p.c;
+      var glow = glowMap && glowMap[key] ? glowMap[key] : 0;
+      if (glow > 0) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4.5 + glow * 10, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(251,191,36,' + (glow * 0.42) + ')';
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.3, 0, Math.PI * 2);
+      ctx.fillStyle = glow > 0.2 ? '#fef08a' : '#d6c3a5';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(p.x - 1.2, p.y - 1.2, 1.4, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      ctx.fill();
+    }
+
+    // Bottom discount slots (11)
+    for (var s = 0; s < 11; s++) {
+      var sx = g.slotsStartX + s * g.slotW + 2;
+      var sw = g.slotW - 4;
+      var sy = g.slotY - 6;
+      var sh = 38;
+      var col = slotColor(slots[s]);
+      var isWin = s === activeSlot;
+
+      ctx.save();
+      ctx.fillStyle = col.bg;
+      if (isWin) {
+        ctx.shadowColor = '#fbbf24';
+        ctx.shadowBlur = 18;
+      }
+      ctx.beginPath();
+      roundRect(ctx, sx, isWin ? sy - 3 : sy, sw, isWin ? sh + 4 : sh, 8);
+      ctx.fill();
+      ctx.strokeStyle = isWin ? '#fef08a' : 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = isWin ? 2 : 1;
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = col.fg;
+      ctx.font = '700 10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(slots[s] + '%', sx + sw / 2, (isWin ? sy - 3 : sy) + (isWin ? sh + 4 : sh) / 2);
+    }
+
+    // Sparks
+    if (sparks && sparks.length) {
+      for (var k = 0; k < sparks.length; k++) {
+        var sp = sparks[k];
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(251,191,36,' + sp.alpha + ')';
+        ctx.fill();
+      }
+    }
+
+    // Ball
+    if (ball) {
+      ctx.save();
+      ctx.shadowColor = '#fbbf24';
+      ctx.shadowBlur = 16;
+      var bg = ctx.createRadialGradient(ball.x - 3, ball.y - 3, 2, ball.x, ball.y, 10);
+      bg.addColorStop(0, '#fffbeb');
+      bg.addColorStop(0.45, '#fbbf24');
+      bg.addColorStop(1, '#b45309');
+      ctx.beginPath();
+      ctx.arc(ball.x, ball.y, 9.5, 0, Math.PI * 2);
+      ctx.fillStyle = bg;
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function animatePlinkoDrop(spin) {
+    var cvs = boardCanvas || $('smq-plinko-canvas');
+    if (!cvs) { finishDrop(spin); return; }
+    var g = buildBoardGeometry();
+    var targetSlot = Math.max(0, Math.min(10, parseInt(spin.slotIndex, 10) || 0));
+    var rng = mulberry32(parseInt(spin.dropSeed, 10) || 12345);
+
+    // Choose exact sequence of 10 left(0)/right(1) steps summing to targetSlot
+    var dirs = [];
+    for (var i = 0; i < g.ROWS; i++) dirs.push(i < targetSlot ? 1 : 0);
+    for (var j = dirs.length - 1; j > 0; j--) {
+      var swap = Math.floor(rng() * (j + 1));
+      var tmp = dirs[j]; dirs[j] = dirs[swap]; dirs[swap] = tmp;
+    }
+
+    // Build waypoints starting from top funnel down through each row to slot center
+    var waypoints = [{ x: g.W / 2 + (rng() - 0.5) * 6, y: 24, row: -1, pegCol: -1 }];
+    var posRight = 0;
+    for (var r = 0; r < g.ROWS; r++) {
+      var rowCount = r + 2;
+      var rowStart = (g.W - (rowCount - 1) * g.colGap) / 2;
+      var pegIdx = Math.min(rowCount - 1, Math.max(0, posRight + (dirs[r] ? 1 : 0)));
+      // Slightly land near the gap between pegs guided by dirs[r]
+      posRight += dirs[r];
+      var nextCount = r + 3;
+      var nextStart = (g.W - (nextCount - 1) * g.colGap) / 2;
+      var wx = nextStart + posRight * g.colGap + (rng() - 0.5) * 4;
+      var wy = g.topY + r * g.rowGap + g.rowGap * 0.5;
+      waypoints.push({ x: wx, y: wy, row: r, pegCol: pegIdx, hitX: rowStart + Math.min(rowCount - 1, posRight) * g.colGap, hitY: g.topY + r * g.rowGap });
+    }
+    var finalX = g.slotsStartX + targetSlot * g.slotW + g.slotW / 2;
+    waypoints.push({ x: finalX, y: g.slotY + 13, row: g.ROWS, pegCol: -1 });
+
+    var glowMap = {};
+    var sparks = [];
+    var seg = 0;
+    var segStart = performance.now();
+    var segDur = 230;
+
+    function frame(now) {
+      // Fade glows & update sparks
+      Object.keys(glowMap).forEach(function (k) {
+        glowMap[k] = Math.max(0, glowMap[k] - 0.045);
+        if (glowMap[k] === 0) delete glowMap[k];
+      });
+      for (var si = sparks.length - 1; si >= 0; si--) {
+        var sp = sparks[si];
+        sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.14; sp.alpha -= 0.032;
+        if (sp.alpha <= 0) sparks.splice(si, 1);
+      }
+
+      var a = waypoints[seg];
+      var b = waypoints[seg + 1];
+      if (!b) {
+        drawStaticBoard(cvs, targetSlot, { x: finalX, y: g.slotY + 13 }, glowMap, sparks);
+        finishDrop(spin);
+        return;
+      }
+
+      var t = Math.min(1, (now - segStart) / segDur);
+      // Gravity-like easing with gentle bounce hop
+      var easeX = t;
+      var bounceLift = seg > 0 && seg < g.ROWS ? -Math.sin(t * Math.PI) * 10 : 0;
+      var bx = a.x + (b.x - a.x) * easeX;
+      var by = a.y + (b.y - a.y) * (t * t) + bounceLift;
+
+      drawStaticBoard(cvs, -1, { x: bx, y: by }, glowMap, sparks);
+
+      if (t >= 1) {
+        if (b.row >= 0 && b.row < g.ROWS) {
+          var pk = b.row + '_' + b.pegCol;
+          glowMap[pk] = 1;
+          playPegTick(b.row);
+          for (var sc = 0; sc < 5; sc++) {
+            var ang = rng() * Math.PI * 2;
+            var spd = 1 + rng() * 2.4;
+            sparks.push({ x: bx, y: by, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.8, r: 1.8 + rng() * 1.4, alpha: 1 });
+          }
+        }
+        seg++;
+        segStart = now;
+        segDur = seg === waypoints.length - 2 ? 290 : (200 + rng() * 55);
+      }
+      boardAnimId = requestAnimationFrame(frame);
+    }
+    boardAnimId = requestAnimationFrame(frame);
+  }
+
+  function launchConfetti() {
+    var cvs = $('smq-confetti');
+    if (!cvs) return;
+    cvs.style.display = 'block';
+    var W = window.innerWidth, H = window.innerHeight;
+    cvs.width = W; cvs.height = H;
+    var ctx = cvs.getContext('2d');
+    var colors = ['#fbbf24', '#f59e0b', '#10b981', '#fef3c7', '#f43f5e'];
+    var pieces = [];
+    for (var i = 0; i < 95; i++) {
+      pieces.push({
+        x: W / 2 + (Math.random() - 0.5) * 140,
+        y: H * 0.36,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -6 - Math.random() * 9,
+        w: 6 + Math.random() * 5,
+        h: 4 + Math.random() * 4,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.25,
+        color: colors[i % colors.length]
+      });
+    }
+    var ticks = 0;
+    function stepC() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < pieces.length; i++) {
+        var p = pieces[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.32; p.rot += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      ticks++;
+      if (ticks < 130) requestAnimationFrame(stepC);
+      else cvs.style.display = 'none';
+    }
+    requestAnimationFrame(stepC);
+  }
+
+  function finishDrop(spin) {
+    spinState.dropping = false;
+    spinState.hasPlayed = true;
+    spinState.spin = spin;
+    persistSpin();
+    updateRibbon();
+    updateBar();
+    playWinChord();
+    launchConfetti();
+    setTimeout(function () {
+      showWinModal(spin);
+      renderGameView();
+    }, 320);
+  }
+
+  function showWinModal(spin) {
+    var ov = $('smq-win-ov');
+    var sh = $('smq-win-sheet');
+    sh.textContent = '';
+    sh.appendChild(el('div', '', '\uD83C\uDF89'));
+    sh.appendChild(el('h2', '', 'Congratulations!'));
+    sh.appendChild(el('div', 'smq-winbig', 'You won ' + spin.discountPercent + '% OFF!'));
+    sh.appendChild(el('p', 'lead', 'Applied automatically to your order today.'));
+    var cr = el('div', 'smq-claimrow');
+    cr.appendChild(el('span', '', spin.claimCode));
+    var cp = el('button', '', 'Copy');
+    cp.type = 'button';
+    cp.onclick = function () { copyText(spin.claimCode, cp); };
+    cr.appendChild(cp);
+    sh.appendChild(cr);
+
+    var openBtn = el('button', 'smq-btn ok', 'Open Menu & Order');
+    openBtn.type = 'button';
+    openBtn.onclick = function () {
+      ov.className = 'smq-ov center';
+      switchView('menu');
+      window.scrollTo(0, 0);
+    };
+    sh.appendChild(openBtn);
+    ov.className = 'smq-ov center show';
+  }
+  $('smq-win-ov').onclick = function (e) { if (e.target === $('smq-win-ov')) $('smq-win-ov').className = 'smq-ov center'; };
+
+  function copyText(txt, btn) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt);
+      }
+      if (btn) {
+        var old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = old; }, 1200);
+      }
+    } catch (e) {}
+  }
+
+  // ── Menu & Cart ───────────────────────────────────────────
+  function cats() {
+    var list = menu.categories.slice();
+    if (menu.deals && menu.deals.length) list.unshift({ name: 'Deals', deals: true, items: [] });
+    return list;
+  }
+
+  function prune() {
+    var valid = {};
+    menu.categories.forEach(function (c) { c.items.forEach(function (i) { valid[itemKey(c.name, i.n, i.s)] = i.p; }); });
+    (menu.deals || []).forEach(function (d) { valid[itemKey('Deals', d.n, '')] = d.p; });
+    Object.keys(cart).forEach(function (k) {
+      if (valid[k] === undefined) delete cart[k];
+      else cart[k].price = valid[k];
+    });
+    lsSet(LS_CART, cart);
+  }
+
+  function renderMenu() {
+    if (!menu) return;
+    var tabs = $('smq-tabs'), list = $('smq-list');
+    var cs = cats();
+    if (activeCat >= cs.length) activeCat = 0;
+    tabs.textContent = '';
+    cs.forEach(function (c, i) {
+      var b = el('button', 'smq-tab' + (i === activeCat ? ' on' : ''), c.name.replace(/^Pizza - /, 'Pizza \u00B7 '));
+      b.type = 'button';
+      b.onclick = function () { activeCat = i; renderMenu(); window.scrollTo(0, 0); };
+      tabs.appendChild(b);
+    });
+    list.textContent = '';
+    var c = cs[activeCat];
+    if (c.deals) {
+      menu.deals.forEach(function (d) {
+        var card = el('div', 'smq-item deal');
+        card.appendChild(el('h3', '', d.n));
+        if (d.d) card.appendChild(el('small', '', d.d));
+        card.appendChild(itemRow('', d.p, 'Deals', d.n, ''));
+        list.appendChild(card);
+      });
+    } else {
+      var groups = {}, order = [];
+      c.items.forEach(function (i) {
+        if (!groups[i.n]) { groups[i.n] = []; order.push(i.n); }
+        groups[i.n].push(i);
+      });
+      order.forEach(function (n) {
+        var card = el('div', 'smq-item');
+        card.appendChild(el('h3', '', n));
+        if (groups[n][0].t && groups[n][0].t !== 'Regular') card.appendChild(el('small', '', groups[n][0].t));
+        groups[n].forEach(function (i) { card.appendChild(itemRow(i.s, i.p, c.name, i.n, i.s)); });
+        list.appendChild(card);
+      });
+    }
+    updateBar();
+  }
+
+  function itemRow(sizeLabel, price, cat, name, size) {
+    var r = el('div', 'smq-row');
+    var left = el('div');
+    left.appendChild(el('div', 'smq-sz', sizeLabel || 'Regular'));
+    left.appendChild(el('div', 'smq-pr', rs(price)));
+    var q = el('div', 'smq-qty');
+    var k = itemKey(cat, name, size);
+    var cur = cart[k] ? cart[k].qty : 0;
+    if (cur === 0) {
+      var add = el('button', 'add', 'Add');
+      add.type = 'button';
+      add.onclick = function () { setQty(k, cat, name, size, price, 1); };
+      q.appendChild(add);
+    } else {
+      var m = el('button', '', '\u2212'); m.type = 'button'; m.setAttribute('aria-label', 'Decrease');
+      m.onclick = function () { setQty(k, cat, name, size, price, cur - 1); };
+      var n = el('span', '', String(cur));
+      var p = el('button', '', '+'); p.type = 'button'; p.setAttribute('aria-label', 'Increase');
+      p.onclick = function () { setQty(k, cat, name, size, price, cur + 1); };
+      q.appendChild(m); q.appendChild(n); q.appendChild(p);
+    }
+    r.appendChild(left); r.appendChild(q);
+    return r;
+  }
+
+  function setQty(k, cat, name, size, price, qty) {
+    if (qty > 50) qty = 50;
+    if (qty <= 0) delete cart[k];
+    else cart[k] = { category: cat, name: name, size: size, price: price, qty: qty };
+    lsSet(LS_CART, cart);
+    if (step === 'cart' && $('smq-ov').className.indexOf('show') >= 0) openSheet();
+    else renderMenu();
+    updateBar();
+  }
+
+  function lines() { return Object.keys(cart).map(function (k) { return cart[k]; }); }
+  function subtotal() { return lines().reduce(function (s, l) { return s + l.price * l.qty; }, 0); }
+  function discountPct() { if (waiter.token) return 0; var s = activeSpin(); return s ? Number(s.discountPercent || 0) : 0; }
+  function discountAmt() { return Math.round(subtotal() * discountPct() / 100); }
+  function fee() { return (!waiter.token && orderType === 'Delivery' && menu) ? Number(menu.deliveryFee || 0) : 0; }
+  function total() { return Math.max(0, subtotal() - discountAmt()) + fee(); }
+  function count() { return lines().reduce(function (s, l) { return s + l.qty; }, 0); }
+
+  function updateBar() {
+    var n = count();
+    var show = n > 0 && menu && (menu.open || !!waiter.token);
+    $('smq-bar').className = 'smq-bar' + (show ? ' show' : '');
+    if (!show) return;
+    $('smq-bar-n').textContent = waiter.token
+      ? (n + (n === 1 ? ' item' : ' items') + ' \u00B7 Send to Cashier')
+      : (n + (n === 1 ? ' item' : ' items') + ' \u00B7 View cart');
+    var dp = discountPct();
+    var discEl = $('smq-bar-disc');
+    if (dp > 0) {
+      discEl.textContent = dp + '% OFF applied (\u2212' + rs(discountAmt()) + ')';
+      discEl.style.display = 'block';
+    } else {
+      discEl.style.display = 'none';
+    }
+    $('smq-bar-t').textContent = rs(Math.max(0, subtotal() - discountAmt()));
+  }
+
+  // ── Cart & Checkout Sheet ─────────────────────────────────
+  function openSheet() {
+    $('smq-ov').className = 'smq-ov show';
+    var s = $('smq-sheet');
+    s.textContent = '';
+    if (step === 'done') return;
+    if (waiter.token && step === 'checkout') { drawWaiterCheckout(s); return; }
+    if (step === 'cart') drawCart(s);
+    else drawCheckout(s);
+  }
+  function closeSheet() { $('smq-ov').className = 'smq-ov'; }
+  $('smq-open').onclick = function () { step = 'cart'; openSheet(); };
+  $('smq-ov').onclick = function (e) { if (e.target === $('smq-ov')) closeSheet(); };
+
+  function drawCart(s) {
+    s.appendChild(el('h2', '', 'Your cart'));
+    if (!count()) {
+      s.appendChild(el('p', '', 'Your cart is empty.'));
+      var c0 = el('button', 'smq-btn sec', 'Back to menu');
+      c0.type = 'button'; c0.onclick = closeSheet;
+      s.appendChild(c0);
+      return;
+    }
+    lines().forEach(function (l) {
+      var k = itemKey(l.category, l.name, l.size);
+      var line = el('div', 'smq-line');
+      var left = el('div');
+      left.appendChild(el('b', '', l.name + (l.size ? ' (' + l.size + ')' : '')));
+      left.appendChild(el('div', 'smq-pr', rs(l.price) + ' \u00D7 ' + l.qty + ' = ' + rs(l.price * l.qty)));
+      var q = el('div', 'smq-qty');
+      var m = el('button', '', '\u2212'); m.type = 'button';
+      m.onclick = function () { setQty(k, l.category, l.name, l.size, l.price, l.qty - 1); };
+      var p = el('button', '', '+'); p.type = 'button';
+      p.onclick = function () { setQty(k, l.category, l.name, l.size, l.price, l.qty + 1); };
+      q.appendChild(m); q.appendChild(el('span', '', String(l.qty))); q.appendChild(p);
+      line.appendChild(left); line.appendChild(q);
+      s.appendChild(line);
+    });
+
+    var subR = el('div', 'smq-tot');
+    subR.appendChild(el('span', '', 'Subtotal'));
+    subR.appendChild(el('span', '', rs(subtotal())));
+    s.appendChild(subR);
+
+    var sp = activeSpin();
+    if (sp) {
+      var dR = el('div', 'smq-tot disc');
+      dR.appendChild(el('span', '', 'Plinko discount (' + sp.discountPercent + '% \u00B7 ' + sp.claimCode + ')'));
+      dR.appendChild(el('span', '', '\u2212' + rs(discountAmt())));
+      s.appendChild(dR);
+    }
+
+    var t = el('div', 'smq-tot g');
+    t.appendChild(el('span', '', 'Estimated total'));
+    t.appendChild(el('span', '', rs(Math.max(0, subtotal() - discountAmt()))));
+    s.appendChild(t);
+
+    var minBlock = !waiter.token && !table && menu.minOrder > 0 && subtotal() < menu.minOrder;
+    if (minBlock) s.appendChild(el('div', 'smq-note', 'Minimum order is ' + rs(menu.minOrder) + '.'));
+
+    var go = el('button', 'smq-btn ok', waiter.token ? 'Send Order to Cashier \u2192' : 'Continue to Checkout');
+    go.type = 'button';
+    go.disabled = minBlock;
+    go.onclick = function () { step = 'checkout'; lastError = ''; openSheet(); };
+    s.appendChild(go);
+
+    var back = el('button', 'smq-btn sec', 'Add more items');
+    back.type = 'button'; back.onclick = closeSheet;
+    s.appendChild(back);
+  }
+
+  function drawCheckout(s) {
+    s.appendChild(el('h2', '', 'Your details'));
+    if (table) s.appendChild(el('div', 'smq-tablebadge', 'Table ' + table + ' \u00B7 Dine In'));
+
+    if (!table) {
+      var seg = el('div', 'smq-seg');
+      ['Delivery', 'Pickup'].forEach(function (t) {
+        var b = el('button', t === orderType ? 'on' : '', t === 'Delivery' ? 'Delivery' : 'Pickup');
+        b.type = 'button';
+        b.onclick = function () { saveForm(); orderType = t; openSheet(); };
+        seg.appendChild(b);
+      });
+      s.appendChild(seg);
+    }
+
+    var sp = activeSpin();
+    function field(lbl, id, type, ph, val, readOnly) {
+      s.appendChild(el('label', '', lbl));
+      var i = el(type === 'ta' ? 'textarea' : 'input');
+      i.id = id;
+      if (type !== 'ta') i.type = type;
+      i.placeholder = ph;
+      i.value = val || '';
+      if (readOnly) i.readOnly = true;
+      if (id === 'smq-phone') i.setAttribute('inputmode', 'tel');
+      i.maxLength = id === 'smq-addr' ? 250 : (id === 'smq-notes' ? 300 : 60);
+      s.appendChild(i);
+      return i;
+    }
+
+    field(table ? 'Your name (optional)' : 'Your name *', 'smq-name', 'text', 'e.g. Ali Khan', form.name, false);
+    field(
+      sp ? 'Phone number (linked to discount)' : (table ? 'Phone number (optional)' : 'Phone number *'),
+      'smq-phone', 'tel', '03XX XXXXXXX', sp && sp.phone ? sp.phone : form.phone, !!sp
+    );
+    if (!table && orderType === 'Delivery') field('Delivery address *', 'smq-addr', 'ta', 'House / street / area / landmark', form.address, false);
+    field('Special instructions (optional)', 'smq-notes', 'ta', 'e.g. less spicy, no onions', form.notes, false);
+
+    var hp = el('input', 'smq-hp');
+    hp.id = 'smq-web'; hp.type = 'text'; hp.tabIndex = -1;
+    hp.setAttribute('autocomplete', 'off'); hp.setAttribute('aria-hidden', 'true');
+    s.appendChild(hp);
+
+    var h2 = el('h2', '', 'Order summary');
+    h2.style.marginTop = '16px';
+    s.appendChild(h2);
+
+    lines().forEach(function (l) {
+      var line = el('div', 'smq-line');
+      line.appendChild(el('span', '', l.qty + ' \u00D7 ' + l.name + (l.size ? ' (' + l.size + ')' : '')));
+      line.appendChild(el('b', '', rs(l.price * l.qty)));
+      s.appendChild(line);
+    });
+
+    var a = el('div', 'smq-tot');
+    a.appendChild(el('span', '', 'Subtotal'));
+    a.appendChild(el('span', '', rs(subtotal())));
+    s.appendChild(a);
+
+    if (sp) {
+      var dc = el('div', 'smq-tot disc');
+      dc.appendChild(el('span', '', 'Plinko discount (' + sp.discountPercent + '% \u00B7 ' + sp.claimCode + ')'));
+      dc.appendChild(el('span', '', '\u2212' + rs(discountAmt())));
+      s.appendChild(dc);
+    }
+
+    if (fee() > 0) {
+      var df = el('div', 'smq-tot');
+      df.appendChild(el('span', '', 'Delivery charge'));
+      df.appendChild(el('span', '', rs(fee())));
+      s.appendChild(df);
+    }
+
+    var g = el('div', 'smq-tot g');
+    g.appendChild(el('span', '', 'Final payable'));
+    g.appendChild(el('span', '', rs(total())));
+    s.appendChild(g);
+
+    s.appendChild(el('div', 'smq-note', table
+      ? 'Payment is made at the table / counter. Your order will be prepared after the restaurant confirms it.'
+      : 'Payment is made on ' + (orderType === 'Delivery' ? 'delivery' : 'pickup') + '. Your order will be prepared after confirmation.'));
+
+    var err = el('div', 'smq-err' + (lastError ? ' show' : ''), lastError);
+    err.id = 'smq-err';
+    s.appendChild(err);
+
+    var sub = el('button', 'smq-btn ok', 'Place order \u00B7 ' + rs(total()));
+    sub.type = 'button'; sub.id = 'smq-submit'; sub.disabled = busy;
+    sub.onclick = submit;
+    s.appendChild(sub);
+
+    var back = el('button', 'smq-btn sec', '\u2190 Back to cart');
+    back.type = 'button';
+    back.onclick = function () { saveForm(); step = 'cart'; openSheet(); };
+    s.appendChild(back);
+  }
+
+  function saveForm() {
+    var g = function (id) { var e = $(id); return e ? e.value : null; };
+    if (g('smq-name') !== null) form.name = g('smq-name');
+    if (g('smq-phone') !== null) form.phone = g('smq-phone');
+    if (g('smq-addr') !== null) form.address = g('smq-addr');
+    if (g('smq-notes') !== null) form.notes = g('smq-notes');
+    lsSet(LS_FORM, { name: form.name, phone: form.phone, address: form.address });
+  }
+
+  function showErr(m) {
+    lastError = m;
+    var e = $('smq-err');
+    if (e) { e.textContent = m; e.className = 'smq-err show'; }
+  }
+
+  function submit() {
+    if (busy) return;
+    saveForm();
+    var sp = activeSpin();
+    var name = form.name.trim();
+    var phone = (sp && sp.phone ? sp.phone : form.phone).replace(/[^0-9+]/g, '');
+    var addr = form.address.trim();
+
+    if (!table && name.length < 2) return showErr('Please enter your name.');
+    if (table && name && name.length < 2) return showErr('Please enter a valid name or leave it empty.');
+    if ((!table || phone || sp) && normalizePhoneLocal(phone).length < 10) return showErr('Please enter a valid phone number.');
+    if (!table && orderType === 'Delivery' && addr.length < 6) return showErr('Please enter your full delivery address.');
+    if (!count()) return showErr('Your cart is empty.');
+
+    busy = true;
+    lastError = '';
+    var btn = $('smq-submit');
+    if (btn) { btn.disabled = true; btn.textContent = 'Placing order\u2026'; }
+
+    var token = lsGet(LS_TOKEN, null);
+    if (!token) { token = randId('w'); lsSet(LS_TOKEN, token); }
+    var hp = $('smq-web');
+
+    var payload = {
+      action: 'onlineOrderCreate',
+      token: token,
+      name: name,
+      phone: phone,
+      orderType: table ? 'Dine In' : orderType,
+      table: table,
+      address: (!table && orderType === 'Delivery') ? addr : '',
+      notes: form.notes.trim(),
+      claimCode: sp ? sp.claimCode : '',
+      clientTotal: total(),
+      website: hp ? hp.value : '',
+      items: lines().map(function (l) { return { category: l.category, name: l.name, size: l.size, qty: l.qty }; })
+    };
+
+    postApi(payload)
+      .then(function (res) {
+        busy = false;
+        if (res && res.ok) { done(res); return; }
+        var e = (res && res.error) || '';
+        if (e === 'invalid_claim_code') {
+          lsDel(LS_TOKEN);
+          if (spinState.spin) {
+            spinState.spin.isRedeemed = true;
+            persistSpin();
+          }
+          updateRibbon();
+          updateBar();
+          showBanner((res && res.message) || 'Your discount code could not be applied.', true);
+          step = 'checkout';
+          lastError = (res && res.message) || 'Discount code could not be applied. You can place the order without it.';
+          openSheet();
+          return;
+        }
+        if (e === 'price_changed' || e === 'item_unavailable') {
+          lsDel(LS_TOKEN);
+          showBanner((res && res.message) || 'The menu was updated. Please review your cart.', true);
+          load(true);
+          step = 'cart';
+          setTimeout(openSheet, 500);
+          return;
+        }
+        if (e === 'closed') {
+          lsDel(LS_TOKEN);
+          closeSheet();
+          load(true);
+          return;
+        }
+        showErr((res && res.message) || 'Could not place the order. Please try again.');
+        if (btn) { btn.disabled = false; btn.textContent = 'Place order \u00B7 ' + rs(total()); }
+      })
+      .catch(function () {
+        busy = false;
+        showErr('Network problem. Your order was NOT lost \u2014 tap "Place order" again (no duplicate will be created).');
+        var b = $('smq-submit');
+        if (b) { b.disabled = false; b.textContent = 'Place order \u00B7 ' + rs(total()); }
+      });
+  }
+
+  function done(res) {
+    lsDel(LS_TOKEN);
+    cart = {};
+    lsDel(LS_CART);
+    form.notes = '';
+    if (res.claimCode && spinState.spin && spinState.spin.claimCode === res.claimCode) {
+      spinState.spin.isRedeemed = true;
+      spinState.spin.orderId = res.orderId || '';
+      persistSpin();
+    }
+    showBanner('');
+    step = 'done';
+    updateRibbon();
+    updateBar();
+    renderMenu();
+
+    $('smq-ov').className = 'smq-ov show';
+    var s = $('smq-sheet');
+    s.textContent = '';
+    var d = el('div', 'smq-done');
+    d.appendChild(el('div', 'ic', '\u2705'));
+    d.appendChild(el('h2', '', 'Order received!'));
+    d.appendChild(el('div', 'id', res.orderId));
+    if (res.discountAmount && Number(res.discountAmount) > 0) {
+      d.appendChild(el('p', '', 'Plinko discount applied: ' + res.discountPercent + '% (\u2212' + rs(res.discountAmount) + ')'));
+    }
+    d.appendChild(el('p', '', 'Final Total: ' + rs(res.total) + ' \u00B7 ' + (table ? ('Table ' + table + ' \u00B7 Pay at table / counter') : ('Payment on ' + (orderType === 'Delivery' ? 'delivery' : 'pickup')))));
+    d.appendChild(el('div', 'smq-note', table
+      ? 'Your order is awaiting confirmation. Once confirmed, our waiter will bring it to Table ' + table + '.'
+      : 'Your order is awaiting confirmation from the restaurant. Please keep your phone nearby and save your Order ID.'));
+    var again = el('button', 'smq-btn ok', 'Back to Menu');
+    again.type = 'button';
+    again.onclick = function () { step = 'cart'; closeSheet(); switchView('menu'); };
+    d.appendChild(again);
+    s.appendChild(d);
+  }
+
+  // ── Waiter Login, Mode UI, Checkout & My Orders ──────────
+  function updateWaiterUI() {
+    var btn = $('smq-waiter-btn');
+    var bar = $('smq-wbar');
+    if (waiter.token && waiter.info) {
+      btn.textContent = '\uD83D\uDC68\u200D\uD83C\uDF73 ' + waiter.info.name;
+      btn.className = 'smq-wbtn on';
+      $('smq-wbar-name').textContent = 'Waiter: ' + waiter.info.name;
+      bar.className = 'smq-wbar show';
+      $('smq-closed').style.display = 'none';
+      $('smq-nav').style.display = 'none';
+      if (menu) { switchView('menu'); renderMenu(); }
+    } else {
+      btn.textContent = '\uD83D\uDC68\u200D\uD83C\uDF73 Waiter Login';
+      btn.className = 'smq-wbtn';
+      bar.className = 'smq-wbar';
+      if (menu) {
+        if (!menu.open) {
+          $('smq-closed').style.display = 'block';
+          $('smq-nav').style.display = 'none';
+          $('smq-menu-view').style.display = 'none';
+        } else {
+          $('smq-closed').style.display = 'none';
+          $('smq-nav').style.display = 'grid';
+        }
+      }
+    }
+    updateRibbon();
+    updateBar();
+  }
+
+  function openWaiterLogin() {
+    if (waiter.token) { openWaiterOrders(); return; }
+    $('smq-ov').className = 'smq-ov show';
+    var s = $('smq-sheet');
+    s.textContent = '';
+    s.appendChild(el('h2', '', 'Waiter Login'));
+    s.appendChild(el('p', '', 'Apna username aur PIN enter karein (Admin Dashboard \u2192 Waiter Accounts se account banwayein).'));
+
+    s.appendChild(el('label', '', 'Username'));
+    var uInp = el('input');
+    uInp.type = 'text'; uInp.id = 'smq-w-user'; uInp.placeholder = 'e.g. bilal1';
+    uInp.setAttribute('autocapitalize', 'none'); uInp.setAttribute('autocomplete', 'username');
+    s.appendChild(uInp);
+
+    s.appendChild(el('label', '', 'PIN / Password'));
+    var pInp = el('input');
+    pInp.type = 'password'; pInp.id = 'smq-w-pin'; pInp.placeholder = 'Enter your PIN';
+    pInp.setAttribute('autocomplete', 'current-password');
+    s.appendChild(pInp);
+
+    var err = el('div', 'smq-err', '');
+    err.id = 'smq-w-err';
+    s.appendChild(err);
+
+    var go = el('button', 'smq-btn ok', 'Login & Open Menu');
+    go.type = 'button';
+    function doLogin() {
+      var u = uInp.value.trim();
+      var p = pInp.value.trim();
+      if (!u || !p) { err.textContent = 'Username aur PIN dono likhein.'; err.className = 'smq-err show'; return; }
+      err.className = 'smq-err';
+      go.disabled = true; go.textContent = 'Checking\u2026';
+      postApi({ action: 'waiterLogin', username: u, pin: p })
+        .then(function (res) {
+          go.disabled = false; go.textContent = 'Login & Open Menu';
+          if (!res || !res.ok || !res.token) {
+            err.textContent = (res && res.message) || 'Login fail hua. Username/PIN check karein.';
+            err.className = 'smq-err show';
+            return;
+          }
+          waiter.token = res.token;
+          waiter.info = res.waiter;
+          waiter.table = table || '';
+          waiter.orderType = 'Dine In';
+          closeSheet();
+          updateWaiterUI();
+          if (!menu) load(true);
+        })
+        .catch(function () {
+          go.disabled = false; go.textContent = 'Login & Open Menu';
+          err.textContent = 'Network error. Dobara try karein.';
+          err.className = 'smq-err show';
+        });
+    }
+    go.onclick = doLogin;
+    pInp.addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
+    s.appendChild(go);
+
+    var c = el('button', 'smq-btn sec', 'Cancel');
+    c.type = 'button'; c.onclick = closeSheet;
+    s.appendChild(c);
+    setTimeout(function () { uInp.focus(); }, 80);
+  }
+
+  function logoutWaiter() {
+    waiter.token = '';
+    waiter.info = null;
+    waiter.pendingClientToken = '';
+    updateWaiterUI();
+  }
+
+  function drawWaiterCheckout(s) {
+    s.appendChild(el('h2', '', 'Send Order to Cashier'));
+    s.appendChild(el('div', 'smq-tablebadge', 'Waiter: ' + (waiter.info ? waiter.info.name : 'Waiter')));
+
+    var seg = el('div', 'smq-seg');
+    ['Dine In', 'Take Away'].forEach(function (t) {
+      var b = el('button', t === waiter.orderType ? 'on' : '', t);
+      b.type = 'button';
+      b.onclick = function () { waiter.orderType = t; openSheet(); };
+      seg.appendChild(b);
+    });
+    s.appendChild(seg);
+
+    if (waiter.orderType === 'Dine In') {
+      s.appendChild(el('label', '', 'Table Number *'));
+      var tInp = el('input');
+      tInp.type = 'text'; tInp.id = 'smq-w-table'; tInp.placeholder = 'e.g. 5 or T-2';
+      tInp.maxLength = 16; tInp.value = waiter.table || table || '';
+      tInp.oninput = function () { waiter.table = tInp.value; };
+      s.appendChild(tInp);
+    }
+
+    s.appendChild(el('label', '', 'Customer Name (optional)'));
+    var cInp = el('input');
+    cInp.type = 'text'; cInp.id = 'smq-w-cust'; cInp.placeholder = 'Optional';
+    cInp.maxLength = 60; cInp.value = waiter.customer || '';
+    cInp.oninput = function () { waiter.customer = cInp.value; };
+    s.appendChild(cInp);
+
+    s.appendChild(el('label', '', 'Kitchen / Special Note (optional)'));
+    var nInp = el('textarea');
+    nInp.id = 'smq-w-notes'; nInp.placeholder = 'e.g. less spicy, extra ketchup';
+    nInp.maxLength = 300; nInp.value = waiter.notes || '';
+    nInp.oninput = function () { waiter.notes = nInp.value; };
+    s.appendChild(nInp);
+
+    var h2 = el('h2', '', 'Order Summary');
+    h2.style.marginTop = '14px';
+    s.appendChild(h2);
+    lines().forEach(function (l) {
+      var line = el('div', 'smq-line');
+      line.appendChild(el('span', '', l.qty + ' \u00D7 ' + l.name + (l.size ? ' (' + l.size + ')' : '')));
+      line.appendChild(el('b', '', rs(l.price * l.qty)));
+      s.appendChild(line);
+    });
+    var gt = el('div', 'smq-tot g');
+    gt.appendChild(el('span', '', 'Total Bill'));
+    gt.appendChild(el('span', '', rs(subtotal())));
+    s.appendChild(gt);
+
+    var err = el('div', 'smq-err' + (lastError ? ' show' : ''), lastError);
+    err.id = 'smq-err';
+    s.appendChild(err);
+
+    var sub = el('button', 'smq-btn ok', 'Send to Cashier \u00B7 ' + rs(subtotal()));
+    sub.type = 'button'; sub.disabled = busy;
+    sub.onclick = function () {
+      if (busy) return;
+      if (waiter.orderType === 'Dine In' && !String(waiter.table || '').trim()) {
+        showErr('Dine In ke liye Table Number likhein.'); return;
+      }
+      if (!count()) { showErr('Cart khali hai.'); return; }
+      busy = true; lastError = '';
+      sub.disabled = true; sub.textContent = 'Sending to Cashier\u2026';
+      if (!waiter.pendingClientToken) waiter.pendingClientToken = randId('wo_');
+      postApi({
+        action: 'waiterOrderCreate',
+        waiterToken: waiter.token,
+        clientToken: waiter.pendingClientToken,
+        orderType: waiter.orderType,
+        table: waiter.orderType === 'Dine In' ? String(waiter.table || '').trim() : '',
+        customer: String(waiter.customer || '').trim(),
+        notes: String(waiter.notes || '').trim(),
+        items: lines().map(function (l) { return { category: l.category, name: l.name, size: l.size, qty: l.qty }; })
+      }).then(function (res) {
+        busy = false;
+        if (res && res.ok) {
+          waiter.pendingClientToken = '';
+          waiter.customer = '';
+          waiter.notes = '';
+          cart = {}; lsDel(LS_CART);
+          step = 'done';
+          updateBar(); renderMenu();
+          var box = $('smq-sheet');
+          box.textContent = '';
+          var d = el('div', 'smq-done');
+          d.appendChild(el('div', 'ic', '\u2705'));
+          d.appendChild(el('h2', '', 'Order Sent to Cashier!'));
+          d.appendChild(el('div', 'id', res.orderId));
+          d.appendChild(el('p', '', (res.orderType === 'Dine In' ? ('Table ' + res.table) : 'Take Away') + ' \u00B7 ' + rs(res.total)));
+          d.appendChild(el('div', 'smq-note', 'Cashier aapka order confirm karke parchi print karega.'));
+          var b1 = el('button', 'smq-btn ok', 'Take Next Order');
+          b1.type = 'button'; b1.onclick = function () { step = 'cart'; closeSheet(); };
+          d.appendChild(b1);
+          var b2 = el('button', 'smq-btn sec', 'View My Orders');
+          b2.type = 'button'; b2.onclick = openWaiterOrders;
+          d.appendChild(b2);
+          box.appendChild(d);
+          return;
+        }
+        if (res && res.error === 'waiter_unauthorized') {
+          logoutWaiter();
+          openWaiterLogin();
+          return;
+        }
+        showErr((res && res.message) || 'Order send nahi hua. Dobara try karein.');
+        sub.disabled = false; sub.textContent = 'Send to Cashier \u00B7 ' + rs(subtotal());
+      }).catch(function () {
+        busy = false;
+        showErr('Network problem. Dobara tap karein (duplicate order nahi banega).');
+        sub.disabled = false; sub.textContent = 'Send to Cashier \u00B7 ' + rs(subtotal());
+      });
+    };
+    s.appendChild(sub);
+
+    var back = el('button', 'smq-btn sec', '\u2190 Back to Cart');
+    back.type = 'button'; back.onclick = function () { step = 'cart'; openSheet(); };
+    s.appendChild(back);
+  }
+
+  function openWaiterOrders() {
+    if (!waiter.token) { openWaiterLogin(); return; }
+    $('smq-ov').className = 'smq-ov show';
+    var s = $('smq-sheet');
+    s.textContent = '';
+    s.appendChild(el('h2', '', 'My Sent Orders'));
+    var list = el('div', '', 'Loading\u2026');
+    s.appendChild(list);
+    var c = el('button', 'smq-btn sec', 'Close');
+    c.type = 'button'; c.onclick = closeSheet;
+    s.appendChild(c);
+
+    postApi({ action: 'waiterMyOrders', waiterToken: waiter.token })
+      .then(function (res) {
+        if (!res || !res.ok) {
+          if (res && res.error === 'waiter_unauthorized') { logoutWaiter(); openWaiterLogin(); return; }
+          list.textContent = (res && res.message) || 'Load nahi hua.';
+          return;
+        }
+        list.textContent = '';
+        var arr = res.orders || [];
+        if (!arr.length) { list.appendChild(el('p', '', 'Aaj abhi koi order send nahi kiya.')); return; }
+        arr.forEach(function (o) {
+          var card = el('div', 'smq-wo-card');
+          var top = el('div', 'smq-wo-top');
+          top.appendChild(el('b', '', (o.orderType === 'Dine In' ? ('Table ' + o.table) : 'Take Away') + ' \u00B7 ' + o.id));
+          var st = String(o.status || 'Pending').toLowerCase();
+          top.appendChild(el('span', 'smq-wo-st ' + st, o.status || 'Pending'));
+          card.appendChild(top);
+          var summary = (o.items || []).map(function (it) { return (it.qty || 1) + '\u00D7 ' + it.name; }).join(', ');
+          card.appendChild(el('div', '', summary));
+          var bot = el('div', 'smq-wo-top');
+          bot.style.marginTop = '4px';
+          bot.appendChild(el('span', '', rs(o.total)));
+          if (o.posOrderId) bot.appendChild(el('span', '', 'POS #' + o.posOrderId));
+          card.appendChild(bot);
+          list.appendChild(card);
+        });
+      })
+      .catch(function () { list.textContent = 'Network error.'; });
+  }
+
+  $('smq-waiter-btn').onclick = openWaiterLogin;
+  $('smq-wbar-orders').onclick = openWaiterOrders;
+  $('smq-wbar-logout').onclick = logoutWaiter;
+
+  // ── Boot ──────────────────────────────────────────────────
+  table = detectTable();
+  if (table) orderType = 'Dine In';
+  cart = lsGet(LS_CART, {}) || {};
+  var f = lsGet(LS_FORM, null);
+  if (f) {
+    form.name = f.name || '';
+    form.phone = f.phone || '';
+    form.address = f.address || '';
+  }
+  loadCachedSpin();
+  updateMuteBtn();
+  load(false);
+})();
+//]]>
+</script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>SM Food's — Staff / Operations</title>
+<meta name="theme-color" content="#5a2e1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SM Foods">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-dashboard-role="staff">
+
+<!-- LOGIN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-box">
+    <div class="login-icon"><i class="fas fa-pizza-slice"></i></div>
+    <h1>SM Food's</h1>
+    <p class="login-subtitle">Secure Staff / Operations Dashboard</p>
+    <input type="text" id="loginOperatorName" placeholder="Your name (for activity log)" autocomplete="off" style="margin-bottom:10px;">
+    <input type="password" id="loginPassword" placeholder="Enter Password" autocomplete="current-password">
+    <button class="btn btn-primary" id="loginBtn" onclick="doLogin()">
+      <i class="fas fa-sign-in-alt"></i> Login
+    </button>
+    <p class="hint">Staff dashboard password required · Default: 1234</p>
+  </div>
+</div>
+
+<!-- APP ROOT -->
+<div class="app" id="appRoot" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <i class="fas fa-pizza-slice"></i>
+        <span>SM Food's</span>
+      </div>
+      <button class="sidebar-toggle" title="Collapse / Expand">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">Point of Sale</div>
+      <button class="nav-item" data-page="pagePending" data-tooltip="Pending Orders">
+        <i class="fas fa-clock"></i><span class="nav-label">Pending Orders</span>
+      </button>
+      <button class="nav-item" data-page="pageOrders" data-tooltip="All Orders">
+        <i class="fas fa-receipt"></i><span class="nav-label">All Orders</span>
+      </button>
+
+      <div class="nav-section">Operations</div>
+      <button class="nav-item" data-page="pageTables" data-tooltip="Tables">
+        <i class="fas fa-chair"></i><span class="nav-label">Tables</span>
+      </button>
+      <button class="nav-item" data-page="pageKDS" data-tooltip="Kitchen (KDS)">
+        <i class="fas fa-fire-burner"></i><span class="nav-label">Kitchen (KDS)</span>
+      </button>
+      <button class="nav-item" data-page="pageDelivery" data-tooltip="Delivery">
+        <i class="fas fa-motorcycle"></i><span class="nav-label">Delivery</span>
+      </button>
+
+      <div class="nav-section" style="margin-top:14px;color:#f39c12;"><i class="fas fa-shuffle"></i> Switch Dashboard</div>
+      <a href="/admin.html" class="nav-item" style="text-decoration:none;display:flex;align-items:center;">
+        <i class="fas fa-shield-alt" style="color:#e67e22;"></i><span class="nav-label">Admin / Boss ↗</span>
+      </a>
+      <a href="/cashier.html" class="nav-item" style="text-decoration:none;display:flex;align-items:center;">
+        <i class="fas fa-cash-register" style="color:#2ecc71;"></i><span class="nav-label">Cashier POS ↗</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="folder-status" id="folderStatusMini">
+        <i class="fas fa-times-circle"></i> No folder
+      </div>
+      <div class="shift-status-mini no-shift" id="shiftStatusMini">
+        <i class="fas fa-clock"></i> <span id="currentShiftLabel">No Shift</span>
+      </div>
+      <button class="logout-btn" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <button class="menu-btn"><i class="fas fa-bars"></i></button>
+      <div class="topbar-brand"><i class="fas fa-pizza-slice"></i> SM Food's <span class="dashboard-role-badge">Staff / Operations</span></div>
+      <div style="display:flex;align-items:center;gap:6px;margin-left:12px;">
+        <a href="/admin.html" class="btn btn-sm btn-outline" style="text-decoration:none;font-size:11px;padding:3px 8px;border-radius:6px;" title="Switch to Admin Dashboard">
+          <i class="fas fa-shield-alt"></i> Admin
+        </a>
+        <a href="/cashier.html" class="btn btn-sm btn-outline" style="text-decoration:none;font-size:11px;padding:3px 8px;border-radius:6px;" title="Switch to Cashier POS">
+          <i class="fas fa-cash-register"></i> Cashier
+        </a>
+      </div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:10px;">
+        <button type="button" class="btn btn-warning btn-sm pwa-install-btn" onclick="window.SM_PWA.promptInstall()" style="display:none;align-items:center;gap:6px;font-size:12px;padding:4px 10px;">
+          <i class="fas fa-download"></i> Install App
+        </button>
+        <span id="sheetsHeaderBadge" class="badge"><i class="fab fa-google"></i> Sheets: Offline</span>
+        <span id="currentDateTimeMobile" class="text-muted fs-xs"></span>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- PENDING -->
+      <div id="pagePending" class="page active">
+        <div class="page-header">
+          <h1><i class="fas fa-clock"></i> Pending Orders</h1>
+          <div class="actions">
+            <select id="pendingShiftFilter" onchange="renderPendingOrders()" style="max-width:200px;">
+              <option value="current">Current Shift Only</option>
+              <option value="all">All Shifts</option>
+            </select>
+            <button class="btn btn-outline btn-sm" onclick="renderPendingOrders()">
+              <i class="fas fa-sync"></i> Refresh
+            </button>
+          </div>
+        </div>
+        <div class="info-banner warn">
+          <i class="fas fa-info-circle"></i>
+          Pending orders list.
+        </div>
+        <div id="pendingOrdersList"></div>
+      </div>
+
+      <!-- ALL ORDERS -->
+      <div id="pageOrders" class="page">
+        <div class="page-header">
+          <h1><i class="fas fa-receipt"></i> All Orders</h1>
+          <div class="actions">
+            <input id="orderSearch" placeholder="Search..." style="max-width:280px;" oninput="renderOrdersList()">
+            <select id="orderFilterStatus" onchange="renderOrdersList()" style="max-width:150px;">
+              <option value="all">All Status</option>
+              <option value="paid">Paid</option>
+              <option value="pending">Pending</option>
+            </select>
+            <select id="orderFilterShift" onchange="renderOrdersList()" style="max-width:180px;">
+              <option value="current">Current Shift</option>
+              <option value="all">All Shifts</option>
+            </select>
+          </div>
+        </div>
+        <div id="ordersList"></div>
+      </div>
+
+      <!-- TABLES -->
+      <div id="pageTables" class="page">
+        <div class="page-header">
+          <h1><i class="fas fa-chair"></i> Tables</h1>
+          <div class="actions">
+            <button class="btn btn-primary" onclick="openAddTableModal()">
+              <i class="fas fa-plus"></i> Add Table
+            </button>
+          </div>
+        </div>
+        <div class="stat-grid" id="tableStats"></div>
+        <div class="card">
+          <h3><i class="fas fa-th"></i> Table Layout</h3>
+          <div class="table-grid" id="tablesGrid"></div>
+        </div>
+      </div>
+
+      <!-- KDS -->
+      <div id="pageKDS" class="page">
+        <div class="page-header">
+          <h1><i class="fas fa-fire-burner"></i> Kitchen Display</h1>
+          <div class="actions">
+            <select id="kdsFilter" onchange="renderKDS()" style="max-width:180px;">
+              <option value="active">Active Orders</option>
+              <option value="pending">Pending Only</option>
+              <option value="preparing">Preparing</option>
+              <option value="ready">Ready</option>
+              <option value="all">All Today</option>
+            </select>
+            <button class="btn btn-warning" id="soundToggle" onclick="toggleSound()">
+              <i class="fas fa-volume-up"></i> Sound ON
+            </button>
+          </div>
+        </div>
+        <div class="stat-grid" id="kdsStats"></div>
+        <div class="kds-board" id="kdsBoard"></div>
+      </div>
+
+      <!-- DELIVERY -->
+      <div id="pageDelivery" class="page">
+        <div class="page-header">
+          <h1><i class="fas fa-motorcycle"></i> Delivery Tracking</h1>
+          <div class="actions">
+            <select id="delFilter" onchange="renderDelivery()" style="max-width:180px;">
+              <option value="active">Active Deliveries</option>
+              <option value="pending">Pending</option>
+              <option value="delivered">Delivered</option>
+              <option value="failed">Failed</option>
+              <option value="all">All Today</option>
+            </select>
+          </div>
+        </div>
+        <div class="stat-grid" id="delStats"></div>
+        <div class="card">
+          <h3><i class="fas fa-list"></i> Deliveries</h3>
+          <div id="deliveryList"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- CANCEL / REFUND ORDER MODAL -->
+<div id="cancelOrderModal" class="modal">
+  <div class="modal-box">
+    <h3><i class="fas fa-ban text-danger"></i> Cancel / Refund Order</h3>
+    <input type="hidden" id="cancelOrderId">
+    <p class="text-muted mb-12">Order: <b id="cancelOrderDisplay"></b></p>
+    <div id="cancelRefundNotice" class="badge badge-warning mb-12" style="display:none;padding:8px 12px;font-size:0.85rem;width:100%;text-align:left;border-radius:8px;">
+      <i class="fas fa-exclamation-triangle"></i> Customer has paid Rs. <span id="cancelPaidAmount">0</span>. This will record a refund and restore inventory.
+    </div>
+    <div class="mb-12">
+      <label>Reason for Cancellation / Refund <span class="text-danger">*</span></label>
+      <select id="cancelReasonPreset" onchange="document.getElementById('cancelReasonInput').value = this.value" class="mb-8" style="width:100%;padding:8px;border-radius:6px;border:1px solid var(--border);">
+        <option value="Customer cancelled / Changed mind">Customer cancelled / Changed mind</option>
+        <option value="Wrong item ordered / Mistake">Wrong item ordered / Mistake</option>
+        <option value="Kitchen delay / Long wait time">Kitchen delay / Long wait time</option>
+        <option value="Item out of stock">Item out of stock</option>
+        <option value="Payment issue / Declined">Payment issue / Declined</option>
+        <option value="Custom">Custom reason (type below)</option>
+      </select>
+      <input type="text" id="cancelReasonInput" placeholder="Reason for cancellation..." value="Customer cancelled / Changed mind" style="width:100%;padding:8px;border-radius:6px;border:1px solid var(--border);">
+    </div>
+    <div id="cancelAdminAuthRow" style="display:none;" class="mb-12">
+      <label>Admin Password Required (Refund Authorization)</label>
+      <input type="password" id="cancelAdminPassword" placeholder="Enter Admin Password (default: 1234)" style="width:100%;padding:8px;border-radius:6px;border:1px solid var(--border);">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('cancelOrderModal')">Keep Order</button>
+      <button class="btn btn-danger" id="btnConfirmCancel" onclick="executeCancelOrder()"><i class="fas fa-ban"></i> Confirm Cancellation</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE ORDER PERMANENTLY MODAL -->
+<div id="deleteOrderModal" class="modal">
+  <div class="modal-box">
+    <h3><i class="fas fa-trash-alt text-danger"></i> Delete Order Permanently</h3>
+    <input type="hidden" id="deleteOrderId">
+    <p class="text-muted mb-12">Order: <b id="deleteOrderDisplay"></b></p>
+    <div class="badge badge-danger mb-12" style="padding:8px 12px;font-size:0.85rem;width:100%;text-align:left;border-radius:8px;">
+      <i class="fas fa-exclamation-circle"></i> <b>Permanent action:</b> Order will be removed from active orders and archived in Deleted Orders history. Inventory will be returned.
+    </div>
+    <div class="mb-12">
+      <label>Reason for Deletion <span class="text-danger">*</span></label>
+      <select id="deleteReasonPreset" onchange="document.getElementById('deleteReasonInput').value = this.value" class="mb-8" style="width:100%;padding:8px;border-radius:6px;border:1px solid var(--border);">
+        <option value="Customer cancelled / Order mistake">Customer cancelled / Order mistake</option>
+        <option value="Test / Duplicate order">Test / Duplicate order</option>
+        <option value="Kitchen punch mistake">Kitchen punch mistake</option>
+        <option value="Cashier entry correction">Cashier entry correction</option>
+        <option value="Custom">Custom reason (type below)</option>
+      </select>
+      <input type="text" id="deleteReasonInput" placeholder="Reason for deletion..." value="Customer cancelled / Order mistake" style="width:100%;padding:8px;border-radius:6px;border:1px solid var(--border);">
+    </div>
+    <div id="deleteAdminAuthRow" style="display:none;" class="mb-12">
+      <label>Admin Password Required</label>
+      <input type="password" id="deleteAdminPassword" placeholder="Enter Admin Password (default: 1234)" style="width:100%;padding:8px;border-radius:6px;border:1px solid var(--border);">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('deleteOrderModal')">Cancel</button>
+      <button class="btn btn-danger" id="btnConfirmDelete" onclick="executeDeleteOrder()"><i class="fas fa-trash"></i> Delete Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER DETAIL -->
+<div id="orderDetailModal" class="modal">
+  <div class="modal-box">
+    <h3><i class="fas fa-receipt"></i> Order Details</h3>
+    <div id="orderDetailContent"></div>
+    <div class="modal-actions" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div class="flex gap-4">
+        <button class="btn btn-danger btn-sm" id="btnDetailCancel" onclick="openCancelOrderModal(document.getElementById('orderDetailModal').dataset.orderId)"><i class="fas fa-ban"></i> Cancel / Refund</button>
+        <button class="btn btn-outline btn-sm" id="btnDetailDelete" onclick="openDeleteOrderModal(document.getElementById('orderDetailModal').dataset.orderId)"><i class="fas fa-trash"></i> Delete</button>
+      </div>
+      <div class="flex gap-4">
+        <button class="btn btn-outline" onclick="closeModal('orderDetailModal')">Close</button>
+        <button class="btn btn-primary" onclick="printCurrentOrderDetail()"><i class="fas fa-print"></i> Print</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>window.SM_ROLE='staff';window.SM_DASHBOARD_TITLE='Staff / Operations';</script>
+<script src="desktop-storage.js"></script>
+<script src="menu-data.js"></script>
+<script src="calc.js"></script>
+<script src="secure-sync.js"></script>
+<script src="app.js"></script>
+<script src="app-part2.js"></script>
+<script src="dashboard-security.js"></script>
+<script src="pos-extras.js"></script>
+<script type="module" src="/src/pwaManager.ts"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const overlay = document.getElementById('sidebarOverlay');
+  const sidebar = document.getElementById('sidebar');
+
+  if(overlay){
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('mobile-open');
+      overlay.classList.remove('active');
+    });
+  }
+
+  const menuBtn = document.querySelector('.menu-btn');
+  if(menuBtn){
+    menuBtn.addEventListener('click', () => {
+      setTimeout(() => {
+        if(sidebar.classList.contains('mobile-open')){
+          overlay.classList.add('active');
+        } else {
+          overlay.classList.remove('active');
+        }
+      }, 20);
+    });
+  }
+
+  document.querySelectorAll('.nav-item[data-page]').forEach(item => {
+    item.addEventListener('click', () => {
+      if(window.innerWidth <= 768){
+        sidebar.classList.remove('mobile-open');
+        overlay.classList.remove('active');
+      }
+    });
+  });
+
+  const dtMobile = document.getElementById('currentDateTimeMobile');
+  if(dtMobile){
+    const updateMobileTime = () => { dtMobile.textContent = new Date().toLocaleTimeString(); };
+    updateMobileTime();
+    setInterval(updateMobileTime, 30000);
+  }
+
+  console.log('%c🍕 SM Food\'s POS — staff.html ready', 'color:#e67e22;font-size:14px;font-weight:bold;');
+});
+</script>
+
+</body>
+</html>

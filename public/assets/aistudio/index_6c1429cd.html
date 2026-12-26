@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SM Food's POS</title>
+    <meta name="description" content="Restaurant point-of-sale app with Admin, Cashier, and Staff dashboards, offline storage, WhatsApp alerts, and AI Assistant." />
+    <meta property="og:title" content="SM Food's POS" />
+    <meta property="og:description" content="Restaurant point-of-sale app with Admin, Cashier, and Staff dashboards, offline storage, WhatsApp alerts, and AI Assistant." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #f97316;
+        --accent-hover: #ea580c;
+        --admin: #8b5cf6;
+        --cashier: #10b981;
+        --staff: #38bdf8;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f172a 70%);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .hub-container {
+        width: 100%;
+        max-width: 980px;
+        text-align: center;
+      }
+      .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(249, 115, 22, 0.15);
+        color: #fb923c;
+        border: 1px solid rgba(249, 115, 22, 0.3);
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 2.75rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #ffffff 40%, #fdba74 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: 1rem;
+        max-width: 620px;
+        margin: 0 auto 32px auto;
+        line-height: 1.5;
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-bottom: 28px;
+      }
+      .dash-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px 24px;
+        text-align: left;
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .dash-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 4px;
+      }
+      .dash-card.card-admin::before { background: linear-gradient(90deg, #8b5cf6, #ec4899); }
+      .dash-card.card-cashier::before { background: linear-gradient(90deg, #10b981, #06b6d4); }
+      .dash-card.card-staff::before { background: linear-gradient(90deg, #38bdf8, #6366f1); }
+
+      .dash-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+      }
+      .icon-box {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+      .card-admin .icon-box { background: rgba(139, 92, 246, 0.2); color: #c084fc; }
+      .card-cashier .icon-box { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+      .card-staff .icon-box { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+
+      .dash-card h2 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .dash-card p {
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 20px;
+        flex-grow: 1;
+      }
+      .features-list {
+        list-style: none;
+        margin-bottom: 20px;
+        font-size: 0.82rem;
+        color: #cbd5e1;
+      }
+      .features-list li {
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .features-list li i { font-size: 10px; color: #10b981; }
+      .card-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: background 0.15s ease;
+      }
+      .dash-card:hover .card-btn {
+        background: rgba(255, 255, 255, 0.15);
+      }
+      .hotkey-badge {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--muted);
+      }
+      .redirect-bar {
+        background: rgba(30, 41, 59, 0.6);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        max-width: 600px;
+        margin: 0 auto;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+      .btn-cancel-redirect {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: #cbd5e1;
+        padding: 4px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.8rem;
+      }
+      .btn-cancel-redirect:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .btn-launch-now {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.82rem;
+        text-decoration: none;
+      }
+      .btn-launch-now:hover {
+        background: var(--accent-hover);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hub-container">
+      <div class="brand-badge"><i class="fas fa-pizza-slice"></i> Restaurant Management Suite</div>
+      <h1>SM Food's POS</h1>
+      <p class="subtitle">Select your workstation dashboard below or press the keyboard shortcut at any time to switch.</p>
+
+      <div class="cards-grid">
+        <!-- Admin Dashboard -->
+        <a href="/admin.html" class="dash-card card-admin">
+          <div>
+            <div class="icon-box"><i class="fas fa-crown"></i></div>
+            <h2>Admin / Boss <span class="hotkey-badge">Ctrl+1</span></h2>
+            <p>Full control of restaurant operations, live analytics, and cloud data.</p>
+            <ul class="features-list">
+              <li><i class="fas fa-check"></i> Menu, Items, Deals & Pricing</li>
+              <li><i class="fas fa-check"></i> Inventory & Low-Stock Alerts</li>
+              <li><i class="fas fa-check"></i> Financial Reports & Salaries</li>
+              <li><i class="fas fa-check"></i> Google Sheets Cloud Backup</li>
+            </ul>
+          </div>
+          <div class="card-btn">
+            <span>Open Admin Dashboard</span>
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </a>
+
+        <!-- Cashier POS -->
+        <a href="/cashier.html" class="dash-card card-cashier">
+          <div>
+            <div class="icon-box"><i class="fas fa-cash-register"></i></div>
+            <h2>Cashier POS <span class="hotkey-badge">Ctrl+2</span></h2>
+            <p>High-speed billing counter for walk-ins, dining tables, and delivery.</p>
+            <ul class="features-list">
+              <li><i class="fas fa-check"></i> 1-Click Fast Order Punching</li>
+              <li><i class="fas fa-check"></i> WhatsApp Receipts to Customer</li>
+              <li><i class="fas fa-check"></i> Shift Totals & Cash Reconciliation</li>
+              <li><i class="fas fa-check"></i> Order Cancellation & Refunds</li>
+            </ul>
+          </div>
+          <div class="card-btn">
+            <span>Open Cashier POS</span>
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </a>
+
+        <!-- Staff / Kitchen KDS -->
+        <a href="/staff.html" class="dash-card card-staff">
+          <div>
+            <div class="icon-box"><i class="fas fa-utensils"></i></div>
+            <h2>Kitchen Staff (KDS) <span class="hotkey-badge">Ctrl+3</span></h2>
+            <p>Live Kitchen Display System for chef and cooking staff.</p>
+            <ul class="features-list">
+              <li><i class="fas fa-check"></i> Real-time Kitchen Order Tickets</li>
+              <li><i class="fas fa-check"></i> Cooking Timers & Table Markers</li>
+              <li><i class="fas fa-check"></i> Ticket Complete / Ready Status</li>
+              <li><i class="fas fa-check"></i> Clean, large display for kitchen TV</li>
+            </ul>
+          </div>
+          <div class="card-btn">
+            <span>Open Kitchen Display</span>
+            <i class="fas fa-arrow-right"></i>
+          </div>
+        </a>
+      </div>
+
+      <div class="redirect-bar" id="redirectBar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <i class="fas fa-spinner fa-spin" id="spinIcon" style="color:var(--accent);"></i>
+          <span>Auto-opening Admin Dashboard in <b id="countdown" style="color:#fff;">3</b>s...</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-cancel-redirect" id="btnCancelRedirect" onclick="cancelRedirect()">Stay Here</button>
+          <a href="/admin.html" class="btn-launch-now">Open Admin</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let seconds = 3;
+      let timer = null;
+
+      function countdown() {
+        seconds--;
+        const el = document.getElementById('countdown');
+        if (el) el.textContent = seconds;
+        if (seconds <= 0) {
+          clearInterval(timer);
+          window.location.href = '/admin.html';
+        }
+      }
+
+      function cancelRedirect() {
+        if (timer) clearInterval(timer);
+        const bar = document.getElementById('redirectBar');
+        if (bar) {
+          bar.innerHTML = '<span><i class="fas fa-check-circle" style="color:#10b981;margin-right:6px;"></i> Workstation selector active. Click any card above or press <b>Ctrl+1</b>, <b>Ctrl+2</b>, or <b>Ctrl+3</b>.</span>';
+        }
+      }
+
+      timer = setInterval(countdown, 1000);
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey) {
+          if (e.key === '1') { e.preventDefault(); window.location.href = '/admin.html'; }
+          else if (e.key === '2') { e.preventDefault(); window.location.href = '/cashier.html'; }
+          else if (e.key === '3') { e.preventDefault(); window.location.href = '/staff.html'; }
+        }
+      });
+    </script>
+  </body>
+</html>

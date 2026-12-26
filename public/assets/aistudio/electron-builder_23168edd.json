@@ -1,0 +1,47 @@
+{
+  "appId": "com.smfoods.pos",
+  "productName": "SM Food's POS",
+  "directories": {
+    "output": "dist-electron"
+  },
+  "files": [
+    "admin.html",
+    "cashier.html",
+    "staff.html",
+    "index.html",
+    "styles.css",
+    "*.js",
+    "*.cjs",
+    "Code.gs",
+    "electron-main.cjs",
+    "electron-preload.cjs",
+    "pos-data-store.cjs",
+    "package.json",
+    "dist/**",
+    "public/**"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      },
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "shortcutName": "SM Food's POS",
+    "deleteAppDataOnUninstall": false,
+    "perMachine": false,
+    "runAfterFinish": true
+  }
+}

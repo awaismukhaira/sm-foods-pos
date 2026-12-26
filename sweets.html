@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#ec4899">
+<title>SM Sweets — Cream Chaat &amp; Sweets Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<script>(function(){try{var m=localStorage.getItem('sm_glass_mode')||'light';var t=localStorage.getItem('sm_glass_tint')||'ocean';var b=localStorage.getItem('sm_glass_blur');var h=document.documentElement;h.setAttribute('data-sm-glass',m);h.setAttribute('data-sm-tint',t);if(b!==null&&b!=='')h.style.setProperty('--sm-glass-blur',b+'px');}catch(e){}})();</script>
+<link rel="stylesheet" href="liquid-theme.css">
+<style>
+  :root {
+    --sw-accent: #ec4899;
+    --sw-accent-dark: #db2777;
+    --sw-soft: rgba(236, 72, 153, 0.14);
+    --sw-border: rgba(236, 72, 153, 0.35);
+  }
+  .sw-badge {
+    background: var(--sw-soft) !important;
+    color: var(--sw-accent) !important;
+    border: 1px solid var(--sw-border) !important;
+  }
+  .sw-pos-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 380px);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 980px) {
+    .sw-pos-grid { grid-template-columns: 1fr; }
+  }
+  .sw-cat-tabs {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+  }
+  .sw-cat-btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 7px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .sw-cat-btn.active {
+    background: var(--sw-accent); border-color: var(--sw-accent-dark); color: #fff;
+  }
+  .sw-item-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .sw-item-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px; cursor: pointer; display: flex; flex-direction: column;
+    justify-content: space-between; min-height: 92px; gap: 8px;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .sw-item-card:hover { border-color: var(--sw-accent); transform: translateY(-1px); }
+  .sw-item-card:active { transform: scale(0.98); }
+  .sw-item-card.unavailable { opacity: 0.45; cursor: not-allowed; }
+  .sw-item-name { font-weight: 800; font-size: 0.88rem; line-height: 1.25; }
+  .sw-item-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .sw-item-size { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  .sw-item-price { font-size: 0.86rem; font-weight: 800; color: var(--sw-accent); white-space: nowrap; }
+  .sw-cart-list { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+  .sw-cart-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--soft); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
+  }
+  .sw-qty-box { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .sw-qty-btn {
+    width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-weight: 800; cursor: pointer;
+  }
+  .sw-summary-row { display: flex; justify-content: space-between; font-size: 0.86rem; padding: 3px 0; }
+  .sw-summary-total { font-size: 1.15rem; font-weight: 900; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 6px; color: var(--sw-accent); }
+  .sw-pay-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sw-pill {
+    flex: 1; min-width: 72px; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); border-radius: 9px; padding: 7px 10px; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; text-align: center;
+  }
+  .sw-pill.active { background: var(--sw-accent); border-color: var(--sw-accent-dark); color: #fff; }
+  .sw-bar-row { margin-bottom: 10px; }
+  .sw-bar-top { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+  .sw-bar-track { height: 8px; border-radius: 6px; background: var(--soft); overflow: hidden; }
+  .sw-bar-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, #ec4899, #f59e0b); }
+  .sw-login-logo i { color: var(--sw-accent) !important; }
+  .sw-primary-btn {
+    background: linear-gradient(135deg, #ec4899, #db2777) !important;
+    border-color: #db2777 !important;
+    color: #fff !important;
+  }
+  .sw-primary-btn:hover { filter: brightness(1.06); }
+</style>
+</head>
+<body class="dashboard-sweets">
+
+<!-- LOGIN -->
+<div id="swLoginScreen" class="login-screen">
+  <div class="login-box">
+    <div class="login-logo sw-login-logo">
+      <i class="fas fa-ice-cream"></i>
+      <h1>SM Sweets</h1>
+      <p>Cream Chaat &amp; Sweets — Separate Business POS</p>
+    </div>
+    <div class="mb-12">
+      <label>Sweets Dashboard Password</label>
+      <input type="password" id="swLoginPassword" placeholder="Enter password (default: 1234)" autocomplete="off">
+    </div>
+    <button class="btn sw-primary-btn btn-block btn-lg" onclick="SW.doLogin()">
+      <i class="fas fa-sign-in-alt"></i> Open Sweets Dashboard
+    </button>
+    <div id="swLoginError" class="text-danger fs-xs mt-8" style="text-align:center;display:none;"></div>
+    <div class="mt-16" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <a href="/cashier.html" class="btn btn-outline btn-sm" style="text-decoration:none;"><i class="fas fa-cash-register"></i> Cashier POS</a>
+      <a href="/admin.html" class="btn btn-outline btn-sm" style="text-decoration:none;"><i class="fas fa-shield-alt"></i> Admin</a>
+    </div>
+    <div class="text-muted fs-xs mt-12" style="text-align:center;">
+      Separate orders, expenses &amp; profit reports from Fast Food POS
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="swAppRoot" class="app" style="display:none;">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <i class="fas fa-ice-cream" style="color:#ec4899;"></i>
+        <span class="brand-text">SM Sweets</span>
+      </div>
+      <button class="sidebar-toggle" title="Toggle sidebar" onclick="SW.toggleSidebar()"><i class="fas fa-chevron-left"></i></button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">Cream Chaat &amp; Sweets</div>
+      <button class="nav-item active" data-sw-page="swPagePos" onclick="SW.navigate('swPagePos')">
+        <i class="fas fa-cash-register"></i><span class="nav-label">New Order</span>
+      </button>
+      <button class="nav-item" data-sw-page="swPageOrders" onclick="SW.navigate('swPageOrders')">
+        <i class="fas fa-receipt"></i><span class="nav-label">Sweets Orders</span>
+      </button>
+      <button class="nav-item" data-sw-page="swPageExpenses" onclick="SW.navigate('swPageExpenses')">
+        <i class="fas fa-wallet"></i><span class="nav-label">Sweets Expenses</span>
+      </button>
+      <button class="nav-item" data-sw-page="swPageMenu" onclick="SW.navigate('swPageMenu')">
+        <i class="fas fa-utensils"></i><span class="nav-label">Sweets Menu</span>
+      </button>
+      <button class="nav-item" data-sw-page="swPageReport" onclick="SW.navigate('swPageReport')">
+        <i class="fas fa-chart-line"></i><span class="nav-label">Shift &amp; Profit Report</span>
+      </button>
+
+      <div class="nav-section" style="margin-top:14px;color:#ec4899;"><i class="fas fa-shuffle"></i> Switch Dashboard</div>
+      <a href="/cashier.html" class="nav-item" style="text-decoration:none;display:flex;align-items:center;">
+        <i class="fas fa-cash-register" style="color:#2ecc71;"></i><span class="nav-label">Cashier POS ↗</span>
+      </a>
+      <a href="/admin.html" class="nav-item" style="text-decoration:none;display:flex;align-items:center;">
+        <i class="fas fa-shield-alt" style="color:#e67e22;"></i><span class="nav-label">Admin / Boss ↗</span>
+      </a>
+      <a href="/staff.html" class="nav-item" style="text-decoration:none;display:flex;align-items:center;">
+        <i class="fas fa-kitchen-set" style="color:#e74c3c;"></i><span class="nav-label">Kitchen Display ↗</span>
+      </a>
+      <a href="/owner-dashboard.html" class="nav-item" style="text-decoration:none;display:flex;align-items:center;">
+        <i class="fas fa-mobile-screen" style="color:#38bdf8;"></i><span class="nav-label">Owner Mobile ↗</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="folder-status connected" id="swSyncSidebarStatus">
+        <i class="fas fa-circle-check"></i> Separate Accounting
+      </div>
+      <div class="shift-status-mini" id="swShiftMini">
+        <i class="fas fa-clock"></i> <span id="swShiftMiniLabel">Active Shift</span>
+      </div>
+      <button class="logout-btn" onclick="SW.logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="SW.closeMobileMenu()"></div>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="menu-btn" onclick="SW.toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+      <div class="topbar-brand"><i class="fas fa-ice-cream" style="color:#ec4899;"></i> SM Sweets <span class="dashboard-role-badge sw-badge">Cream Chaat</span></div>
+      <div style="display:flex;align-items:center;gap:6px;margin-left:12px;">
+        <a href="/cashier.html" class="btn btn-sm btn-outline" style="text-decoration:none;font-size:11px;padding:3px 8px;border-radius:6px;"><i class="fas fa-cash-register"></i> Cashier</a>
+        <a href="/admin.html" class="btn btn-sm btn-outline" style="text-decoration:none;font-size:11px;padding:3px 8px;border-radius:6px;"><i class="fas fa-shield-alt"></i> Admin</a>
+        <a href="/staff.html" class="btn btn-sm btn-outline" style="text-decoration:none;font-size:11px;padding:3px 8px;border-radius:6px;"><i class="fas fa-kitchen-set"></i> Kitchen</a>
+      </div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:10px;">
+        <span id="swSheetsBadge" class="badge badge-muted" style="cursor:pointer;" onclick="SW.syncNow()" title="Click to sync Sweets data to Google Sheets">
+          <i class="fab fa-google"></i> Sweets: Ready
+        </span>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- PAGE 1: POS -->
+      <div id="swPagePos" class="page active">
+        <div class="page-header">
+          <h1><i class="fas fa-ice-cream" style="color:#ec4899;"></i> Cream Chaat &amp; Sweets POS</h1>
+          <div class="actions">
+            <span id="swActiveShiftBadge" class="badge sw-badge"><i class="fas fa-clock"></i> Shift Ready</span>
+          </div>
+        </div>
+
+        <div class="sw-pos-grid">
+          <div class="card">
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+              <input id="swSearchItem" type="search" placeholder="Search cream chaat, gulab jamun, falooda…" style="flex:1;min-width:180px;" oninput="SW.renderMenuGrid()">
+              <button class="btn btn-outline btn-sm" onclick="SW.navigate('swPageMenu')"><i class="fas fa-pen"></i> Edit Menu</button>
+            </div>
+            <div id="swCatTabs" class="sw-cat-tabs"></div>
+            <div id="swItemGrid" class="sw-item-grid"></div>
+          </div>
+
+          <div class="card" style="position:sticky;top:74px;">
+            <div class="flex-between mb-8">
+              <h3 style="margin:0;"><i class="fas fa-shopping-bag" style="color:#ec4899;"></i> Current Bill</h3>
+              <button class="btn btn-outline btn-sm" onclick="SW.clearCart()"><i class="fas fa-trash"></i> Clear</button>
+            </div>
+
+            <div class="grid grid-2 mb-8">
+              <div>
+                <label class="fs-xs">Customer</label>
+                <input id="swCustName" type="text" placeholder="Walk-in">
+              </div>
+              <div>
+                <label class="fs-xs">Phone (optional)</label>
+                <input id="swCustPhone" type="tel" placeholder="03xx-xxxxxxx">
+              </div>
+            </div>
+
+            <div class="sw-pay-pills mb-8" id="swOrderTypePills">
+              <button type="button" class="sw-pill active" onclick="SW.setOrderType('Take Away', this)">Take Away</button>
+              <button type="button" class="sw-pill" onclick="SW.setOrderType('Dine In', this)">Dine In</button>
+              <button type="button" class="sw-pill" onclick="SW.setOrderType('Delivery', this)">Delivery</button>
+            </div>
+
+            <div id="swCartList" class="sw-cart-list">
+              <div class="text-muted fs-sm" style="text-align:center;padding:24px 0;">Tap any sweet item to add</div>
+            </div>
+
+            <div class="grid grid-2 mb-8">
+              <div>
+                <label class="fs-xs">Discount (Rs.)</label>
+                <input id="swDiscount" type="number" min="0" value="0" oninput="SW.renderCart()">
+              </div>
+              <div>
+                <label class="fs-xs">Note</label>
+                <input id="swNote" type="text" placeholder="Less sugar, extra cream…">
+              </div>
+            </div>
+
+            <label class="fs-xs">Payment Method</label>
+            <div class="sw-pay-pills mb-8" id="swPayPills">
+              <button type="button" class="sw-pill active" onclick="SW.setPayment('Cash', this)"><i class="fas fa-money-bill"></i> Cash</button>
+              <button type="button" class="sw-pill" onclick="SW.setPayment('Card', this)"><i class="fas fa-credit-card"></i> Card</button>
+              <button type="button" class="sw-pill" onclick="SW.setPayment('Online', this)"><i class="fas fa-mobile"></i> Online</button>
+            </div>
+
+            <div class="grid grid-2 mb-8">
+              <div>
+                <label class="fs-xs">Payment Status</label>
+                <select id="swPayStatus" onchange="SW.onPayStatusChange()">
+                  <option value="paid">Paid Now</option>
+                  <option value="pending">Pending</option>
+                </select>
+              </div>
+              <div>
+                <label class="fs-xs">Cash Received</label>
+                <input id="swCashReceived" type="number" min="0" placeholder="0" oninput="SW.renderCart()">
+              </div>
+            </div>
+
+            <div class="mt-8 mb-12" style="background:var(--soft);padding:10px 12px;border-radius:12px;">
+              <div class="sw-summary-row"><span>Subtotal</span><strong id="swSubtotal">Rs. 0</strong></div>
+              <div class="sw-summary-row"><span>Discount</span><strong id="swDiscShow">-Rs. 0</strong></div>
+              <div class="sw-summary-row sw-summary-total"><span>TOTAL</span><span id="swTotal">Rs. 0</span></div>
+              <div class="sw-summary-row text-muted"><span>Change</span><strong id="swChange">Rs. 0</strong></div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button class="btn sw-primary-btn btn-lg" onclick="SW.completeOrder(false)">
+                <i class="fas fa-check"></i> Save Order
+              </button>
+              <button class="btn btn-success btn-lg" onclick="SW.completeOrder(true)">
+                <i class="fas fa-print"></i> Save &amp; Print
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 2: ORDERS -->
+      <div id="swPageOrders" class="page">
+        <div class="page-header">
+          <h1><i class="fas fa-receipt" style="color:#ec4899;"></i> Sweets Orders History</h1>
+          <div class="actions">
+            <button class="btn btn-outline btn-sm" onclick="SW.pullFromSheets()"><i class="fas fa-cloud-arrow-down"></i> Load from Sheets</button>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <input id="swOrderSearch" type="search" placeholder="Search order ID, customer, item…" style="flex:1;min-width:180px;" oninput="SW.renderOrders()">
+            <select id="swOrderFilter" onchange="SW.renderOrders()" style="width:auto;min-width:140px;">
+              <option value="today">Today</option>
+              <option value="pending">Pending Only</option>
+              <option value="paid">Paid Only</option>
+              <option value="all">All Orders</option>
+            </select>
+          </div>
+          <div id="swOrdersTableWrap" class="table-wrap"></div>
+        </div>
+      </div>
+
+      <!-- PAGE 3: EXPENSES -->
+      <div id="swPageExpenses" class="page">
+        <div class="page-header">
+          <h1><i class="fas fa-wallet" style="color:#ec4899;"></i> Sweets Expenses (Separate)</h1>
+          <div class="actions">
+            <span id="swExpTotalBadge" class="badge badge-danger">Shift Expense: Rs. 0</span>
+          </div>
+        </div>
+        <div class="card mb-16">
+          <h3 style="margin-top:0;"><i class="fas fa-plus-circle"></i> Add Cream Chaat / Sweets Expense</h3>
+          <div class="grid grid-4" style="gap:10px;align-items:end;">
+            <div>
+              <label>Description</label>
+              <input id="swExpDesc" type="text" placeholder="e.g. Fresh cream, apples, milk">
+            </div>
+            <div>
+              <label>Amount (Rs.)</label>
+              <input id="swExpAmount" type="number" min="1" placeholder="500">
+            </div>
+            <div>
+              <label>Category</label>
+              <select id="swExpCat">
+                <option value="Milk & Cream">Milk &amp; Cream</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Dry Fruit & Sugar">Dry Fruit &amp; Sugar</option>
+                <option value="Packaging">Packaging</option>
+                <option value="Gas / Utility">Gas / Utility</option>
+                <option value="Staff">Staff</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <button class="btn sw-primary-btn btn-block" onclick="SW.addExpense()"><i class="fas fa-plus"></i> Add Expense</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="flex-between mb-12" style="flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;">Expense Log</h3>
+            <select id="swExpFilter" onchange="SW.renderExpenses()" style="width:auto;min-width:140px;">
+              <option value="shift">Current Shift</option>
+              <option value="today">Today</option>
+              <option value="all">All Expenses</option>
+            </select>
+          </div>
+          <div id="swExpTableWrap" class="table-wrap"></div>
+        </div>
+      </div>
+
+      <!-- PAGE 4: MENU -->
+      <div id="swPageMenu" class="page">
+        <div class="page-header">
+          <h1><i class="fas fa-utensils" style="color:#ec4899;"></i> Sweets Menu Manager</h1>
+          <div class="actions">
+            <button class="btn btn-outline btn-sm" onclick="SW.resetStarterMenu()"><i class="fas fa-rotate-left"></i> Reset Starter Menu</button>
+            <button class="btn sw-primary-btn btn-sm" onclick="SW.openMenuModal()"><i class="fas fa-plus"></i> Add Item</button>
+          </div>
+        </div>
+        <div class="card">
+          <div id="swMenuTableWrap" class="table-wrap"></div>
+        </div>
+      </div>
+
+      <!-- PAGE 5: REPORT -->
+      <div id="swPageReport" class="page">
+        <div class="page-header">
+          <h1><i class="fas fa-chart-line" style="color:#ec4899;"></i> Sweets Shift &amp; Profit Report</h1>
+          <div class="actions">
+            <select id="swReportRange" onchange="SW.renderReport()" style="width:auto;min-width:140px;">
+              <option value="today">Today</option>
+              <option value="yesterday">Yesterday</option>
+              <option value="7d">Last 7 Days</option>
+              <option value="month">This Month</option>
+              <option value="all">All Time</option>
+            </select>
+            <button class="btn btn-outline btn-sm" onclick="SW.printReport()"><i class="fas fa-print"></i> Print Summary</button>
+          </div>
+        </div>
+        <div id="swReportKpis" class="grid grid-4 mb-16"></div>
+        <div class="grid grid-2" style="gap:16px;">
+          <div class="card">
+            <h3 style="margin-top:0;"><i class="fas fa-credit-card"></i> Payment Breakdown</h3>
+            <div id="swReportPayments"></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;"><i class="fas fa-fire"></i> Top Selling Sweets</h3>
+            <div id="swReportTopItems"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- MENU ITEM MODAL -->
+<div id="swMenuModal" class="modal">
+  <div class="modal-box">
+    <h3 id="swMenuModalTitle"><i class="fas fa-ice-cream"></i> Add Sweets Item</h3>
+    <input type="hidden" id="swMenuItemId">
+    <div class="mb-12">
+      <label>Category</label>
+      <input id="swMenuCat" type="text" list="swCatDatalist" placeholder="e.g. Cream Chaat">
+      <datalist id="swCatDatalist"></datalist>
+    </div>
+    <div class="mb-12">
+      <label>Item Name</label>
+      <input id="swMenuName" type="text" placeholder="e.g. Special Cream Chaat">
+    </div>
+    <div class="grid grid-2 mb-12">
+      <div>
+        <label>Size / Weight</label>
+        <input id="swMenuSize" type="text" placeholder="Small / Large / 500g">
+      </div>
+      <div>
+        <label>Price (Rs.)</label>
+        <input id="swMenuPrice" type="number" min="1" placeholder="250">
+      </div>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+      <input id="swMenuAvail" type="checkbox" checked style="width:16px;height:16px;"> Available for sale
+    </label>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="SW.closeModal('swMenuModal')">Cancel</button>
+      <button class="btn sw-primary-btn" onclick="SW.saveMenuItem()"><i class="fas fa-save"></i> Save Item</button>
+    </div>
+  </div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div id="swReceiptModal" class="modal">
+  <div class="modal-box">
+    <h3><i class="fas fa-receipt"></i> Sweets Receipt</h3>
+    <pre id="swReceiptPre" style="background:#fff;color:#000;padding:12px;border-radius:10px;font-family:'Courier New',monospace;font-size:13px;overflow:auto;white-space:pre-wrap;"></pre>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="SW.closeModal('swReceiptModal')">Close</button>
+      <button class="btn btn-success" onclick="SW.printCurrentReceipt()"><i class="fas fa-print"></i> Print</button>
+    </div>
+  </div>
+</div>
+
+<script src="desktop-storage.js"></script>
+<script src="lan-sync.js"></script>
+<script src="liquid-theme.js"></script>
+<script src="sweets.js"></script>
+</body>
+</html>

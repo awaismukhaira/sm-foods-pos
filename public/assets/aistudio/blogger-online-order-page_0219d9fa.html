@@ -1,0 +1,367 @@
+<!-- ============================================================
+  SM FOOD'S — ONLINE ORDER PAGE  (paste into a Blogger PAGE → HTML view)
+  1) Set API_URL below to your Apps Script Web App URL (ends with /exec).
+  2) Publish the page, then make a QR code of the page address.
+  Do NOT put the POS API key here. This page only needs the public URL.
+============================================================ -->
+<div id="smq-app" class="smq">
+<style>
+  .smq{--a:#e67e22;--ad:#c56613;--as:#fef5ed;--dark:#2b1b14;--mid:#5a2e1e;--ok:#27ae60;--bad:#e74c3c;--t:#1e2a3a;--m:#6a7a8a;--b:#e9edf2;--bg:#f4f6f9;
+       font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--t);background:var(--bg);max-width:760px;margin:0 auto;border-radius:16px;overflow:hidden;position:relative;line-height:1.4;box-sizing:border-box}
+  .smq *{box-sizing:border-box}
+  .smq button,.smq input,.smq textarea,.smq select{font:inherit}
+  .smq-head{background:linear-gradient(135deg,var(--dark),var(--mid));color:#fff;padding:22px 18px;text-align:center}
+  .smq-head h1{margin:0;font-size:1.6rem;letter-spacing:.5px;color:#fff;border:0;padding:0}
+  .smq-head p{margin:6px 0 0;opacity:.85;font-size:.92rem}
+  .smq-tabs{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:5;-webkit-overflow-scrolling:touch}
+  .smq-tab{flex:none;border:1px solid var(--b);background:#fff;color:var(--t);border-radius:50px;padding:8px 14px;font-size:.88rem;font-weight:600;cursor:pointer;white-space:nowrap}
+  .smq-tab.on{background:var(--a);border-color:var(--a);color:#fff}
+  .smq-list{padding:12px 12px 110px}
+  .smq-item{background:#fff;border:1px solid var(--b);border-radius:14px;padding:12px;margin-bottom:10px}
+  .smq-item h3{margin:0 0 2px;font-size:1rem;color:var(--t)}
+  .smq-item small{color:var(--m)}
+  .smq-row{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0;border-top:1px dashed var(--b)}
+  .smq-row:first-of-type{border-top:0}
+  .smq-sz{font-weight:600;font-size:.9rem}
+  .smq-pr{color:var(--ad);font-weight:700;font-size:.95rem;white-space:nowrap}
+  .smq-qty{display:flex;align-items:center;gap:6px}
+  .smq-qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--a);background:#fff;color:var(--a);font-size:1.2rem;font-weight:700;cursor:pointer;line-height:1;padding:0}
+  .smq-qty button.add{width:auto;padding:0 16px;border-radius:50px;background:var(--a);color:#fff;font-size:.9rem}
+  .smq-qty span{min-width:22px;text-align:center;font-weight:700}
+  .smq-deal{background:var(--as);border-color:#f6d5b3}
+  .smq-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px;background:rgba(255,255,255,.96);border-top:1px solid var(--b);display:none;backdrop-filter:blur(4px)}
+  .smq-bar.show{display:block}
+  .smq-bar button{width:100%;max-width:736px;display:flex;margin:0 auto;justify-content:space-between;align-items:center;background:var(--ok);color:#fff;border:0;border-radius:14px;padding:14px 18px;font-weight:800;font-size:1rem;cursor:pointer}
+  .smq-ov{position:fixed;inset:0;background:rgba(43,27,20,.6);z-index:100;display:none;align-items:flex-end;justify-content:center}
+  .smq-ov.show{display:flex}
+  .smq-sheet{background:#fff;width:100%;max-width:640px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px}
+  .smq-sheet h2{margin:0 0 10px;font-size:1.2rem;color:var(--t);border:0;padding:0}
+  .smq-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--b);font-size:.92rem}
+  .smq-tot{display:flex;justify-content:space-between;padding:4px 0;font-size:.95rem}
+  .smq-tot.g{font-size:1.2rem;font-weight:800;border-top:2px dashed #d8dee6;margin-top:6px;padding-top:10px}
+  .smq label{display:block;font-weight:700;font-size:.82rem;margin:12px 0 4px}
+  .smq input[type=text],.smq input[type=tel],.smq textarea{width:100%;border:1px solid #d8dee6;border-radius:10px;padding:11px 12px;background:#fff;color:var(--t)}
+  .smq textarea{min-height:70px;resize:vertical}
+  .smq-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .smq-seg button{border:2px solid var(--b);background:#fff;border-radius:12px;padding:12px;font-weight:700;cursor:pointer;color:var(--t)}
+  .smq-seg button.on{border-color:var(--a);background:var(--as);color:var(--ad)}
+  .smq-btn{width:100%;border:0;border-radius:14px;padding:15px;font-weight:800;font-size:1rem;cursor:pointer;margin-top:14px;background:var(--ok);color:#fff}
+  .smq-btn.sec{background:#fff;color:var(--m);border:1px solid #d8dee6;margin-top:8px;font-weight:600}
+  .smq-btn:disabled{opacity:.6;cursor:not-allowed}
+  .smq-err{background:#fadbd8;color:#922b21;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:.9rem;display:none}
+  .smq-err.show{display:block}
+  .smq-note{background:#fef9e7;border:1px solid #f5d77a;border-radius:10px;padding:10px 12px;font-size:.85rem;margin-top:10px;color:#7a5a00}
+  .smq-state{text-align:center;padding:36px 18px;color:var(--m)}
+  .smq-done{text-align:center;padding:10px 4px}
+  .smq-done .ic{font-size:3rem}
+  .smq-done .id{display:inline-block;background:var(--as);border:2px dashed var(--a);border-radius:12px;padding:8px 18px;font-size:1.25rem;font-weight:800;color:var(--ad);margin:10px 0}
+  .smq-tablebadge{background:var(--dark);color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:1.15rem;margin-bottom:6px}
+  .smq-hp{position:absolute!important;left:-9999px!important;opacity:0!important;height:0!important;width:0!important}
+</style>
+
+<div class="smq-head"><h1 id="smq-title">SM FOOD'S</h1><p id="smq-sub">Order online — pay when you receive</p></div>
+<div id="smq-closed" class="smq-state" style="display:none"></div>
+<div id="smq-loading" class="smq-state">Loading menu…</div>
+<div id="smq-tabs" class="smq-tabs" style="display:none"></div>
+<div id="smq-list" class="smq-list" style="display:none"></div>
+
+<div id="smq-bar" class="smq-bar"><button id="smq-open" type="button"><span id="smq-bar-n">0 items</span><span>View cart · <b id="smq-bar-t">Rs. 0</b></span></button></div>
+
+<div id="smq-ov" class="smq-ov"><div class="smq-sheet" id="smq-sheet"></div></div>
+
+<script>
+//<![CDATA[
+(function () {
+  'use strict';
+  // ▼▼▼ SET THIS to your Apps Script Web App URL (…/exec) ▼▼▼
+  var API_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+  // ▲▲▲ ─────────────────────────────────────────────── ▲▲▲
+
+  var LS_CART = 'smq_cart_v1', LS_FORM = 'smq_form_v1', LS_TOKEN = 'smq_pending_token_v1';
+  var menu = null, cart = {}, activeCat = 0, step = 'cart', orderType = 'Delivery', busy = false, lastError = '', table = '';
+  var form = { name: '', phone: '', address: '', notes: '' };
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function rs(n) { return 'Rs. ' + Number(n || 0).toLocaleString('en-US'); }
+  function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function key(c, n, s) { return c + '||' + n + '||' + (s || ''); }
+  function newToken() {
+    var a = 'abcdefghijklmnopqrstuvwxyz0123456789', t = 'w';
+    try { var u = new Uint8Array(20); (window.crypto || window.msCrypto).getRandomValues(u); for (var i = 0; i < u.length; i++) t += a.charAt(u[i] % a.length); }
+    catch (e) { for (var j = 0; j < 20; j++) t += a.charAt(Math.floor(Math.random() * a.length)); }
+    return t + Date.now().toString(36);
+  }
+
+  // ── table QR: https://yourblog.blogspot.com/?table=5 ─────────
+  function detectTable() {
+    var found = '';
+    try {
+      var src = String(location.search || '') + '&' + String(location.hash || '').replace(/^#/, '');
+      var m = /[?&](?:table|t)=([^&#]+)/i.exec(src);
+      if (m) found = decodeURIComponent(m[1].replace(/\+/g, ' '));
+    } catch (e) { found = ''; }
+    found = String(found).replace(/[^A-Za-z0-9\- ]/g, '').trim().substring(0, 10);
+    try {
+      if (found) sessionStorage.setItem('smq_table', found);
+      else found = sessionStorage.getItem('smq_table') || '';
+    } catch (e) {}
+    return found;
+  }
+
+  // ── menu ──────────────────────────────────────────────────
+  function load(nocache) {
+    $('smq-loading').style.display = 'block'; $('smq-loading').textContent = 'Loading menu…';
+    if (API_URL.indexOf('PASTE_') === 0) { $('smq-loading').textContent = 'Page not configured yet (API_URL).'; return; }
+    fetch(API_URL + '?action=onlineMenu' + (nocache ? '&nocache=1' : '') + '&_=' + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (m) {
+        if (!m || m.ok !== true) throw new Error('bad');
+        menu = m; prune();
+        $('smq-title').textContent = m.restaurant || "SM FOOD'S";
+        $('smq-sub').textContent = table ? ('Table ' + table + ' — order from your seat') : 'Order online — pay when you receive';
+        $('smq-loading').style.display = 'none';
+        if (!m.open) { $('smq-closed').style.display = 'block'; $('smq-closed').textContent = m.closedMessage || 'Online ordering is closed right now.'; return; }
+        $('smq-closed').style.display = 'none';
+        render();
+      })
+      .catch(function () {
+        $('smq-loading').style.display = 'block';
+        $('smq-loading').innerHTML = 'Could not load the menu. Please check your internet and <a href="#" id="smq-retry">try again</a>.';
+        var r = $('smq-retry'); if (r) r.onclick = function (e) { e.preventDefault(); load(true); };
+      });
+  }
+
+  function cats() {
+    var list = menu.categories.slice();
+    if (menu.deals && menu.deals.length) list.unshift({ name: 'Deals', deals: true, items: [] });
+    return list;
+  }
+
+  // drop cart lines that no longer exist / changed price
+  function prune() {
+    var valid = {};
+    menu.categories.forEach(function (c) { c.items.forEach(function (i) { valid[key(c.name, i.n, i.s)] = i.p; }); });
+    (menu.deals || []).forEach(function (d) { valid[key('Deals', d.n, '')] = d.p; });
+    Object.keys(cart).forEach(function (k) { if (valid[k] === undefined) delete cart[k]; else cart[k].price = valid[k]; });
+    lsSet(LS_CART, cart);
+  }
+
+  function render() {
+    var tabs = $('smq-tabs'), list = $('smq-list');
+    var cs = cats();
+    if (activeCat >= cs.length) activeCat = 0;
+    tabs.style.display = 'flex'; list.style.display = 'block';
+    tabs.innerHTML = '';
+    cs.forEach(function (c, i) {
+      var b = el('button', 'smq-tab' + (i === activeCat ? ' on' : ''), c.name.replace(/^Pizza - /, 'Pizza · '));
+      b.type = 'button'; b.onclick = function () { activeCat = i; render(); window.scrollTo(0, tabs.offsetTop > 0 ? 0 : 0); };
+      tabs.appendChild(b);
+    });
+    list.innerHTML = '';
+    var c = cs[activeCat];
+    if (c.deals) {
+      menu.deals.forEach(function (d) {
+        var card = el('div', 'smq-item smq-deal');
+        card.appendChild(el('h3', '', d.n));
+        if (d.d) card.appendChild(el('small', '', d.d));
+        card.appendChild(row('', d.p, 'Deals', d.n, '', 'Deal'));
+        list.appendChild(card);
+      });
+    } else {
+      var groups = {}, order = [];
+      c.items.forEach(function (i) { if (!groups[i.n]) { groups[i.n] = []; order.push(i.n); } groups[i.n].push(i); });
+      order.forEach(function (n) {
+        var card = el('div', 'smq-item');
+        card.appendChild(el('h3', '', n));
+        if (groups[n][0].t && groups[n][0].t !== 'Regular') card.appendChild(el('small', '', groups[n][0].t));
+        groups[n].forEach(function (i) { card.appendChild(row(i.s, i.p, c.name, i.n, i.s, 'Item')); });
+        list.appendChild(card);
+      });
+    }
+    updateBar();
+  }
+
+  function row(sizeLabel, price, cat, name, size) {
+    var r = el('div', 'smq-row');
+    var left = el('div'); left.appendChild(el('div', 'smq-sz', sizeLabel || 'Regular')); left.appendChild(el('div', 'smq-pr', rs(price)));
+    var q = el('div', 'smq-qty'); var k = key(cat, name, size);
+    var cur = cart[k] ? cart[k].qty : 0;
+    if (cur === 0) {
+      var add = el('button', 'add', 'Add'); add.type = 'button'; add.onclick = function () { setQty(k, cat, name, size, price, 1); };
+      q.appendChild(add);
+    } else {
+      var m = el('button', '', '−'); m.type = 'button'; m.setAttribute('aria-label', 'Decrease'); m.onclick = function () { setQty(k, cat, name, size, price, cur - 1); };
+      var n = el('span', '', String(cur));
+      var p = el('button', '', '+'); p.type = 'button'; p.setAttribute('aria-label', 'Increase'); p.onclick = function () { setQty(k, cat, name, size, price, cur + 1); };
+      q.appendChild(m); q.appendChild(n); q.appendChild(p);
+    }
+    r.appendChild(left); r.appendChild(q);
+    return r;
+  }
+
+  function setQty(k, cat, name, size, price, qty) {
+    if (qty > 50) qty = 50;
+    if (qty <= 0) delete cart[k]; else cart[k] = { category: cat, name: name, size: size, price: price, qty: qty };
+    lsSet(LS_CART, cart);
+    if (step === 'cart' && $('smq-ov').className.indexOf('show') >= 0) openSheet(); else render();
+    updateBar();
+  }
+
+  function lines() { return Object.keys(cart).map(function (k) { return cart[k]; }); }
+  function subtotal() { return lines().reduce(function (s, l) { return s + l.price * l.qty; }, 0); }
+  function fee() { return orderType === 'Delivery' ? Number(menu.deliveryFee || 0) : 0; }
+  function total() { return subtotal() + fee(); }
+  function count() { return lines().reduce(function (s, l) { return s + l.qty; }, 0); }
+
+  function updateBar() {
+    var n = count();
+    $('smq-bar').className = 'smq-bar' + (n > 0 && menu && menu.open ? ' show' : '');
+    $('smq-bar-n').textContent = n + (n === 1 ? ' item' : ' items');
+    $('smq-bar-t').textContent = rs(subtotal());
+  }
+
+  // ── cart / checkout sheet ─────────────────────────────────
+  function openSheet() {
+    $('smq-ov').className = 'smq-ov show';
+    var s = $('smq-sheet'); s.innerHTML = '';
+    if (step === 'done') return;
+    if (step === 'cart') drawCart(s); else drawCheckout(s);
+  }
+  function closeSheet() { $('smq-ov').className = 'smq-ov'; }
+  $('smq-open').onclick = function () { step = 'cart'; openSheet(); };
+  $('smq-ov').onclick = function (e) { if (e.target === $('smq-ov')) closeSheet(); };
+
+  function drawCart(s) {
+    s.appendChild(el('h2', '', 'Your cart'));
+    if (!count()) { s.appendChild(el('p', '', 'Your cart is empty.')); var c0 = el('button', 'smq-btn sec', 'Back to menu'); c0.type = 'button'; c0.onclick = closeSheet; s.appendChild(c0); return; }
+    lines().forEach(function (l) {
+      var k = key(l.category, l.name, l.size);
+      var line = el('div', 'smq-line');
+      var left = el('div'); left.appendChild(el('b', '', l.name + (l.size ? ' (' + l.size + ')' : ''))); left.appendChild(el('div', 'smq-pr', rs(l.price) + ' × ' + l.qty + ' = ' + rs(l.price * l.qty)));
+      var q = el('div', 'smq-qty');
+      var m = el('button', '', '−'); m.type = 'button'; m.onclick = function () { setQty(k, l.category, l.name, l.size, l.price, l.qty - 1); };
+      var p = el('button', '', '+'); p.type = 'button'; p.onclick = function () { setQty(k, l.category, l.name, l.size, l.price, l.qty + 1); };
+      q.appendChild(m); q.appendChild(el('span', '', String(l.qty))); q.appendChild(p);
+      line.appendChild(left); line.appendChild(q); s.appendChild(line);
+    });
+    var t = el('div', 'smq-tot g'); t.appendChild(el('span', '', 'Subtotal')); t.appendChild(el('span', '', rs(subtotal()))); s.appendChild(t);
+    var minBlock = !table && menu.minOrder > 0 && subtotal() < menu.minOrder;
+    if (minBlock) s.appendChild(el('div', 'smq-note', 'Minimum order is ' + rs(menu.minOrder) + '.'));
+    var go = el('button', 'smq-btn', 'Continue'); go.type = 'button';
+    go.disabled = minBlock;
+    go.onclick = function () { step = 'checkout'; lastError = ''; openSheet(); };
+    s.appendChild(go);
+    var back = el('button', 'smq-btn sec', 'Add more items'); back.type = 'button'; back.onclick = closeSheet; s.appendChild(back);
+  }
+
+  function drawCheckout(s) {
+    s.appendChild(el('h2', '', 'Your details'));
+    if (table) s.appendChild(el('div', 'smq-tablebadge', '🍽️ Table ' + table));
+    var seg = el('div', 'smq-seg');
+    (table ? [] : ['Delivery', 'Pickup']).forEach(function (t) {
+      var b = el('button', t === orderType ? 'on' : '', t === 'Delivery' ? '🛵 Delivery' : '🛍️ Pickup'); b.type = 'button';
+      b.onclick = function () { saveForm(); orderType = t; openSheet(); }; seg.appendChild(b);
+    });
+    if (!table) s.appendChild(seg);
+
+    function field(lbl, id, type, ph, val) { s.appendChild(el('label', '', lbl)); var i = el(type === 'ta' ? 'textarea' : 'input'); i.id = id; if (type !== 'ta') i.type = type; i.placeholder = ph; i.value = val || ''; if (id === 'smq-phone') i.setAttribute('inputmode', 'tel'); i.maxLength = id === 'smq-addr' ? 250 : (id === 'smq-notes' ? 300 : 60); s.appendChild(i); return i; }
+    field(table ? 'Your name (optional)' : 'Your name *', 'smq-name', 'text', 'e.g. Ali Khan', form.name);
+    field(table ? 'Phone number (optional)' : 'Phone number *', 'smq-phone', 'tel', '03XX XXXXXXX', form.phone);
+    if (!table && orderType === 'Delivery') field('Delivery address *', 'smq-addr', 'ta', 'House / street / area / landmark', form.address);
+    field('Special instructions (optional)', 'smq-notes', 'ta', 'e.g. less spicy, no onions', form.notes);
+    var hp = el('input', 'smq-hp'); hp.id = 'smq-web'; hp.type = 'text'; hp.tabIndex = -1; hp.setAttribute('autocomplete', 'off'); hp.setAttribute('aria-hidden', 'true'); s.appendChild(hp);
+
+    s.appendChild(el('h2', '', 'Order summary')).style.marginTop = '16px';
+    lines().forEach(function (l) {
+      var line = el('div', 'smq-line'); line.appendChild(el('span', '', l.qty + ' × ' + l.name + (l.size ? ' (' + l.size + ')' : ''))); line.appendChild(el('b', '', rs(l.price * l.qty))); s.appendChild(line);
+    });
+    var a = el('div', 'smq-tot'); a.appendChild(el('span', '', 'Subtotal')); a.appendChild(el('span', '', rs(subtotal()))); s.appendChild(a);
+    if (fee() > 0) { var d = el('div', 'smq-tot'); d.appendChild(el('span', '', 'Delivery charge')); d.appendChild(el('span', '', rs(fee()))); s.appendChild(d); }
+    var g = el('div', 'smq-tot g'); g.appendChild(el('span', '', 'Total')); g.appendChild(el('span', '', rs(total()))); s.appendChild(g);
+    s.appendChild(el('div', 'smq-note', table ? 'Payment is made at the table / counter. Your order will be prepared after the restaurant confirms it.' : 'Payment is made on ' + (orderType === 'Delivery' ? 'delivery' : 'pickup') + '. Your order will be prepared after the restaurant confirms it.'));
+
+    var err = el('div', 'smq-err' + (lastError ? ' show' : ''), lastError); err.id = 'smq-err'; s.appendChild(err);
+    var sub = el('button', 'smq-btn', 'Place order · ' + rs(total())); sub.type = 'button'; sub.id = 'smq-submit'; sub.disabled = busy; sub.onclick = submit; s.appendChild(sub);
+    var back = el('button', 'smq-btn sec', '← Back to cart'); back.type = 'button'; back.onclick = function () { saveForm(); step = 'cart'; openSheet(); }; s.appendChild(back);
+  }
+
+  function saveForm() {
+    var g = function (id) { var e = $(id); return e ? e.value : null; };
+    if (g('smq-name') !== null) form.name = g('smq-name');
+    if (g('smq-phone') !== null) form.phone = g('smq-phone');
+    if (g('smq-addr') !== null) form.address = g('smq-addr');
+    if (g('smq-notes') !== null) form.notes = g('smq-notes');
+    lsSet(LS_FORM, { name: form.name, phone: form.phone, address: form.address });
+  }
+
+  function showErr(m) { lastError = m; var e = $('smq-err'); if (e) { e.textContent = m; e.className = 'smq-err show'; } }
+
+  function submit() {
+    if (busy) return;
+    saveForm();
+    var name = form.name.trim(), phone = form.phone.replace(/[^0-9+]/g, ''), addr = form.address.trim();
+    if (!table && name.length < 2) return showErr('Please enter your name.');
+    if (table && name && name.length < 2) return showErr('Please enter a valid name or leave it empty.');
+    if ((!table || phone) && phone.replace(/\D/g, '').length < 10) return showErr('Please enter a valid phone number.');
+    if (!table && orderType === 'Delivery' && addr.length < 6) return showErr('Please enter your full delivery address.');
+    if (!count()) return showErr('Your cart is empty.');
+
+    busy = true; lastError = '';
+    var btn = $('smq-submit'); if (btn) { btn.disabled = true; btn.textContent = 'Placing order…'; }
+
+    // same token for retries of THIS order → the server never creates a duplicate
+    var token = lsGet(LS_TOKEN, null); if (!token) { token = newToken(); lsSet(LS_TOKEN, token); }
+    var hp = $('smq-web');
+    var payload = {
+      action: 'onlineOrderCreate', token: token, name: name, phone: phone, orderType: table ? 'Dine In' : orderType, table: table,
+      address: (!table && orderType === 'Delivery') ? addr : '', notes: form.notes.trim(), clientTotal: total(),
+      website: hp ? hp.value : '',
+      items: lines().map(function (l) { return { category: l.category, name: l.name, size: l.size, qty: l.qty }; })
+    };
+    fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        busy = false;
+        if (res && res.ok) { done(res); return; }
+        var e = (res && res.error) || '';
+        if (e === 'price_changed' || e === 'item_unavailable') { lsDel(LS_TOKEN); load(true); step = 'cart'; setTimeout(openSheet, 600); lastError = ''; alert((res && res.message) || 'The menu was updated. Please review your cart.'); return; }
+        if (e === 'closed') { lsDel(LS_TOKEN); closeSheet(); load(true); return; }
+        showErr((res && res.message) || 'Could not place the order. Please try again.');
+        if (btn) { btn.disabled = false; btn.textContent = 'Place order · ' + rs(total()); }
+      })
+      .catch(function () {
+        busy = false;
+        showErr('Network problem. Your order was NOT lost — tap "Place order" again (it will not be duplicated).');
+        var b = $('smq-submit'); if (b) { b.disabled = false; b.textContent = 'Place order · ' + rs(total()); }
+      });
+  }
+
+  function done(res) {
+    lsDel(LS_TOKEN); cart = {}; lsDel(LS_CART); form.notes = '';
+    step = 'done'; updateBar(); render();
+    $('smq-ov').className = 'smq-ov show';
+    var s = $('smq-sheet'); s.innerHTML = '';
+    var d = el('div', 'smq-done');
+    d.appendChild(el('div', 'ic', '✅'));
+    d.appendChild(el('h2', '', 'Order received!'));
+    d.appendChild(el('div', 'id', res.orderId));
+    d.appendChild(el('p', '', 'Total: ' + rs(res.total) + ' · ' + (table ? 'Payment at the table / counter' : 'Payment on ' + (orderType === 'Delivery' ? 'delivery' : 'pickup'))));
+    d.appendChild(el('div', 'smq-note', table ? '⏳ Your order is awaiting confirmation. Once confirmed, the waiter will bring it to Table ' + table + '. Please stay at your table.' : '⏳ Your order is awaiting confirmation from the restaurant. Please keep your phone nearby — we may call you. Save your Order ID.'));
+    var again = el('button', 'smq-btn', 'Place another order'); again.type = 'button'; again.onclick = function () { step = 'cart'; closeSheet(); };
+    d.appendChild(again);
+    s.appendChild(d);
+  }
+
+  // ── start ─────────────────────────────────────────────────
+  table = detectTable();
+  if (table) orderType = 'Dine In';
+  cart = lsGet(LS_CART, {}) || {};
+  var f = lsGet(LS_FORM, null); if (f) { form.name = f.name || ''; form.phone = f.phone || ''; form.address = f.address || ''; }
+  load(false);
+})();
+//]]>
+</script>
+</div>
